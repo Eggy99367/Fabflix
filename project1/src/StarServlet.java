@@ -16,8 +16,8 @@ public class StarServlet extends HttpServlet {
 
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
         // Change this to your own mysql username and password
-        String loginUser = "mytestuser";
-        String loginPasswd = "My6$Password";
+        String loginUser = "root";
+        String loginPasswd = "11111111";
         String loginUrl = "jdbc:mysql://localhost:3306/moviedbexample";
 
         // Set response mime type

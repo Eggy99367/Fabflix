@@ -1,1 +1,1 @@
-Initial README file
+Hi, this is the repo of our CS122B Projects
