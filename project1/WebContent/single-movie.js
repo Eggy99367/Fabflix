@@ -11,7 +11,6 @@ function getParameterByName(target) {
 }
 
 function handleSingleMovieResult(resultData) {
-    console.log(resultData);
     let movieTitleElement = jQuery("#movie_title");
     movieTitleElement.html("<p>" + resultData["title"] + "</p>");
     let movieYearElement = jQuery("#movie_year");
