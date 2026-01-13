@@ -67,7 +67,7 @@ public class SingleMovieServlet extends HttpServlet {
             }
             json.addProperty("genres", genres.toString());
 
-            String get_stars_query = "select s.name from stars s " +
+            String get_stars_query = "select s.id, s.name, s.birthYear from stars s " +
                     "where s.id in (select sim.starId from stars_in_movies sim where sim.movieId = ?);";
             statement = conn.prepareStatement(get_stars_query);
             statement.setString(1, id);
@@ -75,7 +75,11 @@ public class SingleMovieServlet extends HttpServlet {
 
             JsonArray stars = new JsonArray();
             while (rs.next()) {
-                stars.add(rs.getString("name"));
+                JsonObject star = new JsonObject();
+                star.addProperty("id", rs.getString("id"));
+                star.addProperty("name", rs.getString("name"));
+                star.addProperty("year", rs.getString("birthYear"));
+                stars.add(star);
             }
             json.addProperty("stars", stars.toString());
 

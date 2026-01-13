@@ -1,5 +1,5 @@
 function handleMovieResult(resultData) {
-    let starTableBodyElement = jQuery("#movie_table_body");
+    let movieTableBodyElement = jQuery("#movie_table_body");
     for (let i = 0; i < resultData.length; i++) {
 
         let rowHTML = "";
@@ -18,7 +18,7 @@ function handleMovieResult(resultData) {
         rowHTML += "</tr>";
 
         // Append the row created to the table body, which will refresh the page
-        starTableBodyElement.append(rowHTML);
+        movieTableBodyElement.append(rowHTML);
     }
 }
 
