@@ -13,7 +13,17 @@ function handleMovieResult(resultData) {
         rowHTML += "<th>" + resultData[i]["year"] + "</th>";
         rowHTML += "<th>" + resultData[i]["director"] + "</th>";
         rowHTML += "<th>" + resultData[i]["genres"] + "</th>";
-        rowHTML += "<th>" + resultData[i]["stars"] + "</th>";
+        let starsContent = "";
+        let stars = resultData[i]["stars"].split(", ");
+        for(let j = 0; j < stars.length; j++){
+            let star_info = stars[j].split(":");
+            starsContent += '<a href="single-star.html?id=' + star_info[0] + '">'
+                + star_info[1] + "</a>";
+            if(j !== stars.length - 1){
+                starsContent += ", ";
+            }
+        }
+        rowHTML += "<th>" + starsContent + "</th>";
         rowHTML += "<th>" + resultData[i]["rating"] + "</th>";
         rowHTML += "</tr>";
 

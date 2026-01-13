@@ -50,7 +50,7 @@ public class MoviesServlet extends HttpServlet {
 
             String query = "select m.id, m.title, m.year, m.director, r.rating, "+
                             "substring_index(group_concat(distinct g.name order by g.name separator ', '), ', ', 3) as genres, " +
-                            "substring_index(group_concat(distinct s.name order by s.name separator ', '), ', ', 3) as stars from movies m " +
+                            "substring_index(group_concat(distinct concat(s.id, ':', s.name) order by s.name separator ', '), ', ', 3) as stars from movies m " +
                             "join ratings r on m.id = r.movieId " +
                             "left join genres_in_movies gim on gim.movieId = m.id " +
                             "left join genres g on g.id = gim.genreId " +
