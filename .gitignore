@@ -2,7 +2,7 @@
 target/
 META-INF/context.xml
 .project
-.DS_Store/
+.DS_Store
 
 ### Eclipse ###
 
