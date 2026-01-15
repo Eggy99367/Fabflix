@@ -37,13 +37,12 @@ function getParameterByName(target) {
  */
 
 function handleResult(resultData) {
-    // populate the star info h3
-    // find the empty h3 body by id "star_info"
-    let starInfoElement = jQuery("#star_info");
-
-    // append two html <p> created to the h3 body, which will refresh the page
-    starInfoElement.append("<p>Star Name: " + resultData[0]["star_name"] + "</p>" +
-        "<p>Date Of Birth: " + resultData[0]["star_dob"] + "</p>");
+    let dob = resultData[0]['star_dob'];
+    if(dob == null) dob = "unknown"
+    let starNameElement = jQuery("#star_name");
+    starNameElement.html("<p>" + resultData[0]["star_name"] + "</p>");
+    let dateOfBirthElement = jQuery("#date_of_birth");
+    dateOfBirthElement.html("<p>Date of Birth: " + dob + "</p>");
 
     // Populate the star table
     // Find the empty table body by id "movie_table_body"
