@@ -25,6 +25,7 @@ function handleSingleMovieResult(resultData) {
         let star = stars[i];
         let rowHTML = "";
         rowHTML += "<tr>";
+        rowHTML += "<th>" + String(i + 1) + "</th>";
         rowHTML +=
             "<th>" +
             '<a href="single-star.html?id=' + star['id'] + '">'

@@ -53,6 +53,7 @@ function handleResult(resultData) {
     for (let i = 0; i < Math.min(10, resultData.length); i++) {
         let rowHTML = "";
         rowHTML += "<tr>";
+        rowHTML += "<th>" + String(i + 1) + "</th>";
         rowHTML +=
             "<th>" +
             '<a href="single-movie.html?id=' + resultData[i]['movie_id'] + '">'
