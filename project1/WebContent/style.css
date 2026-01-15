@@ -1,0 +1,18 @@
+.topnav {
+    height: 50px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    background-color: #c4c4c4;
+}
+.topnav a {
+    color: white;
+    font-size: 20px;
+    text-align: center;
+    text-decoration: none;
+}
+
+.topnav a:hover {
+    color: dodgerblue;
+}
