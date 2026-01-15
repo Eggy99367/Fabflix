@@ -16,3 +16,27 @@
 .topnav a:hover {
     color: dodgerblue;
 }
+
+.return-btn {
+    display: block;
+    background-color: dodgerblue;
+    color: white;
+    text-decoration: none;
+    border-radius: 25rem;
+    text-align: center;
+    padding: 8px 12px;
+    font-size: 10px;
+    height: fit-content;
+    width: fit-content;
+    margin-bottom: 1rem;
+}
+
+.return-btn:hover {
+    background-color: blue;
+    text-decoration: none;
+    color: white;
+}
+
+.page-content-container {
+    padding: 2rem 5rem;
+}
