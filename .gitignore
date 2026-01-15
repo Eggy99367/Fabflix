@@ -1,5 +1,8 @@
-
-# Created by https://www.gitignore.io/api/java,maven,eclipse,java-web,intellij
+.idea
+target/
+META-INF/context.xml
+.project
+.DS_Store
 
 ### Eclipse ###
 
