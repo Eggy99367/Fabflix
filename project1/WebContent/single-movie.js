@@ -11,12 +11,15 @@ function getParameterByName(target) {
 }
 
 function handleSingleMovieResult(resultData) {
+    // console.log(resultData)
     let movieTitleElement = jQuery("#movie_title");
     movieTitleElement.html("<p>" + resultData["title"] + "</p>");
     let movieYearElement = jQuery("#movie_year");
     movieYearElement.html("<p>Year: " + resultData["year"] + "</p>");
     let movieDirectorElement = jQuery("#movie_director");
     movieDirectorElement.html("<p>Director: " + resultData["director"] + "</p>");
+    let movieGenresElement = jQuery("#movie_genre");
+    movieGenresElement.html("<p>Genres: " + JSON.parse(resultData["genres"]).join(", ") + "</p>");
     let movieRatingElement = jQuery("#movie_rating");
     movieRatingElement.html("<p>Rating: " + resultData["rating"] + "/10</p>");
     let starTableBodyElement = jQuery("#star_table_body");
@@ -41,7 +44,6 @@ function handleSingleMovieResult(resultData) {
 
 let movieId = getParameterByName('id')
 
-console.log(movieId);
 jQuery.ajax({
     dataType: "json",
     method: "GET",
