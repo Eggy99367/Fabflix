@@ -48,17 +48,24 @@ public class MoviesServlet extends HttpServlet {
             // Declare our statement
             Statement statement = conn.createStatement();
 
-            String query = "select m.id, m.title, m.year, m.director, r.rating, "+
-                            "substring_index(group_concat(distinct g.name order by g.name separator ', '), ', ', 3) as genres, " +
-                            "substring_index(group_concat(distinct concat(s.id, ':', s.name) order by s.name separator ', '), ', ', 3) as stars from movies m " +
-                            "join ratings r on m.id = r.movieId " +
-                            "left join genres_in_movies gim on gim.movieId = m.id " +
-                            "left join genres g on g.id = gim.genreId " +
-                            "left join stars_in_movies sim on sim.movieId = m.id " +
-                            "left join stars s on s.id = sim.starId " +
-                            "group by m.id, m.title, m.year, m.director, r.rating " +
-                            "order by r.rating desc " +
-                            "limit 20;";
+            String query = "SELECT t.id, t.title, t.year, t.director, t.rating, " +
+                    "    SUBSTRING_INDEX(GROUP_CONCAT(DISTINCT g.name ORDER BY g.name SEPARATOR ', '),', ',3) AS genres, " +
+                    "    SUBSTRING_INDEX(GROUP_CONCAT(DISTINCT CONCAT(s.id, ':', s.name) ORDER BY s.name SEPARATOR ', '),', ',3) AS stars " +
+                    "FROM ( " +
+                    "         SELECT m.id, m.title, m.year, m.director, r.rating " +
+                    "         FROM movies m " +
+                    "         JOIN ratings r ON m.id = r.movieId " +
+                    "         ORDER BY r.rating DESC " +
+                    "         LIMIT 20 " +
+                    "     ) AS t " +
+                    "         LEFT JOIN genres_in_movies gim ON gim.movieId = t.id " +
+                    "         LEFT JOIN genres g ON g.id = gim.genreId " +
+                    "         LEFT JOIN stars_in_movies sim ON sim.movieId = t.id " +
+                    "         LEFT JOIN stars s ON s.id = sim.starId " +
+                    "GROUP BY " +
+                    "    t.id, t.title, t.year, t.director, t.rating " +
+                    "ORDER BY " +
+                    "    t.rating DESC;";
 
             // Perform the query
             ResultSet rs = statement.executeQuery(query);
