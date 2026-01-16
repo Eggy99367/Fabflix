@@ -44,27 +44,23 @@ function handleResult(resultData) {
     let dateOfBirthElement = jQuery("#date_of_birth");
     dateOfBirthElement.html("<p>Date of Birth: " + dob + "</p>");
 
-    // Populate the star table
-    // Find the empty table body by id "movie_table_body"
-    let movieTableBodyElement = jQuery("#movie_table_body");
+    let movieCardContainerElement = jQuery("#movie-cards-container");
+    for (let i = 0; i < resultData.length; i++) {
+        let movie = resultData[i];
+        console.log(movie);
+        let cardHTML = "";
+        cardHTML += "<div class=\"card\">\n" +
+            "        <div class=\"card-row-container\">\n" +
+            `          <p class=\"card-row\">${i + 1}</p>\n` +
+            "        </div>\n" +
+            "        <div class=\"card-content-container\">\n" +
+            `          <p class=\"card-title\"><a href="single-movie.html?id=${movie['movie_id']}">${movie['movie_title']}</a></p>\n` +
+            `          <p class=\"card-info\">Year: ${movie['movie_year']}</p>\n` +
+            `          <p class=\"card-info\">Director: ${movie['movie_director']}</p>\n` +
+            "        </div>\n" +
+            "      </div>";
 
-    // Concatenate the html tags with resultData jsonObject to create table rows
-    for (let i = 0; i < Math.min(10, resultData.length); i++) {
-        let rowHTML = "";
-        rowHTML += "<tr>";
-        rowHTML += "<th>" + String(i + 1) + "</th>";
-        rowHTML +=
-            "<th>" +
-            '<a href="single-movie.html?id=' + resultData[i]['movie_id'] + '">'
-            + resultData[i]["movie_title"] +
-            '</a>' +
-            "</th>";
-        rowHTML += "<th>" + resultData[i]["movie_year"] + "</th>";
-        rowHTML += "<th>" + resultData[i]["movie_director"] + "</th>";
-        rowHTML += "</tr>";
-
-        // Append the row created to the table body, which will refresh the page
-        movieTableBodyElement.append(rowHTML);
+        movieCardContainerElement.append(cardHTML);
     }
 }
 

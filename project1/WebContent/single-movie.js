@@ -22,23 +22,23 @@ function handleSingleMovieResult(resultData) {
     movieGenresElement.html("<p>Genres: " + JSON.parse(resultData["genres"]).join(", ") + "</p>");
     let movieRatingElement = jQuery("#movie_rating");
     movieRatingElement.html("<p>Rating: " + resultData["rating"] + "/10</p>");
-    let starTableBodyElement = jQuery("#star_table_body");
+
+    let starCardContainerElement = jQuery("#star-cards-container");
     let stars = JSON.parse(resultData["stars"]);
     for (let i = 0; i < stars.length; i++) {
         let star = stars[i];
-        let rowHTML = "";
-        rowHTML += "<tr>";
-        rowHTML += "<th>" + String(i + 1) + "</th>";
-        rowHTML +=
-            "<th>" +
-            '<a href="single-star.html?id=' + star['id'] + '">'
-            + star["name"] +
-            '</a>' +
-            "</th>";
-        rowHTML += "<th>" + star["year"] + "</th>";
-        rowHTML += "</tr>";
+        let cardHTML = "";
+        cardHTML += "<div class=\"card\">\n" +
+            "        <div class=\"card-row-container\">\n" +
+            `          <p class=\"card-row\">${i + 1}</p>\n` +
+            "        </div>\n" +
+            "        <div class=\"card-content-container\">\n" +
+            `          <p class=\"card-title\"><a href="single-star.html?id=${star['id']}">${star['name']}</a></p>\n` +
+            `          <p class=\"card-info\">Year of Birth: ${star['year']}</p>\n` +
+            "        </div>\n" +
+            "      </div>";
 
-        starTableBodyElement.append(rowHTML);
+        starCardContainerElement.append(cardHTML);
     }
 }
 
