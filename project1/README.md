@@ -32,5 +32,5 @@ Shows detailed information for a selected star:
 - Vincent Chen: Backend structures + AWS service setup
 - Pearl Chang: Frontend structures + Styling
 
-## Demo Video URL
- - https://demo-video
+## [Demo Video URL](https://youtu.be/dWCeIJBEl6Q)
+ - https://youtu.be/dWCeIJBEl6Q
