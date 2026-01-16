@@ -21,7 +21,7 @@ function handleSingleMovieResult(resultData) {
     let movieGenresElement = jQuery("#movie_genre");
     movieGenresElement.html("<p>Genres: " + JSON.parse(resultData["genres"]).join(", ") + "</p>");
     let movieRatingElement = jQuery("#movie_rating");
-    movieRatingElement.html("<p>Rating: " + resultData["rating"] + "/10</p>");
+    movieRatingElement.html("<p>Rating: " + resultData["rating"] + " ⭐️</p>");
 
     let starCardContainerElement = jQuery("#star-cards-container");
     let stars = JSON.parse(resultData["stars"]);

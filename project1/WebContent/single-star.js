@@ -47,15 +47,13 @@ function handleResult(resultData) {
     let movieCardContainerElement = jQuery("#movie-cards-container");
     for (let i = 0; i < resultData.length; i++) {
         let movie = resultData[i];
-        console.log(movie);
         let cardHTML = "";
         cardHTML += "<div class=\"card\">\n" +
             "        <div class=\"card-row-container\">\n" +
             `          <p class=\"card-row\">${i + 1}</p>\n` +
             "        </div>\n" +
             "        <div class=\"card-content-container\">\n" +
-            `          <p class=\"card-title\"><a href="single-movie.html?id=${movie['movie_id']}">${movie['movie_title']}</a></p>\n` +
-            `          <p class=\"card-info\">Year: ${movie['movie_year']}</p>\n` +
+            `          <p class=\"card-title\"><a href="single-movie.html?id=${movie['movie_id']}">${movie['movie_title']}</a> [${movie['movie_year']}]</p>\n` +
             `          <p class=\"card-info\">Director: ${movie['movie_director']}</p>\n` +
             "        </div>\n" +
             "      </div>";

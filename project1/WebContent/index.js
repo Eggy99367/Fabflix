@@ -1,19 +1,9 @@
 function handleMovieResult(resultData) {
     let movieTableBodyElement = jQuery("#movie_table_body");
+    let movieCardsContainerElement = jQuery("#top-20-movie-cards-container");
     for (let i = 0; i < resultData.length; i++) {
-
-        let rowHTML = "";
-        rowHTML += "<tr>";
-        rowHTML += "<th>" + String(i + 1) + "</th>";
-        rowHTML +=
-            "<th>" +
-            '<a href="single-movie.html?id=' + resultData[i]['id'] + '">'
-            + resultData[i]["title"] +
-            '</a>' +
-            "</th>";
-        rowHTML += "<th>" + resultData[i]["year"] + "</th>";
-        rowHTML += "<th>" + resultData[i]["director"] + "</th>";
-        rowHTML += "<th>" + resultData[i]["genres"] + "</th>";
+        let movie = resultData[i]
+        let cardHTML = "";
         let starsContent = "";
         let stars = resultData[i]["stars"].split(", ");
         for(let j = 0; j < stars.length; j++){
@@ -24,12 +14,22 @@ function handleMovieResult(resultData) {
                 starsContent += ", ";
             }
         }
-        rowHTML += "<th>" + starsContent + "</th>";
-        rowHTML += "<th>" + resultData[i]["rating"] + "</th>";
-        rowHTML += "</tr>";
+        cardHTML += "<div class=\"card\">\n" +
+            "        <div class=\"card-row-container\">\n" +
+            `          <p class=\"card-row\">${i + 1}</p>\n` +
+            "        </div>\n" +
+            "        <div class=\"card-content-container\">\n" +
+            `          <p class=\"card-title\"><a href="single-movie.html?id=${movie['id']}">${movie['title']}</a> [${movie['year']}]</p>\n` +
+            `          <p class=\"card-info\">Director: <b>${movie['director']}</b></p>\n` +
+            `          <p class=\"card-info\">Genres: <b>${movie['genres']}</b></p>\n` +
+            `          <p class=\"card-info\">Stars: <b>${starsContent}</b></p>\n` +
+            "        </div>\n" +
+            "        <div class=\"card-rating-container\">\n" +
+            `          <p class=\"card-rating\"><b>${movie['rating']}</b> ⭐️</p>\n` +
+            "        </div>\n" +
+            "      </div>";
 
-        // Append the row created to the table body, which will refresh the page
-        movieTableBodyElement.append(rowHTML);
+        movieCardsContainerElement.append(cardHTML);
     }
 }
 

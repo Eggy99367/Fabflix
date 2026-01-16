@@ -3,15 +3,16 @@
 }
 
 .topnav {
+    padding: 0 100px;
     height: 50px;
     display: flex;
     flex-direction: row;
     align-items: center;
-    justify-content: center;
+    /*justify-content: center;*/
     background-color: #c4c4c4;
 }
 .topnav a {
-    color: white;
+    color: black;
     font-size: 20px;
     text-align: center;
     text-decoration: none;
@@ -92,6 +93,10 @@
     text-align: center;
 }
 
+.card-content-container {
+    width: 100%;
+}
+
 .card-title {
     margin: 0;
     font-size: 25px;
@@ -108,4 +113,18 @@
     flex-direction: column;
     gap: 10px;
     margin: 0;
+}
+
+.card-rating-container {
+    margin: 0 20px 0 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100px;
+}
+
+.card-rating {
+    margin: 0;
+    font-size: 30px;
+    text-align: center;
 }
