@@ -1,14 +1,33 @@
 import React from "react";
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import { BrowserRouter, useRoutes, Navigate } from 'react-router-dom';
+import LoginLayout from "./layouts/LoginLayout";
 import Login from "./pages/login";
+
+const login_routes = [
+    {
+        path: '/',
+        element: <LoginLayout />,
+        children: [
+            { index: true, element: <Navigate to="/login" replace />, },
+            { path: 'login', element: <Login /> },
+            // { path: 'register', element: <Register /> },
+        ]
+    }
+];
+
+const all_routes = [
+    ...login_routes,
+    {path: '*', element: <div>404 Not Found</div>}
+]
+
+function RoutesElement () {
+    return useRoutes(all_routes);
+}
 
 function Router () {
     return (
         <BrowserRouter>
-            <Routes>
-                <Route path="/" element={<Login />} />
-                <Route path="*" element={<div>404 Not Found</div>} />
-            </Routes>
+            <RoutesElement />
         </BrowserRouter>
     )
 };

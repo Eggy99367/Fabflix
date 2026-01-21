@@ -1,10 +1,11 @@
 import React from "react";
+import {Outlet} from "react-router-dom";
 
-function LoginLayout ({ children }) {
+function LoginLayout () {
     return (
         <>
             <div className={""}>
-                {children}
+                <Outlet />
             </div>
         </>
     );
