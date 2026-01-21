@@ -1,5 +1,4 @@
-import logo from './logo.svg';
-import './App.css';
+import './styles/App.css';
 
 import React, { useEffect, useState } from 'react';
 
@@ -8,7 +7,6 @@ function App() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // 1. 調用你的 Servlet (路徑要包含 Context Path)
     fetch('/cs122b_project2_war_exploded/api/movies')
         .then(response => response.json())
         .then(data => {
@@ -21,7 +19,7 @@ function App() {
         });
   }, []);
 
-  if (loading) return <div>電影載入中...</div>;
+  if (loading) return <div>loading movies...</div>;
 
   return (
       <div>
