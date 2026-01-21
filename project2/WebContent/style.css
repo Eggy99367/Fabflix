@@ -1,0 +1,130 @@
+.page-content-container {
+    padding: 2rem 5rem;
+}
+
+.topnav {
+    padding: 0 100px;
+    height: 50px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    /*justify-content: center;*/
+    background-color: #c4c4c4;
+}
+.topnav a {
+    color: black;
+    font-size: 20px;
+    text-align: center;
+    text-decoration: none;
+}
+
+.topnav a:hover {
+    color: dodgerblue;
+}
+
+.return-btn {
+    display: block;
+    background-color: dodgerblue;
+    color: white;
+    text-decoration: none;
+    border-radius: 25rem;
+    text-align: center;
+    padding: 8px 12px;
+    font-size: 10px;
+    height: fit-content;
+    width: fit-content;
+    margin-bottom: 1rem;
+}
+
+.return-btn:hover {
+    background-color: blue;
+    text-decoration: none;
+    color: white;
+}
+
+#movie_title {
+    font-size: 35px;
+}
+
+.movie_info {
+    font-size: 20px;
+}
+
+#movie_title {
+    font-size: 35px;
+}
+
+.movie_info {
+    font-size: 20px;
+}
+
+#star_name {
+    font-size: 35px;
+}
+
+.star_info {
+    font-size: 20px;
+}
+
+.card {
+    margin-bottom: 0px;
+    border-radius: 2rem;
+    padding: 10px 20px;
+    width: 100%;
+    height: fit-content;
+    display: flex;
+    flex-direction: row;
+}
+
+.card-row-container {
+    margin: 0 10px 0 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid gray;
+    padding-right: 10px;
+    width: 60px;
+}
+
+.card-row {
+    margin: 0;
+    font-size: 25px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.card-content-container {
+    width: 100%;
+}
+
+.card-title {
+    margin: 0;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.card-info {
+    margin: 0;
+    font-size: 15px;
+}
+
+.cards-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+}
+
+.card-rating-container {
+    margin: 0 20px 0 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100px;
+}
+
+.card-rating {
+    margin: 0;
+    font-size: 30px;
+    text-align: center;
+}
