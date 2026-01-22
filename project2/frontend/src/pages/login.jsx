@@ -17,7 +17,6 @@ function Login () {
                 <input type={"password"} id={"password"} className={style.login_input}
                        placeholder={"enter password"}></input>
             </div>
-            <a href={"/register"} className={style.link}>create an account</a>
             <hr className={style.hr}/>
             <button className={style.button}>Submit</button>
         </div>
