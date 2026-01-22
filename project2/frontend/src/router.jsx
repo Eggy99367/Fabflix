@@ -30,6 +30,6 @@ function Router () {
             <RoutesElement />
         </BrowserRouter>
     )
-};
+}
 
 export default Router;
