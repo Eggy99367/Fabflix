@@ -1,15 +1,15 @@
 {
   "files": {
-    "main.css": "/cs122b_project2_war_exploded/static/css/main.61a85121.css",
-    "main.js": "/cs122b_project2_war_exploded/static/js/main.a1ca295a.js",
+    "main.css": "/cs122b_project2_war_exploded/static/css/main.8c92698d.css",
+    "main.js": "/cs122b_project2_war_exploded/static/js/main.5b72455c.js",
     "static/media/password-icon.svg": "/cs122b_project2_war_exploded/static/media/password-icon.fb2c245f0eb4edbd173c3cc56c75d084.svg",
     "index.html": "/cs122b_project2_war_exploded/index.html",
     "static/media/user-icon.svg": "/cs122b_project2_war_exploded/static/media/user-icon.42499be8aecdb8e6176cf507fadedf70.svg",
-    "main.61a85121.css.map": "/cs122b_project2_war_exploded/static/css/main.61a85121.css.map",
-    "main.a1ca295a.js.map": "/cs122b_project2_war_exploded/static/js/main.a1ca295a.js.map"
+    "main.8c92698d.css.map": "/cs122b_project2_war_exploded/static/css/main.8c92698d.css.map",
+    "main.5b72455c.js.map": "/cs122b_project2_war_exploded/static/js/main.5b72455c.js.map"
   },
   "entrypoints": [
-    "static/css/main.61a85121.css",
-    "static/js/main.a1ca295a.js"
+    "static/css/main.8c92698d.css",
+    "static/js/main.5b72455c.js"
   ]
 }

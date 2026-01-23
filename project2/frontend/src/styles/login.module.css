@@ -53,6 +53,11 @@
     background-color: #CED4DA;
 }
 
+.error {
+    font-size: 0.8rem;
+    color: red;
+}
+
 .hr {
     width: 100%;
     margin: 10px 0;

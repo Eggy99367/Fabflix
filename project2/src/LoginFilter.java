@@ -46,6 +46,7 @@ public class LoginFilter implements Filter {
     public void init(FilterConfig fConfig) {
         allowedURIs.add("login");
         allowedURIs.add("api/login");
+        allowedURIs.add("manifest.json");
     }
 
     public void destroy() {

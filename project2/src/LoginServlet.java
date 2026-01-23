@@ -55,13 +55,16 @@ public class LoginServlet extends HttpServlet {
                 statement.setString(2, password);
 
                 int count = 0;
+                int userId = 0;
                 try (ResultSet rs = statement.executeQuery()) {
                     while (rs.next()) {
                         count++;
+                        userId = rs.getInt("id");
                     }
                 }
                 statement.close();
                 if (count == 1){
+                    request.getSession().setAttribute("user", new User(userId));
                     response.setStatus(200);
                 } else {
                     response.setStatus(401);

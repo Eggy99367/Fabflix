@@ -1,5 +1,6 @@
-import React from "react";
-import { BrowserRouter, useRoutes, Navigate } from 'react-router-dom';
+import React, { useEffect } from "react";
+import { BrowserRouter, useRoutes, useLocation, useNavigate } from 'react-router-dom';
+import API from "./services/api";
 import LoginLayout from "./layouts/LoginLayout";
 import Login from "./pages/login";
 import Home from "./pages/home";
@@ -22,6 +23,13 @@ const all_routes = [
 ]
 
 function RoutesElement () {
+    const location = useLocation();
+    const navigate = useNavigate();
+    useEffect(() => {
+        API.get('/api/auth-check').catch(() => {
+            navigate("/login");
+        });
+    }, [location.pathname]);
     return useRoutes(all_routes);
 }
 
