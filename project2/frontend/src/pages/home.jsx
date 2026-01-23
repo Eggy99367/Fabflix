@@ -30,13 +30,11 @@ function Home () {
     };
 
     useEffect(() => {
-        try {
-            API.post("/api/genres").then((response) => {
-                setGenres(response.data);
-            })
-        } catch (error) {
-            console.error('Fetch Genres Error: ', error.response?.data || error.message);
-        }
+        API.post("/api/genres")
+            .then(res => setGenres(res.data))
+            .catch(err => {
+                console.error("Fetch Genres Error:", err.response?.status);
+            });
     }, [])
 
     return (
