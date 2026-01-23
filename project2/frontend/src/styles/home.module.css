@@ -57,6 +57,11 @@
     background-color: #CED4DA;
 }
 
+.expand_icon {
+    width: 30px;
+    height: 30px;
+}
+
 hr {
     width: 100%;
     margin: 10px 0;

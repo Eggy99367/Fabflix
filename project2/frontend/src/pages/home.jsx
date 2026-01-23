@@ -1,14 +1,32 @@
 import React, { useState } from "react";
 import style from "../styles/home.module.css"
 import { ReactComponent as SearchIcon } from '../assets/svgs/search-icon.svg';
+import { ReactComponent as ExpandUpIcon } from '../assets/svgs/expand-up-icon.svg';
+import { ReactComponent as ExpandDownIcon } from '../assets/svgs/expand-down-icon.svg';
 
 function Home () {
     const [title, setTitle] = useState("");
     const [year, setYear] = useState("");
     const [director, setDirector] = useState("");
     const [star, setStar] = useState("");
+    const [expand, setExpand] = useState(false);
+
     const alphabets = [...Array.from({ length: 26 }, (_, i) => String.fromCharCode(65 + i)), '*'];
     const genres = ["Action", "Adult", "Adventure", "Animation", "Biography", "Comedy", "Crime", "Documentary", "Drama", "Family", "Fantasy", "History", "Horror", "Music", "Musical", "Mystery", "Reality-TV", "Romance", "Sci-Fi", "Sport", "Thriller", "War", "Western"]
+
+    const handleExpand = () => {
+        setYear("");
+        setDirector("");
+        setStar("");
+        setExpand(true);
+    };
+
+    const handleShrink = () => {
+        setYear("");
+        setDirector("");
+        setStar("");
+        setExpand(false);
+    };
 
     return (
         <div className={style.home_layout}>
@@ -21,24 +39,35 @@ function Home () {
                                placeholder={"Title"} value={title}
                                onInput={(e) => {setTitle(e.target.value)}}></input>
                     </div>
-                    <div className={style.input_wrapper}>
-                        <SearchIcon className={style.input_icon}/>
-                        <input type={"text"} id={"year"} className={style.login_input}
-                               placeholder={"Year"} value={year}
-                               onInput={(e) => {setYear(e.target.value)}}></input>
-                    </div>
-                    <div className={style.input_wrapper}>
-                        <SearchIcon className={style.input_icon}/>
-                        <input type={"text"} id={"director"} className={style.login_input}
-                               placeholder={"Director"} value={director}
-                               onInput={(e) => {setDirector(e.target.value)}}></input>
-                    </div>
-                    <div className={style.input_wrapper}>
-                        <SearchIcon className={style.input_icon}/>
-                        <input type={"text"} id={"star"} className={style.login_input}
-                               placeholder={"Star"} value={star}
-                               onInput={(e) => {setStar(e.target.value)}}></input>
-                    </div>
+                    {expand && (
+                        <div className={style.input_wrapper}>
+                            <SearchIcon className={style.input_icon}/>
+                            <input type={"text"} id={"year"} className={style.login_input}
+                                   placeholder={"Year"} value={year}
+                                   onInput={(e) => {setYear(e.target.value)}}></input>
+                        </div>
+                    )}
+                    {expand && (
+                        <div className={style.input_wrapper}>
+                            <SearchIcon className={style.input_icon}/>
+                            <input type={"text"} id={"director"} className={style.login_input}
+                                   placeholder={"Director"} value={director}
+                                   onInput={(e) => {setDirector(e.target.value)}}></input>
+                        </div>
+                    )}
+                    {expand && (
+                        <div className={style.input_wrapper}>
+                            <SearchIcon className={style.input_icon}/>
+                            <input type={"text"} id={"star"} className={style.login_input}
+                                   placeholder={"Star"} value={star}
+                                   onInput={(e) => {setStar(e.target.value)}}></input>
+                        </div>
+                    )}
+                    {expand ? (
+                        <ExpandUpIcon className={style.expand_icon} onClick={handleShrink}/>
+                    ) : (
+                        <ExpandDownIcon className={style.expand_icon} onClick={handleExpand}/>
+                    )}
                     <hr/>
                     <button>Search</button>
                 </div>
