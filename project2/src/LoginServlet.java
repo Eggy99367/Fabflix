@@ -54,17 +54,18 @@ public class LoginServlet extends HttpServlet {
                 statement.setString(1, username);
                 statement.setString(2, password);
 
-                JsonObject jsonObject = new JsonObject();
+                int count = 0;
                 try (ResultSet rs = statement.executeQuery()) {
-                    int count = 0;
                     while (rs.next()) {
                         count++;
                     }
-                    jsonObject.addProperty("success", count == 1);
                 }
                 statement.close();
-                out.write(jsonObject.toString());
-                response.setStatus(200);
+                if (count == 1){
+                    response.setStatus(200);
+                } else {
+                    response.setStatus(401);
+                }
             }
         } catch (Exception e) {
             JsonObject jsonObject = new JsonObject();
