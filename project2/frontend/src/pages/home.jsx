@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import style from "../styles/home.module.css"
+import API from "../services/api";
 import { ReactComponent as SearchIcon } from '../assets/svgs/search-icon.svg';
 import { ReactComponent as ExpandUpIcon } from '../assets/svgs/expand-up-icon.svg';
 import { ReactComponent as ExpandDownIcon } from '../assets/svgs/expand-down-icon.svg';
@@ -10,9 +11,9 @@ function Home () {
     const [director, setDirector] = useState("");
     const [star, setStar] = useState("");
     const [expand, setExpand] = useState(false);
+    const [genres, setGenres] = useState([]);
 
     const alphabets = [...Array.from({ length: 26 }, (_, i) => String.fromCharCode(65 + i)), '*'];
-    const genres = ["Action", "Adult", "Adventure", "Animation", "Biography", "Comedy", "Crime", "Documentary", "Drama", "Family", "Fantasy", "History", "Horror", "Music", "Musical", "Mystery", "Reality-TV", "Romance", "Sci-Fi", "Sport", "Thriller", "War", "Western"]
 
     const handleExpand = () => {
         setYear("");
@@ -27,6 +28,16 @@ function Home () {
         setStar("");
         setExpand(false);
     };
+
+    useEffect(() => {
+        try {
+            API.post("/api/genres").then((response) => {
+                setGenres(response.data);
+            })
+        } catch (error) {
+            console.error('Fetch Genres Error: ', error.response?.data || error.message);
+        }
+    }, [])
 
     return (
         <div className={style.home_layout}>

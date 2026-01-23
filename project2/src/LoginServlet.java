@@ -45,13 +45,13 @@ public class LoginServlet extends HttpServlet {
             }
 
             JsonObject data = JsonParser.parseString(sb.toString()).getAsJsonObject();
-            String username = data.get("username").getAsString();
+            String email = data.get("email").getAsString();
             String password = data.get("password").getAsString();
             try (Connection conn = dataSource.getConnection()) {
                 String query = "select id from customers c where c.email = ? and c.password = ?";
                 PreparedStatement statement = conn.prepareStatement(query);
 
-                statement.setString(1, username);
+                statement.setString(1, email);
                 statement.setString(2, password);
 
                 int count = 0;
