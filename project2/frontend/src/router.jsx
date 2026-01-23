@@ -2,14 +2,14 @@ import React from "react";
 import { BrowserRouter, useRoutes, Navigate } from 'react-router-dom';
 import LoginLayout from "./layouts/LoginLayout";
 import Login from "./pages/login";
+import Home from "./pages/home";
 
 const login_routes = [
     {
-        path: '/',
+        path: '/login',
         element: <LoginLayout />,
         children: [
-            { index: true, element: <Navigate to="/login" replace />, },
-            { path: 'login', element: <Login /> },
+            { index: true, element: <Login /> },
             // { path: 'register', element: <Register /> },
         ]
     }
@@ -17,6 +17,7 @@ const login_routes = [
 
 const all_routes = [
     ...login_routes,
+    {path: '/', element: <Home />},
     {path: '*', element: <div>404 Not Found</div>}
 ]
 
@@ -26,7 +27,8 @@ function RoutesElement () {
 
 function Router () {
     return (
-        <BrowserRouter>
+        // <BrowserRouter basename="/cs122b_project2_war_exploded">
+        <BrowserRouter basename={process.env.PUBLIC_URL || "/"}>
             <RoutesElement />
         </BrowserRouter>
     )
