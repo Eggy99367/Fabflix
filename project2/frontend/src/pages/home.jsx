@@ -35,14 +35,14 @@ function Home () {
                 <div className={style.search_container}>
                     <div className={style.input_wrapper}>
                         <SearchIcon className={style.input_icon}/>
-                        <input type={"text"} id={"title"} className={style.login_input}
+                        <input type={"text"} id={"title"} className={style.search_input}
                                placeholder={"Title"} value={title}
                                onInput={(e) => {setTitle(e.target.value)}}></input>
                     </div>
                     {expand && (
                         <div className={style.input_wrapper}>
                             <SearchIcon className={style.input_icon}/>
-                            <input type={"text"} id={"year"} className={style.login_input}
+                            <input type={"text"} id={"year"} className={style.search_input}
                                    placeholder={"Year"} value={year}
                                    onInput={(e) => {setYear(e.target.value)}}></input>
                         </div>
@@ -50,7 +50,7 @@ function Home () {
                     {expand && (
                         <div className={style.input_wrapper}>
                             <SearchIcon className={style.input_icon}/>
-                            <input type={"text"} id={"director"} className={style.login_input}
+                            <input type={"text"} id={"director"} className={style.search_input}
                                    placeholder={"Director"} value={director}
                                    onInput={(e) => {setDirector(e.target.value)}}></input>
                         </div>
@@ -58,7 +58,7 @@ function Home () {
                     {expand && (
                         <div className={style.input_wrapper}>
                             <SearchIcon className={style.input_icon}/>
-                            <input type={"text"} id={"star"} className={style.login_input}
+                            <input type={"text"} id={"star"} className={style.search_input}
                                    placeholder={"Star"} value={star}
                                    onInput={(e) => {setStar(e.target.value)}}></input>
                         </div>
