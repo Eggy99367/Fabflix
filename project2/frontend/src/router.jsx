@@ -1,24 +1,24 @@
 import React, { useEffect } from "react";
 import { BrowserRouter, useRoutes, useLocation, useNavigate } from 'react-router-dom';
 import API from "./services/api";
-import LoginLayout from "./layouts/LoginLayout";
+// import LoginLayout from "./layouts/LoginLayout";
 import Login from "./pages/login";
 import Home from "./pages/home";
 
-const login_routes = [
-    {
-        path: '/login',
-        element: <LoginLayout />,
-        children: [
-            { index: true, element: <Login /> },
-            // { path: 'register', element: <Register /> },
-        ]
-    }
-];
+// const login_routes = [
+//     {
+//         path: '/login',
+//         element: <LoginLayout />,
+//         children: [
+//             { index: true, element: <Login /> },
+//             // { path: 'register', element: <Register /> },
+//         ]
+//     }
+// ];
 
 const all_routes = [
-    ...login_routes,
     {path: '/', element: <Home />},
+    {path: '/login', element: <Login />},
     {path: '*', element: <div>404 Not Found</div>}
 ]
 
