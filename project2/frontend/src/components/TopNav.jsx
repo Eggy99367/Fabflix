@@ -2,10 +2,23 @@ import React, {useState} from "react";
 import style from "../styles/topnav.module.css";
 import { ReactComponent as UserIcon } from '../assets/svgs/user-circle-icon.svg';
 import { ReactComponent as CartIcon } from '../assets/svgs/cart-icon.svg';
+import API from "../services/api";
 
 function TopNav () {
     const [itemCnt, setItemCnt] = useState(1);
     const [isHovering, setIsHovering] = useState(false);
+
+    const handelLogout = async () => {
+        try {
+            const response = API.post('/api/logout');
+            console.log(response);
+            window.location.href = process.env.NODE_ENV === 'production'
+                ? "/cs122b_project2_war_exploded/login"
+                : "/login";
+        } catch (error) {
+            console.error('log out error: ', error.response?.data || error.message);
+        }
+    }
 
     return (
         <div className={style.topnav}>
@@ -18,7 +31,7 @@ function TopNav () {
                      onMouseLeave={() => {setIsHovering(false)}}>
                     <UserIcon className={style.icon}/>
                     {isHovering && <div className={style.user_feature_container}>
-                        <p>Log out</p>
+                        <p onClick={handelLogout}>Log out</p>
                     </div>}
                 </div>
                 <div className={style.icon_wrapper}>
