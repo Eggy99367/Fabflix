@@ -1,0 +1,33 @@
+.topnav {
+    height: 50px;
+    background-color: #DEE2E6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo_container {
+    padding-left: 30px;
+    font-size: 2.2rem;
+    font-weight: bold;
+    text-align: center;
+    text-anchor: middle;
+}
+
+.function_container {
+    padding-right: 20px;
+    display: flex;
+}
+
+.icon_wrapper {
+    padding: 10px;
+}
+
+.icon_wrapper:hover {
+    background-color: #ADB5BD;
+}
+
+.icon {
+    width: 30px;
+    height: 30px;
+}
