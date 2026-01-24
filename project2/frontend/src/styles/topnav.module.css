@@ -21,10 +21,25 @@
 
 .icon_wrapper {
     padding: 10px;
+    position: relative;
 }
 
 .icon_wrapper:hover {
     background-color: #ADB5BD;
+}
+
+.item_count {
+    margin: 0;
+    padding: 1px 6px;
+    position: absolute;
+    border-radius: 35px;
+    top: 7px;
+    right: 5px;
+    background-color: red;
+    text-align: center;
+    font-size: 9px;
+    font-weight: bold;
+    color: white;
 }
 
 .icon {
