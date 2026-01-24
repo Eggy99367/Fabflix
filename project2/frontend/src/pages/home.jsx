@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import style from "../styles/home.module.css"
 import API from "../services/api";
+import TopNav from "../components/TopNav";
 import { ReactComponent as SearchIcon } from '../assets/svgs/search-icon.svg';
 import { ReactComponent as ExpandUpIcon } from '../assets/svgs/expand-up-icon.svg';
 import { ReactComponent as ExpandDownIcon } from '../assets/svgs/expand-down-icon.svg';
@@ -39,6 +40,7 @@ function Home () {
 
     return (
         <div className={style.home_layout}>
+            <TopNav />
             <div className={style.upper_container}>
                 <h1 className={style.welcome}>Welcome to Feblix</h1>
                 <div className={style.search_container}>
@@ -86,7 +88,7 @@ function Home () {
                     <h2>Browse by Title</h2>
                     <div className={style.option_container}>
                         {alphabets.map((letter) => (
-                            <a key={letter}>
+                            <a key={letter} href={`/movie_list?title=${letter}%`}>
                                 {letter}
                             </a>
                         ))}
@@ -96,7 +98,7 @@ function Home () {
                     <h2>Browse by Genre</h2>
                     <div className={style.option_container}>
                         {genres.map((letter) => (
-                            <a key={letter} className={style.tag}>
+                            <a key={letter} className={style.tag} href={`/movie_list?genre=${letter}`}>
                                 {letter}
                             </a>
                         ))}
