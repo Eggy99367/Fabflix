@@ -46,3 +46,39 @@
     width: 30px;
     height: 30px;
 }
+
+.user_feature_container {
+    background-color: #f65e5e;
+    position: absolute;
+    top:55px;
+    left: 50%;
+
+    min-height: 10px;
+    min-width: 100px;
+    transform: translateX(-50%);
+
+    border-radius: 15px;
+    padding: 10px 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.user_feature_container::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: transparent;
+}
+
+.user_feature_container:hover {
+    background-color: red;
+}
+
+.user_feature_container p {
+    text-align: center;
+    font-weight: bold;
+    color: white;
+}

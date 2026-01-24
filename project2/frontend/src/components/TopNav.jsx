@@ -5,6 +5,7 @@ import { ReactComponent as CartIcon } from '../assets/svgs/cart-icon.svg';
 
 function TopNav () {
     const [itemCnt, setItemCnt] = useState(1);
+    const [isHovering, setIsHovering] = useState(false);
 
     return (
         <div className={style.topnav}>
@@ -12,8 +13,13 @@ function TopNav () {
                 <h1>Fablix</h1>
             </div>
             <div className={style.function_container}>
-                <div className={style.icon_wrapper}>
+                <div className={style.icon_wrapper}
+                     onMouseEnter={() => {setIsHovering(true)}}
+                     onMouseLeave={() => {setIsHovering(false)}}>
                     <UserIcon className={style.icon}/>
+                    {isHovering && <div className={style.user_feature_container}>
+                        <p>Log out</p>
+                    </div>}
                 </div>
                 <div className={style.icon_wrapper}>
                     {itemCnt > 0 && <p className={style.item_count}>{itemCnt}</p>}
