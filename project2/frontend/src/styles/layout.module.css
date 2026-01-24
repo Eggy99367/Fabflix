@@ -1,0 +1,12 @@
+.layout_wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.main_content_container {
+    background-color: #DEE2E6;
+    flex-grow: 1;
+    margin: 0 auto 0 auto;
+    width: min(50rem, 95%);
+}
