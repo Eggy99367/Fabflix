@@ -5,6 +5,21 @@
     align-items: center;
 }
 
+.return_container {
+    display: flex;
+    gap: 5px;
+}
+
+.return_container:hover {
+    color: #61dafb;
+}
+
+.return_icon {
+    width: 20px;
+    height: 20px;
+    stroke: #61dafb;
+}
+
 .content_container {
     flex-grow: 1;
     display: grid;

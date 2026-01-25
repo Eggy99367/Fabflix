@@ -3,6 +3,8 @@ import MainLayout from "../layouts/MainLayout";
 import style from "../styles/movie_list.module.css"
 import API from "../services/api";
 
+import { ReactComponent as ReturnIcon} from "../assets/svgs/return-icon.svg";
+
 function MovieList () {
     const [genres, setGenres] = useState([])
     const alphabets = [...Array.from({ length: 26 }, (_, i) => String.fromCharCode(65 + i)), '*'];
@@ -18,7 +20,12 @@ function MovieList () {
     return (
       <MainLayout>
         <div className={style.top_padding_container}>
-            <p>return to home</p>
+            <a href={"/"}>
+                <div className={style.return_container}>
+                    <ReturnIcon className={style.return_icon}/>
+                    <p>return to home</p>
+                </div>
+            </a>
         </div>
         <div className={style.content_container}>
             <div className={style.browse_container}>
