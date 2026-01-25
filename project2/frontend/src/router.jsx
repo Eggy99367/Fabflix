@@ -4,6 +4,7 @@ import API from "./services/api";
 // import LoginLayout from "./layouts/LoginLayout";
 import Login from "./pages/login";
 import Home from "./pages/home";
+import MovieList from "./pages/MovieList";
 
 // const login_routes = [
 //     {
@@ -19,6 +20,7 @@ import Home from "./pages/home";
 const all_routes = [
     {path: '/', element: <Home />},
     {path: '/login', element: <Login />},
+    {path: '/movie_list', element: <MovieList />},
     {path: '*', element: <div>404 Not Found</div>}
 ]
 

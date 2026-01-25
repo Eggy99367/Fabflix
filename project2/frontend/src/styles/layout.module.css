@@ -7,7 +7,7 @@
 .main_content_container {
     flex-grow: 1;
     margin: 0 auto 0 auto;
-    width: min(50rem, 95%);
+    width: min(70rem, 95%);
     display: flex;
 }
 
