@@ -1,0 +1,81 @@
+.card {
+    width: 100%;
+    height: 220px;
+    background-color: #DEE2E6;
+    padding: 20px 20px 20px 10px;
+    display: flex;
+    gap: 10px;
+}
+
+.number_container {
+    /*background-color: red;*/
+    width: 40px;
+    display: flex;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.poster_container {
+    background-color: #6C757D;
+    width: 120px;
+    height: 180px;
+}
+
+.info_container {
+    flex: 1;
+    /*background-color: #f65e5e;*/
+}
+
+.row {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.movie_title {
+    font-size: 2rem;
+    font-weight: bolder;
+}
+
+.rating {
+    font-weight: bold;
+}
+
+.more_info_container {
+    display: flex;
+}
+
+.genres_column {
+    flex: 1;
+}
+
+.stars_column {
+    flex: 2;
+}
+
+.more_info_title {
+    border-bottom: 1px solid;
+    margin-bottom: 5px;
+}
+
+.price_container {
+    width: 160px;
+    /*background-color: aquamarine;*/
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.price {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.add_to_cart_btn {
+    padding: 10px 0;
+    background-color: #ADB5BD;
+    border-radius: 10px;
+    font-size: 1.2rem;
+}

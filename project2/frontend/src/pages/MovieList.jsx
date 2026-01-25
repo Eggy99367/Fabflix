@@ -1,9 +1,10 @@
 import React, {useState, useEffect} from "react";
 import { useLocation, useSearchParams } from "react-router-dom";
-import MainLayout from "../layouts/MainLayout";
-import PageNav from "../components/PageNav";
 import style from "../styles/movie_list.module.css"
 import API from "../services/api";
+import MainLayout from "../layouts/MainLayout";
+import PageNav from "../components/PageNav";
+import MovieCard from "../components/MovieCard";
 
 import { ReactComponent as ReturnIcon} from "../assets/svgs/return-icon.svg";
 
@@ -90,7 +91,7 @@ function MovieList () {
                     </select>
                 </div>
                 <div className={style.movie_cards_container}>
-
+                    <MovieCard />
                 </div>
                 <PageNav
                     curPage={page}
