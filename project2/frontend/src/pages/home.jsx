@@ -97,9 +97,9 @@ function Home () {
                 <div className={style.browse_container}>
                     <h2>Browse by Genre</h2>
                     <div className={style.option_container}>
-                        {genres.map((letter) => (
-                            <a key={letter} className={style.tag} href={`/movie_list?genre=${letter}`}>
-                                {letter}
+                        {genres.map((genre) => (
+                            <a key={genre} className={style.tag} href={`/movie_list?genre=${genre}`}>
+                                {genre}
                             </a>
                         ))}
                     </div>

@@ -7,8 +7,8 @@ import API from "../services/api";
 
 function Login () {
     let navigate = useNavigate();
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
+    const [email, setEmail] = useState("a@email.com");
+    const [password, setPassword] = useState("a2");
     const [err, setErr] = useState("");
 
     const handleLogin = async () => {
