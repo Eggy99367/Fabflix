@@ -3,6 +3,7 @@ import style from "../styles/topnav.module.css";
 import { ReactComponent as UserIcon } from '../assets/svgs/user-circle-icon.svg';
 import { ReactComponent as CartIcon } from '../assets/svgs/cart-icon.svg';
 import API from "../services/api";
+import baseUrl from "../services/baseUrl";
 
 function TopNav () {
     const [itemCnt, setItemCnt] = useState(1);
@@ -12,9 +13,7 @@ function TopNav () {
         try {
             const response = API.post('/api/logout');
             console.log(response);
-            window.location.href = process.env.NODE_ENV === 'production'
-                ? "/cs122b_project2_war_exploded/login"
-                : "/login";
+            window.location.href = `${baseUrl}/login`;
         } catch (error) {
             console.error('log out error: ', error.response?.data || error.message);
         }
@@ -23,7 +22,7 @@ function TopNav () {
     return (
         <div className={style.topnav}>
             <div className={style.logo_container}>
-                <h1>Fablix</h1>
+                <h1><a href={`${baseUrl}/`}>Fablix</a></h1>
             </div>
             <div className={style.function_container}>
                 <div className={style.icon_wrapper}

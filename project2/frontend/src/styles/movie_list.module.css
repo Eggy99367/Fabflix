@@ -46,6 +46,7 @@
 
 .browse_container a:hover {
     text-decoration: underline;
+    color: #4d76fa;
 }
 
 .list_container {
@@ -68,7 +69,7 @@
 }
 
 .movie_cards_container {
-    background-color: #6c6cfd;
+    /*background-color: #6c6cfd;*/
     margin-bottom: 20px;
     display: flex;
     flex-direction: column;

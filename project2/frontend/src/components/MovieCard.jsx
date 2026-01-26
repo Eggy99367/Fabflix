@@ -1,39 +1,49 @@
 import React from "react";
 import style from "../styles/movie_card.module.css"
+import baseUrl from "../services/baseUrl";
 
-function MovieCard ({number, movie,}) {
+function MovieCard ({number, movie}) {
     return (
         <div className={style.card}>
             <div className={style.number_container}>
-                <p>1</p>
+                <p>{number + 1}</p>
             </div>
             <div className={style.poster_container}>
             </div>
             <div className={style.info_container}>
                 <div className={style.row}>
-                    <p className={style.movie_title}>Movie Title</p>
-                    <p className={style.rating}>⭐️ 9.3</p>
+                    <p className={style.movie_title}><a href={`${baseUrl}/movie?id=${movie.id}`}>{movie.title}</a></p>
+                    <p className={style.rating}>⭐️ {movie.rating}</p>
                 </div>
                 <div className={style.row}>
-                    <p>2004</p>
-                    <p>director: <a>director_name</a></p>
+                    <p>{movie.year}</p>
+                    <p>director: <a>{movie.director}</a></p>
                 </div>
                 <div className={style.more_info_container}>
                     <div className={style.genres_column}>
                         <div className={style.more_info_title}>
                             <p>Genres</p>
                         </div>
-                        <p>1</p>
-                        <p>1</p>
-                        <p>1</p>
+                        {
+                            movie.genres.sort().slice(0, 3).map((genre) => (
+                                <p><a href={`${baseUrl}/movie_list?genre=${genre}`}>{genre}</a></p>
+                            ))
+                        }
                     </div>
                     <div className={style.stars_column}>
                         <div className={style.more_info_title}>
                             <p>Stars</p>
                         </div>
-                        <p>1</p>
-                        <p>1</p>
-                        <p>1</p>
+                        {
+                            movie.stars.sort((a, b) => {
+                                if(a.movie_count === b.movie_count){
+                                    return a.name.localeCompare(b.name)
+                                }
+                                return b.movie_count - a.movie_count
+                            }).slice(0, 3).map((star) => (
+                                <p><a href={`${baseUrl}/star?id=${star.id}`}>{star.name}</a></p>
+                            ))
+                        }
                     </div>
                 </div>
             </div>

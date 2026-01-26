@@ -3,6 +3,7 @@ import style from "../styles/pagenav.module.css"
 import {ReactComponent as ExpandLeft} from "../assets/svgs/expand-left-icon.svg";
 import {ReactComponent as ExpandRight} from "../assets/svgs/expand-right-icon.svg";
 import { useLocation, useSearchParams } from "react-router-dom";
+import baseUrl from "../services/baseUrl";
 
 function PageNav ({ curPage, rpp, resultCnt, condition}) {
     const location = useLocation();
@@ -14,7 +15,7 @@ function PageNav ({ curPage, rpp, resultCnt, condition}) {
     const getHref = (page) => {
         const params = new URLSearchParams(searchParams);
         params.set("page", page);
-        return `${location.pathname}?${params.toString()}`
+        return `${baseUrl}${location.pathname}?${params.toString()}`
     }
 
     return (

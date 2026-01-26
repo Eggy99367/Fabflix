@@ -6,17 +6,6 @@ import Login from "./pages/login";
 import Home from "./pages/home";
 import MovieList from "./pages/MovieList";
 
-// const login_routes = [
-//     {
-//         path: '/login',
-//         element: <LoginLayout />,
-//         children: [
-//             { index: true, element: <Login /> },
-//             // { path: 'register', element: <Register /> },
-//         ]
-//     }
-// ];
-
 const all_routes = [
     {path: '/', element: <Home />},
     {path: '/login', element: <Login />},

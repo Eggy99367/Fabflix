@@ -36,6 +36,13 @@
 .movie_title {
     font-size: 2rem;
     font-weight: bolder;
+    /*line-height: 40px;*/
+    line-height: 1.1;
+}
+
+.movie_title:hover {
+    text-decoration: underline;
+    color: #4d76fa;
 }
 
 .rating {
@@ -44,6 +51,7 @@
 
 .more_info_container {
     display: flex;
+    margin-top: 10px;
 }
 
 .genres_column {
@@ -57,6 +65,11 @@
 .more_info_title {
     border-bottom: 1px solid;
     margin-bottom: 5px;
+}
+
+.more_info_container a:hover {
+    text-decoration: underline;
+    color: #4d76fa;
 }
 
 .price_container {
@@ -78,4 +91,16 @@
     background-color: #ADB5BD;
     border-radius: 10px;
     font-size: 1.2rem;
+}
+
+.add_to_cart_btn:hover {
+    background-color: #6C757D;
+    font-weight: bolder;
+    color: white;
+}
+
+.add_to_cart_btn:active {
+    background-color: #495057;
+    font-weight: bolder;
+    color: white;
 }

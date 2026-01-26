@@ -2,6 +2,7 @@ import React, {useState, useEffect} from "react";
 import { useLocation, useSearchParams } from "react-router-dom";
 import style from "../styles/movie_list.module.css"
 import API from "../services/api";
+import baseUrl from "../services/baseUrl";
 import MainLayout from "../layouts/MainLayout";
 import PageNav from "../components/PageNav";
 import MovieCard from "../components/MovieCard";
@@ -58,7 +59,7 @@ function MovieList () {
     return (
       <MainLayout>
         <div className={style.top_padding_container}>
-            <a href={"/"}>
+            <a href={`${baseUrl}/`}>
                 <div className={style.return_container}>
                     <ReturnIcon className={style.return_icon}/>
                     <p>return to home</p>
@@ -70,13 +71,13 @@ function MovieList () {
                 <div className={style.browse_category}>
                     <h3>Browse Genres</h3>
                     {genres.map((genre) => (
-                        <a key={genre} href={`/movie_list?genre=${genre}`}>{genre}</a>
+                        <a key={genre} href={`${baseUrl}/movie_list?genre=${genre}`}>{genre}</a>
                     ))}
                 </div>
                 <div className={style.browse_category}>
                     <h3>Browse Title</h3>
                     {alphabets.map((letter) => (
-                        <a key={letter} href={`/movie_list?startWith=${letter}`}>{letter}</a>
+                        <a key={letter} href={`${baseUrl}/movie_list?startWith=${letter}`}>{letter}</a>
                     ))}
                 </div>
             </div>
