@@ -88,7 +88,7 @@ function Home () {
                     <h2>Browse by Title</h2>
                     <div className={style.option_container}>
                         {alphabets.map((letter) => (
-                            <a key={letter} href={`/movie_list?title=${letter}%`}>
+                            <a key={letter} href={`/movie_list?startWith=${letter}`}>
                                 {letter}
                             </a>
                         ))}

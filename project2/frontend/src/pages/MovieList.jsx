@@ -16,8 +16,9 @@ function MovieList () {
 
     const [rpp, setRpp] = useState(parseInt(searchParams.get("rpp")) || 25);
     const [resultCnt, setResultCnt] = useState(103);
-
     const [genres, setGenres] = useState([])
+    const [movies, setMovies] = useState([])
+
     const alphabets = [...Array.from({ length: 26 }, (_, i) => String.fromCharCode(65 + i)), '*'];
 
     const rppOptions = [
@@ -40,9 +41,18 @@ function MovieList () {
             .catch(err => {
                 console.error("Fetch Genres Error:", err.response?.status);
             });
-        console.log(location.search);
         API.get("api/movies" + location.search)
-            .then(res => console.log(res))
+            .then(res => {
+                setMovies(res.data);
+                console.log(res);
+                console.log(res.data[1].stars.sort((a, b) => {
+                    if(a.movie_count === b.movie_count){
+                        return a.name.localeCompare(b.name)
+                    }
+                    return b.movie_count - a.movie_count
+                }));
+            })
+            .catch(err => console.error("Fetch Movies Error:", err.response?.status))
     }, [])
 
     return (
@@ -66,7 +76,7 @@ function MovieList () {
                 <div className={style.browse_category}>
                     <h3>Browse Title</h3>
                     {alphabets.map((letter) => (
-                        <a key={letter} href={`/movie_list?title=${letter}%`}>{letter}</a>
+                        <a key={letter} href={`/movie_list?startWith=${letter}`}>{letter}</a>
                     ))}
                 </div>
             </div>
@@ -95,7 +105,9 @@ function MovieList () {
                     </select>
                 </div>
                 <div className={style.movie_cards_container}>
-                    <MovieCard />
+                    {movies.map((movie, index) => (
+                        <MovieCard number={index} movie={movie}/>
+                    ))}
                 </div>
                 <PageNav
                     curPage={page}
