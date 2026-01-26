@@ -3,17 +3,23 @@ import com.google.gson.JsonObject;
 
 import javax.naming.InitialContext;
 import javax.naming.NamingException;
+
+import com.google.gson.JsonParser;
 import jakarta.servlet.ServletConfig;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import javax.sql.DataSource;
+import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.Statement;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 
 
 // Declaring a WebServlet called StarsServlet, which maps to url "/api/stars"
@@ -23,6 +29,26 @@ public class MoviesServlet extends HttpServlet {
 
     // Create a dataSource which registered in web.
     private DataSource dataSource;
+
+    private boolean contains(JsonArray array, String value) {
+        if (value == null) return false;
+        for (int i = 0; i < array.size(); i++) {
+            if (array.get(i).getAsString().equals(value)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    boolean containsStar(JsonArray array, String starId) {
+        if (starId == null) return false;
+        for (int i = 0; i < array.size(); i++) {
+            if (array.get(i).getAsJsonObject().get("id").getAsString().equals(starId)) {
+                return true;
+            }
+        }
+        return false;
+    }
 
     public void init(ServletConfig config) {
         try {
@@ -36,66 +62,153 @@ public class MoviesServlet extends HttpServlet {
      * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
      */
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
-
-        response.setContentType("application/json"); // Response mime type
-
-        // Output stream to STDOUT
+        response.setContentType("application/json");
         PrintWriter out = response.getWriter();
 
-        // Get a connection from dataSource and let resource manager close the connection after usage.
+        String title = request.getParameter("title");
+        String startWith = request.getParameter("startWith");
+        String year = request.getParameter("year");
+        String director = request.getParameter("director");
+        String star = request.getParameter("star");
+        String genre = request.getParameter("genre");
+        String rppStr = request.getParameter("rpp");
+        String pageStr = request.getParameter("page");
+
+//        StringBuilder sb = new StringBuilder();
+//        String line;
+//        try (BufferedReader reader = request.getReader()) {
+//            while ((line = reader.readLine()) != null) {
+//                sb.append(line);
+//            }
+//        }
+//
+//        JsonObject data = JsonParser.parseString(sb.toString()).getAsJsonObject();
+//        String title = data.get("title").getAsString();
+//        String startWith = data.get("startWith").getAsString();
+//        String year = data.get("year").getAsString();
+//        String director = data.get("director").getAsString();
+//        String star = data.get("star").getAsString();
+//        String genre = data.get("genre").getAsString();
+//        String rppStr = data.get("rpp").getAsString();
+//        String pageStr = data.get("page").getAsString();
+
+        int rpp;
+        int page;
+
+        if (rppStr == null || rppStr.isEmpty()) {
+            rpp = 20;
+        } else {
+            try {
+                rpp = Integer.parseInt(rppStr);
+            } catch (NumberFormatException e) {
+                rpp = 20;
+            }
+        }
+        if (pageStr == null || pageStr.isEmpty()) {
+            page = 1;
+        } else {
+            try {
+                page = Integer.parseInt(pageStr);
+            } catch (NumberFormatException e) {
+                page = 1;
+            }
+        }
+
+        int offset = (page - 1) * rpp;
+
         try (Connection conn = dataSource.getConnection()) {
 
-            // Declare our statement
             Statement statement = conn.createStatement();
 
-            String query = "SELECT t.id, t.title, t.year, t.director, t.rating, " +
-                    "    SUBSTRING_INDEX(GROUP_CONCAT(DISTINCT g.name ORDER BY g.name SEPARATOR ', '),', ',3) AS genres, " +
-                    "    SUBSTRING_INDEX(GROUP_CONCAT(DISTINCT CONCAT(s.id, ':', s.name) ORDER BY s.name SEPARATOR ', '),', ',3) AS stars " +
-                    "FROM ( " +
-                    "         SELECT m.id, m.title, m.year, m.director, r.rating " +
-                    "         FROM movies m " +
-                    "         JOIN ratings r ON m.id = r.movieId " +
-                    "         ORDER BY r.rating DESC " +
-                    "         LIMIT 20 " +
-                    "     ) AS t " +
-                    "         LEFT JOIN genres_in_movies gim ON gim.movieId = t.id " +
-                    "         LEFT JOIN genres g ON g.id = gim.genreId " +
-                    "         LEFT JOIN stars_in_movies sim ON sim.movieId = t.id " +
-                    "         LEFT JOIN stars s ON s.id = sim.starId " +
-                    "GROUP BY " +
-                    "    t.id, t.title, t.year, t.director, t.rating " +
-                    "ORDER BY " +
-                    "    t.rating DESC;";
+            String where_condition = "where 1 = 1\n";
 
+            if (title != null) where_condition = where_condition + "and m.title like '%" + title + "%'\n";
+            if (startWith != null) where_condition = where_condition + "and m.title like '" + startWith + "%'\n";
+            if (year != null) where_condition = where_condition + "and m.year = " + year + "\n";
+            if (director != null) where_condition = where_condition + "and m.director like '%" + director + "%'\n";
+            if (star != null){
+                String star_query = "and exists(\n" +
+                        "    select 1 from stars_in_movies sim\n" +
+                        "    inner join stars s on s.id = sim.starId\n" +
+                        "    where sim.movieId = m.id and s.name like '%" + star + "%'\n" +
+                        ")";
+                where_condition = where_condition + star_query;
+            }
+            if (genre != null){
+                String genre_query = "and exists(\n" +
+                        "    select 1 from genres_in_movies gim\n" +
+                        "    inner join genres g on g.id = gim.genreId\n" +
+                        "    where gim.movieId = m.id and g.name = '" + genre + "'\n" +
+                        ")";
+                where_condition = where_condition + genre_query;
+            }
+
+            String query = "select\n" +
+                    "    m.id, m.title, m.year, m.director, r.rating,\n" +
+                    "    g.name as genre,\n" +
+                    "    s.id as star_id, s.name as star,\n" +
+                    "    (select count(*) from stars_in_movies sim2 where sim2.starId = s.id) as movie_count\n" +
+                    "from (\n" +
+                    "         select m.id, m.title, m.year, m.director\n" +
+                    "         from movies m\n" +
+                                where_condition +
+                    "         limit " + String.valueOf(rpp) + " offset " + String.valueOf(offset) + "\n" +
+                    "      ) as m\n" +
+                    "    left join ratings r on m.id = r.movieId\n" +
+                    "    left join genres_in_movies gim on m.id = gim.movieId\n" +
+                    "    left join genres g on gim.genreId = g.id\n" +
+                    "    left join stars_in_movies sim on m.id = sim.movieId\n" +
+                    "    left join stars s on sim.starId = s.id;";
             // Perform the query
             ResultSet rs = statement.executeQuery(query);
-
-            JsonArray jsonArray = new JsonArray();
+            Map<String, JsonObject> movieMap = new LinkedHashMap<>();
 
             // Iterate through each row of rs
             while (rs.next()) {
-                // Create a JsonObject based on the data we retrieve from rs
-                JsonObject jsonObject = new JsonObject();
+                String id = rs.getString("id");
+                if (!movieMap.containsKey(id)){
+                    JsonObject movie = new JsonObject();
 
-                jsonObject.addProperty("id", rs.getString("id"));
-                jsonObject.addProperty("title", rs.getString("title"));
-                jsonObject.addProperty("year", rs.getString("year"));
-                jsonObject.addProperty("director", rs.getString("director"));
-                jsonObject.addProperty("rating", rs.getString("rating"));
-                jsonObject.addProperty("genres", rs.getString("genres"));
-                jsonObject.addProperty("stars", rs.getString("stars"));
+                    movie.addProperty("id", id);
+                    movie.addProperty("title", rs.getString("title"));
+                    movie.addProperty("year", rs.getString("year"));
+                    movie.addProperty("director", rs.getString("director"));
+                    movie.addProperty("rating", rs.getString("rating"));
+                    movie.add("genres", new JsonArray());
+                    movie.add("stars", new JsonArray());
 
-                jsonArray.add(jsonObject);
+                    movieMap.put(id, movie);
+                }
+
+                JsonObject currentMovie = movieMap.get(id);
+
+                String genreName = rs.getString("genre");
+                JsonArray genresArray = currentMovie.getAsJsonArray("genres");
+                if (genreName != null && !contains(genresArray, genreName)) {
+                    genresArray.add(genreName);
+                }
+
+                String starId = rs.getString("star_id");
+                String starName = rs.getString("star");
+                String movieCount = rs.getString("movie_count");
+
+                JsonArray starsArray = currentMovie.getAsJsonArray("stars");
+                if (starId != null && !containsStar(starsArray, starId)) {
+                    JsonObject starObj = new JsonObject();
+                    starObj.addProperty("id", starId);
+                    starObj.addProperty("name", starName);
+                    starObj.addProperty("movie_count", movieCount);
+                    starsArray.add(starObj);
+                }
             }
             rs.close();
             statement.close();
 
-            // Log to localhost log
-            request.getServletContext().log("getting " + jsonArray.size() + " results");
-
-            // Write JSON string to output
-            out.write(jsonArray.toString());
-            // Set response status to 200 (OK)
+            JsonArray finalResult = new JsonArray();
+            for (JsonObject m : movieMap.values()) {
+                finalResult.add(m);
+            }
+            out.write(finalResult.toString());
             response.setStatus(200);
 
         } catch (Exception e) {

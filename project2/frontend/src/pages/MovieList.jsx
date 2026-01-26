@@ -10,6 +10,7 @@ import { ReactComponent as ReturnIcon} from "../assets/svgs/return-icon.svg";
 
 function MovieList () {
     const [searchParams] = useSearchParams();
+    const location = useLocation();
 
     const page = parseInt(searchParams.get("page")) || 1;
 
@@ -39,6 +40,9 @@ function MovieList () {
             .catch(err => {
                 console.error("Fetch Genres Error:", err.response?.status);
             });
+        console.log(location.search);
+        API.get("api/movies" + location.search)
+            .then(res => console.log(res))
     }, [])
 
     return (
