@@ -73,35 +73,19 @@ public class MoviesServlet extends HttpServlet {
         String genre = request.getParameter("genre");
         String rppStr = request.getParameter("rpp");
         String pageStr = request.getParameter("page");
-
-//        StringBuilder sb = new StringBuilder();
-//        String line;
-//        try (BufferedReader reader = request.getReader()) {
-//            while ((line = reader.readLine()) != null) {
-//                sb.append(line);
-//            }
-//        }
-//
-//        JsonObject data = JsonParser.parseString(sb.toString()).getAsJsonObject();
-//        String title = data.get("title").getAsString();
-//        String startWith = data.get("startWith").getAsString();
-//        String year = data.get("year").getAsString();
-//        String director = data.get("director").getAsString();
-//        String star = data.get("star").getAsString();
-//        String genre = data.get("genre").getAsString();
-//        String rppStr = data.get("rpp").getAsString();
-//        String pageStr = data.get("page").getAsString();
+        String order = request.getParameter("order");
 
         int rpp;
         int page;
+        String orderQuery;
 
         if (rppStr == null || rppStr.isEmpty()) {
-            rpp = 20;
+            rpp = 25;
         } else {
             try {
                 rpp = Integer.parseInt(rppStr);
             } catch (NumberFormatException e) {
-                rpp = 20;
+                rpp = 25;
             }
         }
         if (pageStr == null || pageStr.isEmpty()) {
@@ -113,6 +97,17 @@ public class MoviesServlet extends HttpServlet {
                 page = 1;
             }
         }
+        if (order == null || order.isEmpty() || "0".equals(order)) {
+            orderQuery = "order by r.rating desc, m.title asc\n";
+        } else if ("1".equals(order)) {
+            orderQuery = "order by r.rating asc, m.title asc\n";
+        } else if ("2".equals(order)) {
+            orderQuery = "order by m.title desc, r.rating asc\n";
+        } else if ("3".equals(order)) {
+            orderQuery = "order by m.title asc, r.rating asc\n";
+        } else {
+            orderQuery = "order by r.rating desc, m.title asc\n";
+        }
 
         int offset = (page - 1) * rpp;
 
@@ -123,7 +118,13 @@ public class MoviesServlet extends HttpServlet {
             String where_condition = "where 1 = 1\n";
 
             if (title != null) where_condition = where_condition + "and m.title like '%" + title + "%'\n";
-            if (startWith != null) where_condition = where_condition + "and m.title like '" + startWith + "%'\n";
+            if (startWith != null) {
+                if ("*".equals(startWith)){
+                    where_condition = where_condition + "and m.title not regexp '^[a-z|A-Z]'\n";
+                } else {
+                    where_condition = where_condition + "and m.title like '" + startWith + "%'\n";
+                }
+            }
             if (year != null) where_condition = where_condition + "and m.year = " + year + "\n";
             if (director != null) where_condition = where_condition + "and m.director like '%" + director + "%'\n";
             if (star != null){
@@ -151,7 +152,9 @@ public class MoviesServlet extends HttpServlet {
                     "from (\n" +
                     "         select m.id, m.title, m.year, m.director\n" +
                     "         from movies m\n" +
+                    "         left join ratings r on m.id = r.movieId\n" +
                                 where_condition +
+                                orderQuery +
                     "         limit " + String.valueOf(rpp) + " offset " + String.valueOf(offset) + "\n" +
                     "      ) as m\n" +
                     "    left join ratings r on m.id = r.movieId\n" +
@@ -201,13 +204,23 @@ public class MoviesServlet extends HttpServlet {
                     starsArray.add(starObj);
                 }
             }
+
+
+            String resultCntQuery = "select count(*) as result_count from movies m " + where_condition;
+            rs = statement.executeQuery(resultCntQuery);
+            rs.next();
+            String resultCount = rs.getString("result_count");
+
             rs.close();
             statement.close();
 
-            JsonArray finalResult = new JsonArray();
+            JsonArray movies = new JsonArray();
             for (JsonObject m : movieMap.values()) {
-                finalResult.add(m);
+                movies.add(m);
             }
+            JsonObject finalResult = new JsonObject();
+            finalResult.add("movies", movies);
+            finalResult.addProperty("result_count", resultCount);
             out.write(finalResult.toString());
             response.setStatus(200);
 

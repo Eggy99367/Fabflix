@@ -13,7 +13,7 @@ function MovieCard ({number, movie}) {
             <div className={style.info_container}>
                 <div className={style.row}>
                     <p className={style.movie_title}><a href={`${baseUrl}/movie?id=${movie.id}`}>{movie.title}</a></p>
-                    <p className={style.rating}>⭐️ {movie.rating}</p>
+                    <p className={style.rating}>⭐️ {movie.rating || "N/A"}</p>
                 </div>
                 <div className={style.row}>
                     <p>{movie.year}</p>

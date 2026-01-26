@@ -1,5 +1,5 @@
-import React, {useState, useEffect} from "react";
-import { useLocation, useSearchParams } from "react-router-dom";
+import React, {useState, useEffect, use} from "react";
+import { useLocation, useSearchParams, useNavigate } from "react-router-dom";
 import style from "../styles/movie_list.module.css"
 import API from "../services/api";
 import baseUrl from "../services/baseUrl";
@@ -12,11 +12,13 @@ import { ReactComponent as ReturnIcon} from "../assets/svgs/return-icon.svg";
 function MovieList () {
     const [searchParams] = useSearchParams();
     const location = useLocation();
+    const navigate = useNavigate();
 
     const page = parseInt(searchParams.get("page")) || 1;
 
     const [rpp, setRpp] = useState(parseInt(searchParams.get("rpp")) || 25);
     const [resultCnt, setResultCnt] = useState(103);
+    const [order, setOrder] = useState(parseInt(searchParams.get("order")) || 0)
     const [genres, setGenres] = useState([])
     const [movies, setMovies] = useState([])
 
@@ -42,19 +44,36 @@ function MovieList () {
             .catch(err => {
                 console.error("Fetch Genres Error:", err.response?.status);
             });
+    }, []);
+
+    useEffect(() => {
         API.get("api/movies" + location.search)
             .then(res => {
-                setMovies(res.data);
+                setMovies(res.data.movies);
+                setResultCnt(res.data.result_count);
                 console.log(res);
-                console.log(res.data[1].stars.sort((a, b) => {
-                    if(a.movie_count === b.movie_count){
-                        return a.name.localeCompare(b.name)
-                    }
-                    return b.movie_count - a.movie_count
-                }));
             })
             .catch(err => console.error("Fetch Movies Error:", err.response?.status))
     }, [])
+
+    const getHref = (param_name, value) => {
+        const params = new URLSearchParams(searchParams);
+        params.set(param_name, value);
+        params.delete("page");
+        return `${baseUrl}${location.pathname}?${params.toString()}`
+    }
+
+    const handleRppChange = (value) => {
+        console.log(value);
+        setRpp(value);
+        window.location.href = getHref("rpp", value);
+    }
+
+    const handleOrderChange = (value) => {
+        console.log(value);
+        setOrder(value);
+        window.location.href = getHref("order", value);
+    }
 
     return (
       <MainLayout>
@@ -84,9 +103,9 @@ function MovieList () {
             <div className={style.list_container}>
                 <div className={style.display_options_container}>
                     <div className={style.display_setting_container}>
-                        <p>{(page - 1) * rpp + 1}-{Math.min(page * rpp, resultCnt)} of 100 results</p>
+                        <p>{(page - 1) * rpp + 1}-{Math.min(page * rpp, resultCnt)} of {resultCnt} results</p>
                         <p>display
-                            <select value={rpp} className={style.rpp_select} onChange={(e) => {setRpp(e.target.value)}}>
+                            <select value={rpp} className={style.rpp_select} onChange={(e) => {handleRppChange(e.target.value)}}>
                                 {rppOptions.map((option) => (
                                     <option key={option.value} value={option.value}>
                                         {option.value}
@@ -96,8 +115,7 @@ function MovieList () {
                             results per page
                         </p>
                     </div>
-                    <select value={rpp} onChange={(e) => {setRpp(e.target.value)}}>
-                        <option value="" disabled>Select an option</option>
+                    <select value={order} onChange={(e) => {handleOrderChange(e.target.value)}}>
                         {orderOptions.map((option) => (
                             <option key={option.key} value={option.value}>
                                 {option.key}
@@ -107,7 +125,7 @@ function MovieList () {
                 </div>
                 <div className={style.movie_cards_container}>
                     {movies.map((movie, index) => (
-                        <MovieCard number={index} movie={movie}/>
+                        <MovieCard number={(page - 1) * rpp + index} movie={movie}/>
                     ))}
                 </div>
                 <PageNav

@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { ReactComponent as UserIcon } from '../assets/svgs/user-icon.svg';
 import { ReactComponent as PasswordIcon } from '../assets/svgs/password-icon.svg';
 import API from "../services/api";
+import baseUrl from "../services/baseUrl";
 
 function Login () {
     let navigate = useNavigate();
@@ -17,9 +18,7 @@ function Login () {
                 email: email,
                 password: password
             })
-            window.location.href = process.env.NODE_ENV === 'production'
-                ? "/cs122b_project2_war_exploded/"
-                : "/";
+            window.location.href = `${baseUrl}/`;
         } catch (error) {
             setErr("Email or Password incorrect!");
             console.error('login error: ', error.response?.data || error.message);
