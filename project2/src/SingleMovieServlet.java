@@ -16,7 +16,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Statement;
 
-@WebServlet(name = "SingleMovieServlet", urlPatterns = "/api/single-movie")
+@WebServlet(name = "SingleMovieServlet", urlPatterns = "/api/movie")
 public class SingleMovieServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
 
@@ -65,9 +65,9 @@ public class SingleMovieServlet extends HttpServlet {
             while (rs.next()) {
                 genres.add(rs.getString("name"));
             }
-            json.addProperty("genres", genres.toString());
+            json.add("genres", genres);
 
-            String get_stars_query = "select s.id, s.name, s.birthYear from stars s " +
+            String get_stars_query = "select s.id, s.name, s.birthYear, (select count(*) from stars_in_movies sim2 where sim2.starId = s.id) as movie_count from stars s " +
                     "where s.id in (select sim.starId from stars_in_movies sim where sim.movieId = ?);";
             statement = conn.prepareStatement(get_stars_query);
             statement.setString(1, id);
@@ -79,9 +79,10 @@ public class SingleMovieServlet extends HttpServlet {
                 star.addProperty("id", rs.getString("id"));
                 star.addProperty("name", rs.getString("name"));
                 star.addProperty("year", rs.getString("birthYear"));
+                star.addProperty("movie_count", rs.getInt("movie_count"));
                 stars.add(star);
             }
-            json.addProperty("stars", stars.toString());
+            json.add("stars", stars);
 
 
             rs.close();

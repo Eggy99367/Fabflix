@@ -1,11 +1,34 @@
 import React, {useState, useEffect} from "react";
-import MainLayout from "../layouts/MainLayout";
+import { useLocation, useSearchParams, useNavigate } from "react-router-dom";
 import API from "../services/api";
 import baseUrl from "../services/baseUrl";
 import style from "../styles/single_result.module.css";
+import MainLayout from "../layouts/MainLayout";
+import StarCard from "../components/StarCard";
 import { ReactComponent as ReturnIcon} from "../assets/svgs/return-icon.svg";
 
+const star = {
+    id: "sample_id",
+    name: "name",
+    year_of_birth: "2004",
+}
+
+
 function Movie () {
+    const [searchParams] = useSearchParams();
+
+    const movieId = searchParams.get("id");
+    const [movie, setMovie] = useState({})
+
+    useEffect(() => {
+        API.get("api/movie?id=" + movieId)
+            .then(res => {
+                console.log(res);
+                setMovie(res.data);
+            })
+            .catch(err => console.error("Fetch Movie Error:", err.response?.status))
+    }, [])
+
     return (
         <MainLayout>
             <div className={style.top_padding_container}>
@@ -20,12 +43,16 @@ function Movie () {
                 <div className={style.info_container}>
                     <div className={style.photo}></div>
                     <div className={style.left_info_container}>
-                        <p className={style.title}>Movie Title</p>
+                        <p className={style.title}>{movie.title}</p>
                         <div className={style.tags_container}>
-                            <p>tag</p>
+                            {movie.genres?.sort().map((genre) => (
+                                <a key={genre} className={style.tag} href={`${baseUrl}/movie_list?genre=${genre}`}>
+                                    {genre}
+                                </a>
+                            ))}
                         </div>
-                        <p className={style.info}>Year: 2000</p>
-                        <p className={style.info}>Director: name</p>
+                        <p className={style.info}>Year: {movie.year}</p>
+                        <p className={style.info}>Director: {movie.director}</p>
                     </div>
                     <div className={style.right_info_container}>
                         <p className={style.title}>⭐️9.3</p>
@@ -34,6 +61,16 @@ function Movie () {
                 </div>
                 <div className={style.cards_container}>
                     <p className={style.cards_title}>Stars</p>
+                    {
+                        movie.stars?.sort((a, b) => {
+                            if(a.movie_count === b.movie_count){
+                                return a.name.localeCompare(b.name)
+                            }
+                            return b.movie_count - a.movie_count
+                        }).map(((star, index) => (
+                            <StarCard number={index} star={star} />
+                        )))
+                    }
                 </div>
             </div>
         </MainLayout>

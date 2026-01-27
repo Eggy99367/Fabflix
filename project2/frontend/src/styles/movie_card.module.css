@@ -7,11 +7,29 @@
     gap: 10px;
 }
 
+.star_card {
+    width: 100%;
+    background-color: #DEE2E6;
+    padding: 20px 20px 20px 10px;
+    display: flex;
+    gap: 10px;
+}
+
 .number_container {
     /*background-color: red;*/
     width: 40px;
     display: flex;
     justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.star_number_container {
+    /*background-color: red;*/
+    width: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     font-size: 1.5rem;
     font-weight: bold;
 }
@@ -34,6 +52,7 @@
 }
 
 .movie_title {
+    width: fit-content;
     font-size: 2rem;
     font-weight: bolder;
     /*line-height: 40px;*/

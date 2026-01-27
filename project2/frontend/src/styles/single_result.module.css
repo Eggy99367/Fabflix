@@ -59,6 +59,23 @@
     width: 100%;
     /*background-color: dodgerblue;*/
     font-size: 1.2rem;
+    gap: 10px;
+}
+
+.tag {
+    background-color: #ADB5BD;
+    padding: 5px 20px;
+    border-radius: 20px;
+}
+
+.tag:hover {
+    background-color: #6C757D;
+    color: white;
+}
+
+.tag:active {
+    background-color: #495057;
+    color: white;
 }
 
 .info {
@@ -77,7 +94,7 @@
 
 
 .cards_container {
-    background-color: #f65e5e;
+    background-color: #ADB5BD;
     flex: 1;
     padding: 10px;
     display: flex;

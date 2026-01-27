@@ -140,7 +140,7 @@ function Home () {
                 <div className={style.browse_container}>
                     <h2>Browse by Genre</h2>
                     <div className={style.option_container}>
-                        {genres.map((genre) => (
+                        {genres?.map((genre) => (
                             <a key={genre} className={style.tag} href={`${baseUrl}/movie_list?genre=${genre}`}>
                                 {genre}
                             </a>
