@@ -7,13 +7,6 @@ import MainLayout from "../layouts/MainLayout";
 import StarCard from "../components/StarCard";
 import { ReactComponent as ReturnIcon} from "../assets/svgs/return-icon.svg";
 
-const star = {
-    id: "sample_id",
-    name: "name",
-    year_of_birth: "2004",
-}
-
-
 function Movie () {
     const [searchParams] = useSearchParams();
 

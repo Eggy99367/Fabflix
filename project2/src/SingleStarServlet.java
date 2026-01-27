@@ -14,9 +14,11 @@ import java.io.PrintWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 // Declaring a WebServlet called SingleStarServlet, which maps to url "/api/single-star"
-@WebServlet(name = "SingleStarServlet", urlPatterns = "/api/single-star")
+@WebServlet(name = "SingleStarServlet", urlPatterns = "/api/star")
 public class SingleStarServlet extends HttpServlet {
     private static final long serialVersionUID = 2L;
 
@@ -29,6 +31,26 @@ public class SingleStarServlet extends HttpServlet {
         } catch (NamingException e) {
             e.printStackTrace();
         }
+    }
+
+    private boolean contains(JsonArray array, String value) {
+        if (value == null) return false;
+        for (int i = 0; i < array.size(); i++) {
+            if (array.get(i).getAsString().equals(value)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    boolean containsStar(JsonArray array, String starId) {
+        if (starId == null) return false;
+        for (int i = 0; i < array.size(); i++) {
+            if (array.get(i).getAsJsonObject().get("id").getAsString().equals(starId)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
@@ -53,8 +75,7 @@ public class SingleStarServlet extends HttpServlet {
             // Get a connection from dataSource
 
             // Construct a query with parameter represented by "?"
-            String query = "SELECT * from stars as s, stars_in_movies as sim, movies as m " +
-                    "where m.id = sim.movieId and sim.starId = s.id and s.id = ?";
+            String query = "SELECT * from stars as s where s.id = ?";
 
             // Declare our statement
             PreparedStatement statement = conn.prepareStatement(query);
@@ -66,38 +87,91 @@ public class SingleStarServlet extends HttpServlet {
             // Perform the query
             ResultSet rs = statement.executeQuery();
 
-            JsonArray jsonArray = new JsonArray();
+            JsonObject star = new JsonObject();
 
             // Iterate through each row of rs
             while (rs.next()) {
 
-                String starId = rs.getString("starId");
-                String starName = rs.getString("name");
-                String starDob = rs.getString("birthYear");
-
-                String movieId = rs.getString("movieId");
-                String movieTitle = rs.getString("title");
-                String movieYear = rs.getString("year");
-                String movieDirector = rs.getString("director");
-
-                // Create a JsonObject based on the data we retrieve from rs
-
-                JsonObject jsonObject = new JsonObject();
-                jsonObject.addProperty("star_id", starId);
-                jsonObject.addProperty("star_name", starName);
-                jsonObject.addProperty("star_dob", starDob);
-                jsonObject.addProperty("movie_id", movieId);
-                jsonObject.addProperty("movie_title", movieTitle);
-                jsonObject.addProperty("movie_year", movieYear);
-                jsonObject.addProperty("movie_director", movieDirector);
-
-                jsonArray.add(jsonObject);
+                String s_id = rs.getString("id");
+                String name = rs.getString("name");
+                String year_of_birth = rs.getString("birthYear");
+                star.addProperty("id", s_id);
+                star.addProperty("name", name);
+                star.addProperty("year_of_birth", year_of_birth);
             }
+            System.out.println("star");
+
+            String movies_query = "SELECT\n" +
+                    "    m.id, m.title, m.year, m.director, r.rating,\n" +
+                    "    g.name AS genre,\n" +
+                    "    s.id AS star_id, s.name AS star,\n" +
+                    "    (SELECT COUNT(*) FROM stars_in_movies sim2 WHERE sim2.starId = s.id) AS movie_count\n" +
+                    "from (select movieId as id from stars_in_movies sim2 where sim2.starId = ?) sim\n" +
+                    "left join movies m on m.id = sim.id\n" +
+                    "left join ratings r on m.id = r.movieId\n" +
+                    "LEFT JOIN genres_in_movies gim ON m.id = gim.movieId\n" +
+                    "LEFT JOIN genres g ON gim.genreId = g.id\n" +
+                    "LEFT JOIN stars_in_movies sim ON m.id = sim.movieId\n" +
+                    "LEFT JOIN stars s ON sim.starId = s.id;";
+
+            statement = conn.prepareStatement(movies_query);
+            statement.setString(1, id);
+
+            rs = statement.executeQuery();
+            Map<String, JsonObject> movieMap = new LinkedHashMap<>();
+            System.out.println("star2");
+
+
+            while (rs.next()) {
+                String m_id = rs.getString("id");
+                if (!movieMap.containsKey(m_id)){
+                    JsonObject movie = new JsonObject();
+
+                    movie.addProperty("id", m_id);
+                    movie.addProperty("title", rs.getString("title"));
+                    movie.addProperty("year", rs.getInt("year"));
+                    movie.addProperty("director", rs.getString("director"));
+                    movie.addProperty("rating", rs.getString("rating"));
+                    movie.add("genres", new JsonArray());
+                    movie.add("stars", new JsonArray());
+
+                    movieMap.put(m_id, movie);
+                }
+
+                JsonObject currentMovie = movieMap.get(m_id);
+
+                String genreName = rs.getString("genre");
+                JsonArray genresArray = currentMovie.getAsJsonArray("genres");
+                if (genreName != null && !contains(genresArray, genreName)) {
+                    genresArray.add(genreName);
+                }
+
+                String starId = rs.getString("star_id");
+                String starName = rs.getString("star");
+                String movieCount = rs.getString("movie_count");
+
+                JsonArray starsArray = currentMovie.getAsJsonArray("stars");
+                if (starId != null && !containsStar(starsArray, starId)) {
+                    JsonObject starObj = new JsonObject();
+                    starObj.addProperty("id", starId);
+                    starObj.addProperty("name", starName);
+                    starObj.addProperty("movie_count", movieCount);
+                    starsArray.add(starObj);
+                }
+            }
+
+            JsonArray movies = new JsonArray();
+            for (JsonObject m : movieMap.values()) {
+                movies.add(m);
+            }
+
+            star.add("movies", movies);
+
             rs.close();
             statement.close();
 
             // Write JSON string to output
-            out.write(jsonArray.toString());
+            out.write(star.toString());
             // Set response status to 200 (OK)
             response.setStatus(200);
 
