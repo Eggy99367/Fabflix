@@ -118,3 +118,8 @@ h2 {
     background-color: #6C757D;
     color: white;
 }
+
+.err_message {
+    color: red;
+    font-size: 15px;
+}

@@ -5,11 +5,13 @@ import API from "./services/api";
 import Login from "./pages/login";
 import Home from "./pages/home";
 import MovieList from "./pages/MovieList";
+import Movie from "./pages/movie";
 
 const all_routes = [
     {path: '/', element: <Home />},
     {path: '/login', element: <Login />},
     {path: '/movie_list', element: <MovieList />},
+    {path: '/movie', element: <Movie />},
     {path: '*', element: <div>404 Not Found</div>}
 ]
 

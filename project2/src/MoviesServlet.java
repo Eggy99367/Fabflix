@@ -120,7 +120,7 @@ public class MoviesServlet extends HttpServlet {
             if (title != null) where_condition = where_condition + "and m.title like '%" + title + "%'\n";
             if (startWith != null) {
                 if ("*".equals(startWith)){
-                    where_condition = where_condition + "and m.title not regexp '^[a-z|A-Z]'\n";
+                    where_condition = where_condition + "and m.title not regexp '^[a-z|A-Z|0-9]'\n";
                 } else {
                     where_condition = where_condition + "and m.title like '" + startWith + "%'\n";
                 }

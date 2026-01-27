@@ -22,7 +22,7 @@ function MovieList () {
     const [genres, setGenres] = useState([])
     const [movies, setMovies] = useState([])
 
-    const alphabets = [...Array.from({ length: 26 }, (_, i) => String.fromCharCode(65 + i)), '*'];
+    const alphabets = [...Array.from({ length: 26 }, (_, i) => String.fromCharCode(65 + i)), ...Array.from({ length: 10 }, (_, i) => String.fromCharCode(48 + i)), '*'];
 
     const rppOptions = [
         {key: 10, value: 10},
