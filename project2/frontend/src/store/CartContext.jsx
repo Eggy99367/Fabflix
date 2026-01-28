@@ -1,0 +1,78 @@
+import React, {useState, createContext, useContext, useMemo, useEffect} from "react";
+import API from "../services/api";
+
+const CartContext = createContext(null);
+
+export function useCart() {
+    return useContext(CartContext);
+}
+
+function CartProvider ({ children }) {
+    const [cart, setCart] = useState({})
+
+    const handleUpdate = async (id, type, price=15.99) => {
+        try {
+            const response = await API.post(`/api/cart?type=${type}&id=${id}&price=${price}`);
+            console.log(response);
+            setCart(response.data.cart)
+;        } catch (err) {
+            console.log(err.response?.value)
+        }
+    }
+
+    const addToCart = (id, qty = 1, price = 15.99) => {
+        setCart(prev => ({
+            ...prev,
+            [id]: {qty: (prev[id]?.qty || 0) + qty, price}
+        }));
+
+        handleUpdate(id, "add", price);
+    };
+
+    const subtractFromCart = (id, qty = 1) => {
+        setCart(prev => {
+            const current = prev[id] || 0;
+            const nextQty = current - qty;
+
+            if (nextQty <= 0) {
+                const { [id]: _, ...rest } = prev;
+                return rest;
+            }
+
+            return { ...prev, [id]: {price: prev[id].price, qty: nextQty}};
+        });
+        handleUpdate(id, "subtract");
+    };
+
+    const removeFromCart = (id) => {
+        setCart(prev => {
+            const { [id]: _, ...rest } = prev;
+            return rest;
+        });
+        handleUpdate(id, "remove");
+    };
+
+    const getAmount = (id) => {
+        return cart[id]?.qty || 0
+    }
+
+    const value = useMemo(
+        () => {
+            console.log(cart);
+            return { cart, addToCart, subtractFromCart, removeFromCart, getAmount }
+        },
+        [cart]
+    )
+
+    useEffect(() => {
+        handleUpdate("", "fetch");
+    }, []);
+
+    return (
+        <CartContext.Provider value={value}>
+            {children}
+        </CartContext.Provider>
+    )
+}
+
+export default CartProvider;

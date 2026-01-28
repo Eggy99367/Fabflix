@@ -51,7 +51,7 @@ function Movie () {
                     <div className={style.right_info_container}>
                         <p className={style.title}>⭐️9.3</p>
                         <p className={style.title}>$15.99</p>
-                        <AddToCartBtn />
+                        <AddToCartBtn id={movieId}/>
                     </div>
                 </div>
                 <div className={style.cards_container}>
