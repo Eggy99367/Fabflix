@@ -1,6 +1,7 @@
 import React from "react";
 import style from "../styles/movie_card.module.css"
 import baseUrl from "../services/baseUrl";
+import AddToCartBtn from "./AddToCartBtn";
 
 function MovieCard ({number, movie}) {
     return (
@@ -50,7 +51,8 @@ function MovieCard ({number, movie}) {
             <div className={style.price_container}>
                 <p className={style.price}>⭐️ {movie.rating || "N/A"}</p>
                 <p className={style.price}>$15.99</p>
-                <button className={style.add_to_cart_btn}>ADD TO CART</button>
+                {/*<button className={style.add_to_cart_btn}>ADD TO CART</button>*/}
+                <AddToCartBtn />
             </div>
         </div>
     );

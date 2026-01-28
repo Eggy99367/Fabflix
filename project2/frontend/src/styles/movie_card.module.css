@@ -123,3 +123,31 @@
     font-weight: bolder;
     color: white;
 }
+
+.select_qty_container {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    width: 100%;
+}
+
+.circle_btn {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+
+    border-radius: 15px;
+    background-color: #ADB5BD;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.qty_container {
+    flex: 1;
+    background-color: white;
+    text-align: center;
+    padding: 10px 0;
+    font-size: 1.2rem;
+}

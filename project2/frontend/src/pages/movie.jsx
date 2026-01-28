@@ -5,6 +5,7 @@ import baseUrl from "../services/baseUrl";
 import style from "../styles/single_result.module.css";
 import MainLayout from "../layouts/MainLayout";
 import StarCard from "../components/StarCard";
+import AddToCartBtn from "../components/AddToCartBtn";
 import { ReactComponent as ReturnIcon} from "../assets/svgs/return-icon.svg";
 
 function Movie () {
@@ -49,7 +50,8 @@ function Movie () {
                     </div>
                     <div className={style.right_info_container}>
                         <p className={style.title}>⭐️9.3</p>
-                        <button className={style.add_to_cart_btn}>ADD TO CART</button>
+                        <p className={style.title}>$15.99</p>
+                        <AddToCartBtn />
                     </div>
                 </div>
                 <div className={style.cards_container}>
