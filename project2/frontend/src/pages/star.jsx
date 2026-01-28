@@ -25,7 +25,7 @@ function Star () {
     return (
         <MainLayout>
             <div className={style.top_padding_container}>
-                <a href={`${baseUrl}/`}>
+                <a href={`${baseUrl}/movie_list?${star.query}`}>
                     <div className={style.return_container}>
                         <ReturnIcon className={style.return_icon}/>
                         <p>return to home</p>

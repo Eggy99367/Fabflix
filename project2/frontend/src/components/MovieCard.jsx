@@ -13,7 +13,7 @@ function MovieCard ({number, movie}) {
             <div className={style.info_container}>
                 <div className={style.row}>
                     <p className={style.movie_title}><a href={`${baseUrl}/movie?id=${movie.id}`}>{movie.title}</a></p>
-                    <p className={style.rating}>⭐️ {movie.rating || "N/A"}</p>
+                    {/*<p className={style.rating}>⭐️ {movie.rating || "N/A"}</p>*/}
                 </div>
                 <div className={style.row}>
                     <p>{movie.year}</p>
@@ -48,6 +48,7 @@ function MovieCard ({number, movie}) {
                 </div>
             </div>
             <div className={style.price_container}>
+                <p className={style.price}>⭐️ {movie.rating || "N/A"}</p>
                 <p className={style.price}>$15.99</p>
                 <button className={style.add_to_cart_btn}>ADD TO CART</button>
             </div>

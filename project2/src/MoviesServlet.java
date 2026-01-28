@@ -10,6 +10,8 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+
 import javax.sql.DataSource;
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -222,6 +224,10 @@ public class MoviesServlet extends HttpServlet {
             finalResult.add("movies", movies);
             finalResult.addProperty("result_count", resultCount);
             out.write(finalResult.toString());
+
+            HttpSession session = request.getSession();
+            session.setAttribute("query", request.getQueryString());
+
             response.setStatus(200);
 
         } catch (Exception e) {
