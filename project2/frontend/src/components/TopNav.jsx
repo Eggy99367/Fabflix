@@ -36,10 +36,12 @@ function TopNav () {
                         <p onClick={handelLogout}>Log out</p>
                     </div>}
                 </div>
-                <div className={style.icon_wrapper}>
-                    {itemCnt > 0 && <p className={style.item_count}>{itemCnt}</p>}
-                    <CartIcon className={style.icon}/>
-                </div>
+                <Link to={"/cart"}>
+                    <div className={style.icon_wrapper}>
+                        {itemCnt > 0 && <p className={style.item_count}>{itemCnt}</p>}
+                        <CartIcon className={style.icon}/>
+                    </div>
+                </Link>
             </div>
         </div>
     );

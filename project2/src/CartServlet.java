@@ -2,6 +2,7 @@ import com.google.gson.JsonObject;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
+import jakarta.servlet.ServletConfig;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -17,12 +18,27 @@ import java.io.PrintWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.Statement;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.List;
+import java.util.ArrayList;
 
 @WebServlet(name = "CartServlet", urlPatterns = "/api/cart")
 public class CartServlet extends HttpServlet {
+
     private final Gson gson = new Gson();
+
+    private DataSource dataSource;
+
+    public void init(ServletConfig config) {
+        try {
+            dataSource = (DataSource) new InitialContext().lookup("java:comp/env/jdbc/moviedb");
+        } catch (NamingException e) {
+            e.printStackTrace();
+        }
+    }
+
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws IOException {
 
@@ -48,9 +64,25 @@ public class CartServlet extends HttpServlet {
 
             switch (type) {
                 case "add": {
+                    if (id == null) {break;}
                     CartItem item = cart.get(id);
                     if (item == null) {
-                        cart.put(id, new CartItem(1, price));
+                        try (Connection conn = dataSource.getConnection()) {
+
+                            Statement statement = conn.createStatement();
+
+                            String query = "SELECT * from movies where id = '" + id + "'";
+
+                            ResultSet rs = statement.executeQuery(query);
+
+                            rs.next();
+
+                            cart.put(id, new CartItem(rs.getString("title"), 1, price));
+
+                            rs.close();
+                            statement.close();
+                        }
+
                     } else {
                         item.setQty(item.getQty() + 1);
                     }
@@ -91,13 +123,13 @@ public class CartServlet extends HttpServlet {
             json.addProperty("cartSize", cart.size());
 
             out.write(json.toString());
-            response.setStatus(HttpServletResponse.SC_OK);
+            response.setStatus(200);
 
         } catch (Exception e) {
             JsonObject json = new JsonObject();
             json.addProperty("errorMessage", e.getMessage());
             out.write(json.toString());
-            response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+            response.setStatus(500);
         } finally {
             out.close();
         }

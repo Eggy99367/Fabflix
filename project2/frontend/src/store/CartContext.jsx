@@ -60,10 +60,14 @@ function CartProvider ({ children }) {
         () => Object.values(cart).reduce((sum, item) => sum + item.qty, 0)
     )
 
+    const getTotalPrice = useMemo(
+        () => Object.values(cart).reduce((sum, item) => sum + (item.price * item.qty), 0).toFixed(2)
+    )
+
     const value = useMemo(
         () => {
             console.log(cart);
-            return { cart, addToCart, subtractFromCart, removeFromCart, getAmount, getTotalAmount }
+            return { cart, addToCart, subtractFromCart, removeFromCart, getAmount, getTotalAmount, getTotalPrice }
         },
         [cart]
     )

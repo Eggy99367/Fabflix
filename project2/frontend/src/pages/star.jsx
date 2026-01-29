@@ -28,7 +28,7 @@ function Star () {
                 <Link to={`/movie_list?${star.query}`}>
                     <div className={style.return_container}>
                         <ReturnIcon className={style.return_icon}/>
-                        <p>return to home</p>
+                        <p>return</p>
                     </div>
                 </Link>
             </div>

@@ -13,7 +13,6 @@ function AddToCartBtn ({ id }) {
     const handleSubtract = () => {
         subtractFromCart(id)
     }
-
     return (
         <>
             {qty > 0 ? (

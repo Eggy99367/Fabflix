@@ -47,13 +47,11 @@ function MovieList () {
 
     const handleRppChange = (value) => {
         console.log(value);
-        // setRpp(value);
         navigate(getHref("rpp", value));
     }
 
     const handleOrderChange = (value) => {
         console.log(value);
-        setOrder(value);
         navigate(getHref("order", value));
     }
 
