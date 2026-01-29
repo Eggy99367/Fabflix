@@ -16,9 +16,9 @@ function MovieList () {
 
     const page = parseInt(searchParams.get("page")) || 1;
 
-    const [rpp, setRpp] = useState(parseInt(searchParams.get("rpp")) || 25);
-    const [resultCnt, setResultCnt] = useState(103);
-    const [order, setOrder] = useState(parseInt(searchParams.get("order")) || 0)
+    const rpp = parseInt(searchParams.get("rpp")) || 25;
+    const order = parseInt(searchParams.get("order")) || 0;
+    const [resultCnt, setResultCnt] = useState(0);
     const [genres, setGenres] = useState([])
     const [movies, setMovies] = useState([])
 
@@ -47,7 +47,7 @@ function MovieList () {
 
     const handleRppChange = (value) => {
         console.log(value);
-        setRpp(value);
+        // setRpp(value);
         navigate(getHref("rpp", value));
     }
 
