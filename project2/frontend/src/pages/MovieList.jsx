@@ -1,5 +1,5 @@
 import React, {useState, useEffect, use} from "react";
-import { useLocation, useSearchParams, useNavigate } from "react-router-dom";
+import { useLocation, useSearchParams, useNavigate, Link } from "react-router-dom";
 import style from "../styles/movie_list.module.css"
 import API from "../services/api";
 import baseUrl from "../services/baseUrl";
@@ -38,6 +38,25 @@ function MovieList () {
         {key: "first title then rating - low to high", value: 3},
     ]
 
+    const getHref = (param_name, value) => {
+        const params = new URLSearchParams(searchParams);
+        params.set(param_name, value);
+        params.delete("page");
+        return `${location.pathname}?${params.toString()}`
+    }
+
+    const handleRppChange = (value) => {
+        console.log(value);
+        setRpp(value);
+        navigate(getHref("rpp", value));
+    }
+
+    const handleOrderChange = (value) => {
+        console.log(value);
+        setOrder(value);
+        navigate(getHref("order", value));
+    }
+
     useEffect(() => {
         API.post("/api/genres")
             .then(res => setGenres(res.data))
@@ -54,49 +73,30 @@ function MovieList () {
                 console.log(res);
             })
             .catch(err => console.error("Fetch Movies Error:", err.response?.status))
-    }, [])
-
-    const getHref = (param_name, value) => {
-        const params = new URLSearchParams(searchParams);
-        params.set(param_name, value);
-        params.delete("page");
-        return `${baseUrl}${location.pathname}?${params.toString()}`
-    }
-
-    const handleRppChange = (value) => {
-        console.log(value);
-        setRpp(value);
-        window.location.href = getHref("rpp", value);
-    }
-
-    const handleOrderChange = (value) => {
-        console.log(value);
-        setOrder(value);
-        window.location.href = getHref("order", value);
-    }
+    }, [location.search])
 
     return (
       <MainLayout>
         <div className={style.top_padding_container}>
-            <a href={`${baseUrl}/`}>
+            <Link to={`/`}>
                 <div className={style.return_container}>
                     <ReturnIcon className={style.return_icon}/>
                     <p>return to home</p>
                 </div>
-            </a>
+            </Link>
         </div>
         <div className={style.content_container}>
             <div className={style.browse_container}>
                 <div className={style.browse_category}>
                     <h3>Browse Genres</h3>
                     {genres.map((genre) => (
-                        <a key={genre} href={`${baseUrl}/movie_list?genre=${genre}`}>{genre}</a>
+                        <Link key={genre} to={`/movie_list?genre=${genre}`}>{genre}</Link>
                     ))}
                 </div>
                 <div className={style.browse_category}>
                     <h3>Browse Title</h3>
                     {alphabets.map((letter) => (
-                        <a key={letter} href={`${baseUrl}/movie_list?startWith=${letter}`}>{letter}</a>
+                        <Link key={letter} to={`/movie_list?startWith=${letter}`}>{letter}</Link>
                     ))}
                 </div>
             </div>

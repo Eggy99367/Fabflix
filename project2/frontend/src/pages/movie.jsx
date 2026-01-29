@@ -1,5 +1,5 @@
 import React, {useState, useEffect} from "react";
-import { useLocation, useSearchParams, useNavigate } from "react-router-dom";
+import { useLocation, useSearchParams, useNavigate, Link } from "react-router-dom";
 import API from "../services/api";
 import baseUrl from "../services/baseUrl";
 import style from "../styles/single_result.module.css";
@@ -26,12 +26,12 @@ function Movie () {
     return (
         <MainLayout>
             <div className={style.top_padding_container}>
-                <a href={`${baseUrl}/movie_list?${movie.query}`}>
+                <Link to={`/movie_list?${movie.query}`}>
                     <div className={style.return_container}>
                         <ReturnIcon className={style.return_icon}/>
                         <p>return to home</p>
                     </div>
-                </a>
+                </Link>
             </div>
             <div className={style.content_container}>
                 <div className={style.info_container}>
@@ -40,9 +40,9 @@ function Movie () {
                         <p className={style.title}>{movie.title}</p>
                         <div className={style.tags_container}>
                             {movie.genres?.sort().map((genre) => (
-                                <a key={genre} className={style.tag} href={`${baseUrl}/movie_list?genre=${genre}`}>
+                                <Link key={genre} className={style.tag} to={`/movie_list?genre=${genre}`}>
                                     {genre}
-                                </a>
+                                </Link>
                             ))}
                         </div>
                         <p className={style.info}>Year: {movie.year}</p>

@@ -6,7 +6,7 @@ import baseUrl from "../services/baseUrl";
 import { ReactComponent as SearchIcon } from '../assets/svgs/search-icon.svg';
 import { ReactComponent as ExpandUpIcon } from '../assets/svgs/expand-up-icon.svg';
 import { ReactComponent as ExpandDownIcon } from '../assets/svgs/expand-down-icon.svg';
-import {useLocation, useSearchParams} from "react-router-dom";
+import { useLocation, useSearchParams, Link } from "react-router-dom";
 
 function Home () {
     const [searchParams] = useSearchParams();
@@ -124,16 +124,16 @@ function Home () {
                     <h2>Browse by Title</h2>
                     <div className={style.option_container}>
                         {alphabets.map((letter) => (
-                            <a key={letter} href={`${baseUrl}/movie_list?startWith=${letter}`}>
+                            <Link key={letter} to={`/movie_list?startWith=${letter}`}>
                                 {letter}
-                            </a>
+                            </Link>
                         ))}
                     </div>
                     <div className={style.option_container}>
                         {numbers.map((number) => (
-                            <a key={number} href={`${baseUrl}/movie_list?startWith=${number}`}>
+                            <Link key={number} to={`/movie_list?startWith=${number}`}>
                                 {number}
-                            </a>
+                            </Link>
                         ))}
                     </div>
                 </div>
@@ -141,9 +141,9 @@ function Home () {
                     <h2>Browse by Genre</h2>
                     <div className={style.option_container}>
                         {genres?.map((genre) => (
-                            <a key={genre} className={style.tag} href={`${baseUrl}/movie_list?genre=${genre}`}>
+                            <Link key={genre} className={style.tag} to={`/movie_list?genre=${genre}`}>
                                 {genre}
-                            </a>
+                            </Link>
                         ))}
                     </div>
                 </div>

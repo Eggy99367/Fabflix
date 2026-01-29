@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import style from "../styles/pagenav.module.css"
 import {ReactComponent as ExpandLeft} from "../assets/svgs/expand-left-icon.svg";
 import {ReactComponent as ExpandRight} from "../assets/svgs/expand-right-icon.svg";
-import { useLocation, useSearchParams } from "react-router-dom";
+import { useLocation, useSearchParams, Link } from "react-router-dom";
 import baseUrl from "../services/baseUrl";
 
 function PageNav ({ curPage, rpp, resultCnt, condition}) {
@@ -15,30 +15,30 @@ function PageNav ({ curPage, rpp, resultCnt, condition}) {
     const getHref = (page) => {
         const params = new URLSearchParams(searchParams);
         params.set("page", page);
-        return `${baseUrl}${location.pathname}?${params.toString()}`
+        return `${location.pathname}?${params.toString()}`
     }
 
     return (
         <div className={style.container}>
-            {curPage !== 1 && <a className={style.page_link} href={getHref(1)}><ExpandLeft className={style.icon}/></a>}
+            {curPage !== 1 && <Link className={style.page_link} to={getHref(1)}><ExpandLeft className={style.icon}/></Link>}
             <div className={style.page_numbers_container}>
                 {curPage - 2 > 1 && (
                     <>
-                        <a className={style.page_link} href={getHref(1)}>1</a>
+                        <Link className={style.page_link} to={getHref(1)}>1</Link>
                         <p>...</p>
                     </>
                 )}
                 {pages.map((p) => (
-                    p === curPage ? <p>{p}</p> : <a className={style.page_link} href={getHref(p)}>{p}</a>
+                    p === curPage ? <p>{p}</p> : <Link className={style.page_link} to={getHref(p)}>{p}</Link>
                 ))}
                 {curPage + 2 < lastPage && (
                     <>
                         <p>...</p>
-                        <a className={style.page_link} href={getHref(lastPage)}>{lastPage}</a>
+                        <Link className={style.page_link} to={getHref(lastPage)}>{lastPage}</Link>
                     </>
                 )}
             </div>
-            {curPage !== lastPage && <a className={style.page_link} href={getHref(lastPage)}><ExpandRight className={style.icon}/></a>}
+            {curPage !== lastPage && <Link className={style.page_link} to={getHref(lastPage)}><ExpandRight className={style.icon}/></Link>}
         </div>
     );
 }

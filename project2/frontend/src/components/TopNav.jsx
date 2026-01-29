@@ -2,6 +2,7 @@ import React, {useState} from "react";
 import style from "../styles/topnav.module.css";
 import { ReactComponent as UserIcon } from '../assets/svgs/user-circle-icon.svg';
 import { ReactComponent as CartIcon } from '../assets/svgs/cart-icon.svg';
+import { Link } from "react-router-dom";
 import API from "../services/api";
 import baseUrl from "../services/baseUrl";
 
@@ -22,7 +23,7 @@ function TopNav () {
     return (
         <div className={style.topnav}>
             <div className={style.logo_container}>
-                <h1><a href={`${baseUrl}/`}>Fablix</a></h1>
+                <h1><Link to={`/`}>Fablix</Link></h1>
             </div>
             <div className={style.function_container}>
                 <div className={style.icon_wrapper}

@@ -1,5 +1,6 @@
 import React from "react";
 import style from "../styles/movie_card.module.css"
+import { Link } from "react-router-dom";
 import baseUrl from "../services/baseUrl";
 
 function StarCard ({number, star}) {
@@ -9,8 +10,8 @@ function StarCard ({number, star}) {
                 <p>{number + 1}</p>
             </div>
             <div className={style.info_container}>
-                <p className={style.movie_title}><a href={`${baseUrl}/star?id=${star.id}`}>{star.name}</a></p>
-                <p>Year of Birth: <a>{star.year || "N/A"}</a></p>
+                <p className={style.movie_title}><Link to={`/star?id=${star.id}`}>{star.name}</Link></p>
+                <p>Year of Birth: <Link>{star.year || "N/A"}</Link></p>
             </div>
         </div>
     );

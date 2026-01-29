@@ -1,5 +1,6 @@
 import React from "react";
 import style from "../styles/movie_card.module.css"
+import { Link } from "react-router-dom";
 import baseUrl from "../services/baseUrl";
 import AddToCartBtn from "./AddToCartBtn";
 
@@ -13,12 +14,12 @@ function MovieCard ({number, movie}) {
             </div>
             <div className={style.info_container}>
                 <div className={style.row}>
-                    <p className={style.movie_title}><a href={`${baseUrl}/movie?id=${movie.id}`}>{movie.title}</a></p>
+                    <p className={style.movie_title}><Link to={`/movie?id=${movie.id}`}>{movie.title}</Link></p>
                     {/*<p className={style.rating}>⭐️ {movie.rating || "N/A"}</p>*/}
                 </div>
                 <div className={style.row}>
                     <p>{movie.year}</p>
-                    <p>director: <a>{movie.director}</a></p>
+                    <p>director: <Link>{movie.director}</Link></p>
                 </div>
                 <div className={style.more_info_container}>
                     <div className={style.genres_column}>
@@ -27,7 +28,7 @@ function MovieCard ({number, movie}) {
                         </div>
                         {
                             movie.genres.sort().slice(0, 3).map((genre) => (
-                                <p><a href={`${baseUrl}/movie_list?genre=${genre}`}>{genre}</a></p>
+                                <p><Link to={`/movie_list?genre=${genre}`}>{genre}</Link></p>
                             ))
                         }
                     </div>
@@ -42,7 +43,7 @@ function MovieCard ({number, movie}) {
                                 }
                                 return b.movie_count - a.movie_count
                             }).slice(0, 3).map((star) => (
-                                <p><a href={`${baseUrl}/star?id=${star.id}`}>{star.name}</a></p>
+                                <p><Link to={`/star?id=${star.id}`}>{star.name}</Link></p>
                             ))
                         }
                     </div>
