@@ -31,8 +31,8 @@ function CartProvider ({ children }) {
 
     const subtractFromCart = (id, qty = 1) => {
         setCart(prev => {
-            const current = prev[id] || 0;
-            const nextQty = current - qty;
+            const currentQty = prev[id]?.qty || 0;
+            const nextQty = currentQty - qty;
 
             if (nextQty <= 0) {
                 const { [id]: _, ...rest } = prev;
@@ -56,10 +56,14 @@ function CartProvider ({ children }) {
         return cart[id]?.qty || 0
     }
 
+    const getTotalAmount = useMemo(
+        () => Object.values(cart).reduce((sum, item) => sum + item.qty, 0)
+    )
+
     const value = useMemo(
         () => {
             console.log(cart);
-            return { cart, addToCart, subtractFromCart, removeFromCart, getAmount }
+            return { cart, addToCart, subtractFromCart, removeFromCart, getAmount, getTotalAmount }
         },
         [cart]
     )

@@ -5,9 +5,11 @@ import { ReactComponent as CartIcon } from '../assets/svgs/cart-icon.svg';
 import { Link } from "react-router-dom";
 import API from "../services/api";
 import baseUrl from "../services/baseUrl";
+import { useCart } from "../store/CartContext";
 
 function TopNav () {
-    const [itemCnt, setItemCnt] = useState(1);
+    const { getTotalAmount } = useCart();
+    const itemCnt = getTotalAmount;
     const [isHovering, setIsHovering] = useState(false);
 
     const handelLogout = async () => {
