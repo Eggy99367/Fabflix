@@ -3,10 +3,11 @@ use moviedb;
 
 create table movies
 (
-    id       varchar(10)  not null,
-    title    varchar(100) not null,
-    year     int          not null,
-    director varchar(100) not null,
+    id       varchar(10)   not null,
+    title    varchar(100)  not null,
+    year     int           not null,
+    director varchar(100)  not null,
+    price    decimal(6, 2) not null default 0.00,
     primary key (id)
 );
 

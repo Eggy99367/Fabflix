@@ -147,12 +147,12 @@ public class MoviesServlet extends HttpServlet {
             }
 
             String query = "select\n" +
-                    "    m.id, m.title, m.year, m.director, r.rating,\n" +
+                    "    m.id, m.title, m.year, m.director, m.price, r.rating,\n" +
                     "    g.name as genre,\n" +
                     "    s.id as star_id, s.name as star,\n" +
                     "    (select count(*) from stars_in_movies sim2 where sim2.starId = s.id) as movie_count\n" +
                     "from (\n" +
-                    "         select m.id, m.title, m.year, m.director\n" +
+                    "         select m.id, m.title, m.year, m.director, m.price\n" +
                     "         from movies m\n" +
                     "         left join ratings r on m.id = r.movieId\n" +
                                 where_condition +
@@ -178,6 +178,7 @@ public class MoviesServlet extends HttpServlet {
                     movie.addProperty("title", rs.getString("title"));
                     movie.addProperty("year", rs.getString("year"));
                     movie.addProperty("director", rs.getString("director"));
+                    movie.addProperty("price", rs.getDouble("price"));
                     movie.addProperty("rating", rs.getString("rating"));
                     movie.add("genres", new JsonArray());
                     movie.add("stars", new JsonArray());

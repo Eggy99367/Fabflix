@@ -14,7 +14,7 @@ function CartCard ({ item }) {
                 <p><Link to={`/movie?id=${item[0]}`}>{item[1].title}</Link></p>
             </div>
             <div className={style.card_price_wrapper}>
-                <p>${item[1].price}</p>
+                <p>${item[1].price.toFixed(2)}</p>
             </div>
             <div className={style.card_amount_wrapper}>
                 <AddToCartBtn id={item[0]}/>

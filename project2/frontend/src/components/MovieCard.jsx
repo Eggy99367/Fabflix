@@ -51,7 +51,7 @@ function MovieCard ({number, movie}) {
             </div>
             <div className={style.price_container}>
                 <p className={style.price}>⭐️ {movie.rating || "N/A"}</p>
-                <p className={style.price}>$15.99</p>
+                <p className={style.price}>${movie.price.toFixed(2)}</p>
                 {/*<button className={style.add_to_cart_btn}>ADD TO CART</button>*/}
                 <AddToCartBtn id={movie.id}/>
             </div>

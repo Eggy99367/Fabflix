@@ -77,7 +77,7 @@ public class CartServlet extends HttpServlet {
 
                             rs.next();
 
-                            cart.put(id, new CartItem(rs.getString("title"), 1, price));
+                            cart.put(id, new CartItem(rs.getString("title"), 1, rs.getDouble("price")));
 
                             rs.close();
                             statement.close();

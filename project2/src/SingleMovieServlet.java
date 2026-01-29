@@ -41,7 +41,7 @@ public class SingleMovieServlet extends HttpServlet {
 
         try (Connection conn = dataSource.getConnection()) {
 
-            String get_movie_query = "select m.title, m.year, m.director, r.rating from movies m " +
+            String get_movie_query = "select m.title, m.year, m.director, m.price, r.rating from movies m " +
                     "left join ratings r on r.movieId = m.id " +
                     "where m.id = ?";
             PreparedStatement statement = conn.prepareStatement(get_movie_query);
@@ -54,6 +54,7 @@ public class SingleMovieServlet extends HttpServlet {
             json.addProperty("title", rs.getString("title"));
             json.addProperty("year", rs.getString("year"));
             json.addProperty("director", rs.getString("director"));
+            json.addProperty("price", rs.getDouble("price"));
             json.addProperty("rating", rs.getString("rating"));
 
             String get_genres_query = "select g.name from genres g " +

@@ -104,7 +104,7 @@ public class SingleStarServlet extends HttpServlet {
             System.out.println("star");
 
             String movies_query = "SELECT\n" +
-                    "    m.id, m.title, m.year, m.director, r.rating,\n" +
+                    "    m.id, m.title, m.year, m.director, m.price, r.rating,\n" +
                     "    g.name AS genre,\n" +
                     "    s.id AS star_id, s.name AS star,\n" +
                     "    (SELECT COUNT(*) FROM stars_in_movies sim2 WHERE sim2.starId = s.id) AS movie_count\n" +
@@ -133,6 +133,7 @@ public class SingleStarServlet extends HttpServlet {
                     movie.addProperty("title", rs.getString("title"));
                     movie.addProperty("year", rs.getInt("year"));
                     movie.addProperty("director", rs.getString("director"));
+                    movie.addProperty("price", rs.getDouble("price"));
                     movie.addProperty("rating", rs.getString("rating"));
                     movie.add("genres", new JsonArray());
                     movie.add("stars", new JsonArray());

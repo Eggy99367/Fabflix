@@ -49,8 +49,8 @@ function Movie () {
                         <p className={style.info}>Director: {movie.director}</p>
                     </div>
                     <div className={style.right_info_container}>
-                        <p className={style.title}>⭐️9.3</p>
-                        <p className={style.title}>$15.99</p>
+                        <p className={style.title}>⭐️{movie.rating}</p>
+                        <p className={style.title}>${movie.price.toFixed(2)}</p>
                         <AddToCartBtn id={movieId}/>
                     </div>
                 </div>
