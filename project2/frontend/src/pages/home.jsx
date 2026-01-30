@@ -38,9 +38,11 @@ function Home () {
     };
 
     const handleSearch = () => {
-        if (title === "" && year === "" && director === "" && star === ""){
-            setErr("Search condition can not be empty");
-        } else if (title.includes('%')) {
+        // if (title === "" && year === "" && director === "" && star === ""){
+        //     setErr("Search condition can not be empty");
+        // } else
+
+        if (title.includes('%')) {
             setErr("Title can not include '%'");
         } else if (title.includes('_')) {
             setErr("Title can not include '_'");

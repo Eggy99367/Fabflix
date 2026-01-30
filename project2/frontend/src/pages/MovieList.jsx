@@ -32,10 +32,14 @@ function MovieList () {
     ]
 
     const orderOptions = [
-        {key: "first rating then title - high to low", value: 0},
-        {key: "first rating then title - low to high", value: 1},
-        {key: "first title then rating - high to low", value: 2},
-        {key: "first title then rating - low to high", value: 3},
+        {key: "rating ↓, title ↑", value: 0},
+        {key: "rating ↓, title ↓", value: 1},
+        {key: "rating ↑, title ↑", value: 2},
+        {key: "rating ↑, title ↓", value: 3},
+        {key: "title ↓, rating ↑", value: 4},
+        {key: "title ↓, rating ↓", value: 5},
+        {key: "title ↑, rating ↑", value: 6},
+        {key: "title ↑, rating ↓", value: 7},
     ]
 
     const getHref = (param_name, value) => {
