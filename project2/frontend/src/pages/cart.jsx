@@ -48,7 +48,13 @@ function Cart () {
         } else {
             setErr("");
             try {
-                const response = await API.post(`api/order?first_name=${card.first_name}&last_name=${card.last_name}&card_number=${card.card_number}&month=${card.month}&year=${card.year}`)
+                const response = await API.post(`api/order`, {
+                    first_name: card.first_name,
+                    last_name: card.last_name,
+                    card_number: card.card_number,
+                    month: card.month,
+                    year: card.year
+                })
                 console.log(response)
                 emptyCart();
                 navigate(`/confirmation?id=${response.data.order_id}`)

@@ -1,5 +1,6 @@
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import jakarta.servlet.ServletConfig;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -10,6 +11,7 @@ import jakarta.servlet.http.HttpSession;
 import javax.naming.InitialContext;
 import javax.naming.NamingException;
 import javax.sql.DataSource;
+import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.sql.Connection;
@@ -106,11 +108,26 @@ public class OrderServlet extends HttpServlet {
         response.setContentType("application/json");
         PrintWriter out = response.getWriter();
 
-        String first_name = request.getParameter("first_name");
-        String last_name = request.getParameter("last_name");
-        String card_number = request.getParameter("card_number");
-        String month = request.getParameter("month");
-        String year = request.getParameter("year");
+        StringBuilder sb = new StringBuilder();
+        String line;
+        try (BufferedReader reader = request.getReader()) {
+            while ((line = reader.readLine()) != null) {
+                sb.append(line);
+            }
+        }
+
+        JsonObject data = JsonParser.parseString(sb.toString()).getAsJsonObject();
+        String first_name = data.get("first_name").getAsString();
+        String last_name = data.get("last_name").getAsString();
+        String card_number = data.get("card_number").getAsString();
+        String month = data.get("month").getAsString();
+        String year = data.get("year").getAsString();
+
+//        String first_name = request.getParameter("first_name");
+//        String last_name = request.getParameter("last_name");
+//        String card_number = request.getParameter("card_number");
+//        String month = request.getParameter("month");
+//        String year = request.getParameter("year");
 
         try (Connection conn = dataSource.getConnection()) {
 
