@@ -100,15 +100,15 @@ public class MoviesServlet extends HttpServlet {
             }
         }
         if (order == null || order.isEmpty() || "0".equals(order)) {
-            orderQuery = "order by r.rating desc, m.title asc\n";
+            orderQuery = "order by r.rating desc, m.title desc\n";
         } else if ("1".equals(order)) {
             orderQuery = "order by r.rating asc, m.title asc\n";
         } else if ("2".equals(order)) {
-            orderQuery = "order by m.title desc, r.rating asc\n";
+            orderQuery = "order by m.title desc, r.rating desc\n";
         } else if ("3".equals(order)) {
             orderQuery = "order by m.title asc, r.rating asc\n";
         } else {
-            orderQuery = "order by r.rating desc, m.title asc\n";
+            orderQuery = "order by r.rating desc, m.title desc\n";
         }
 
         int offset = (page - 1) * rpp;

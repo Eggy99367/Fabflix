@@ -90,7 +90,8 @@
     width: 100%;
     padding: 10px;
     background-color: #E9ECEF;
-    display: flex;
+    display: grid;
+    grid-template-columns: 6fr 2fr 2fr 2fr 1fr;
     align-items: center;
     gap: 10px;
 }
@@ -103,23 +104,30 @@
 }
 
 .card_item_wrapper {
-    flex: 3;
     display: flex;
     align-items: center;
 }
 
 .card_price_wrapper, .card_total_wrapper {
-    flex: 1;
     text-align: center;
 }
 
 .card_amount_wrapper {
-    flex: 1;
+    display: flex;
+    justify-content: center;
 }
 
 .no_item_sign {
     margin: auto;
     margin-top: 40px;
+}
+
+.column_title {
+    display: grid;
+    grid-template-columns: 6fr 2fr 2fr 2fr 1fr;
+    place-items: center;
+    gap: 10px;
+    padding: 0 10px;
 }
 
 .icon {
@@ -131,4 +139,44 @@
 
 .icon:hover {
     color: red;
+}
+
+.card_input_container {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+}
+
+.input_wrapper {
+    width: 100%;
+    position: relative;
+}
+
+.input_icon {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.search_input, .expiration_wrapper select {
+    width: 100%;
+    background-color: #DEE2E6;
+    padding: 10px 20px 10px 40px;
+    border-radius: 20px;
+}
+
+.expiration_wrapper {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+.err_message {
+    color: red;
+    font-size: 15px;
 }

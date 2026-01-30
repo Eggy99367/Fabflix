@@ -10,6 +10,7 @@ import { ReactComponent as ReturnIcon} from "../assets/svgs/return-icon.svg";
 
 function Movie () {
     const [searchParams] = useSearchParams();
+    const location = useLocation();
 
     const movieId = searchParams.get("id");
     const [movie, setMovie] = useState({})
@@ -21,7 +22,7 @@ function Movie () {
                 setMovie(res.data);
             })
             .catch(err => console.error("Fetch Movie Error:", err.response?.status))
-    }, [])
+    }, [location.search])
 
     return (
         <MainLayout>
@@ -50,7 +51,7 @@ function Movie () {
                     </div>
                     <div className={style.right_info_container}>
                         <p className={style.title}>⭐️{movie.rating}</p>
-                        <p className={style.title}>${movie.price.toFixed(2)}</p>
+                        <p className={style.title}>${movie.price?.toFixed(2)}</p>
                         <AddToCartBtn id={movieId}/>
                     </div>
                 </div>

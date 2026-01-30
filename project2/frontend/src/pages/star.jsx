@@ -9,6 +9,7 @@ import { ReactComponent as ReturnIcon } from "../assets/svgs/return-icon.svg";
 
 function Star () {
     const [searchParams] = useSearchParams();
+    const location = useLocation();
 
     const starId = searchParams.get("id");
     const [star, setStar] = useState({})
@@ -20,7 +21,7 @@ function Star () {
                 setStar(res.data);
             })
             .catch(err => console.error("Fetch Movie Error:", err.response?.status))
-    }, [])
+    }, [location.search])
 
     return (
         <MainLayout>
