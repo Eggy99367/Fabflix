@@ -18,27 +18,35 @@ function PageNav ({ curPage, rpp, resultCnt, condition}) {
         return `${location.pathname}?${params.toString()}`
     }
 
+    const handleScroll = () => {
+        window.scrollTo({
+            top: 0,
+            left: 0,
+            behavior: 'instant'
+        });
+    };
+
     return (
         <div className={style.container}>
-            {curPage !== 1 && <Link className={style.page_link} to={getHref(1)}><ExpandLeft className={style.icon}/></Link>}
+            {curPage !== 1 && <Link className={style.page_link} to={getHref(1)} onClick={handleScroll}><ExpandLeft className={style.icon}/></Link>}
             <div className={style.page_numbers_container}>
                 {curPage - 2 > 1 && (
                     <>
-                        <Link className={style.page_link} to={getHref(1)}>1</Link>
+                        <Link className={style.page_link} to={getHref(1)} onClick={handleScroll}>1</Link>
                         <p>...</p>
                     </>
                 )}
                 {pages.map((p) => (
-                    p === curPage ? <p>{p}</p> : <Link className={style.page_link} to={getHref(p)}>{p}</Link>
+                    p === curPage ? <p>{p}</p> : <Link className={style.page_link} to={getHref(p)} onClick={handleScroll}>{p}</Link>
                 ))}
                 {curPage + 2 < lastPage && (
                     <>
                         <p>...</p>
-                        <Link className={style.page_link} to={getHref(lastPage)}>{lastPage}</Link>
+                        <Link className={style.page_link} to={getHref(lastPage)} onClick={handleScroll}>{lastPage}</Link>
                     </>
                 )}
             </div>
-            {curPage !== lastPage && <Link className={style.page_link} to={getHref(lastPage)}><ExpandRight className={style.icon}/></Link>}
+            {curPage !== lastPage && <Link className={style.page_link} to={getHref(lastPage)} onClick={handleScroll}><ExpandRight className={style.icon}/></Link>}
         </div>
     );
 }

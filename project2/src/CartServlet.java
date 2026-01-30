@@ -107,7 +107,12 @@ public class CartServlet extends HttpServlet {
                     break;
                 }
 
-                case "fetch":{
+                case "empty": {
+                    cart = new HashMap<>();
+                    break;
+                }
+
+                case "fetch": {
                     break;
                 }
 

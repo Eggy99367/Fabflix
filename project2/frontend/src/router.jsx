@@ -8,6 +8,7 @@ import MovieList from "./pages/MovieList";
 import Movie from "./pages/movie";
 import Star from "./pages/star";
 import Cart from "./pages/cart";
+import Confirmation from "./pages/confirmation";
 
 const all_routes = [
     {path: '/', element: <Home />},
@@ -16,6 +17,7 @@ const all_routes = [
     {path: '/movie', element: <Movie />},
     {path: '/star', element: <Star />},
     {path: '/cart', element: <Cart />},
+    {path: '/confirmation', element: <Confirmation />},
     {path: '*', element: <div>404 Not Found</div>}
 ]
 

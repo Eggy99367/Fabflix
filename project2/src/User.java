@@ -6,4 +6,6 @@ public class User {
         this.userId = userId;
     }
 
+    public int getUserId() {return userId;}
+
 }

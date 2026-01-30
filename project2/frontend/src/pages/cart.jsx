@@ -13,15 +13,15 @@ import baseUrl from "../services/baseUrl";
 
 function Cart () {
     const navigate = useNavigate();
-    const { cart, getTotalAmount, getTotalPrice } = useCart();
+    const { cart, getTotalAmount, getTotalPrice, emptyCart } = useCart();
     const [searchCondition, setSearchCondition] = useState("");
     const [checkout, setCheckout] = useState(false);
-    const [card, setCard] = useState({});
+    const [card, setCard] = useState({first_name:"Bill", last_name:"Wang", card_number:"0011 2233 4455 6677", month:"09", year:"2009"});
     const [err, setErr] = useState("");
 
     const months = Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, "0"));
-    const thisYear = new Date().getFullYear();
-    const years = Array.from({ length: 15 }, (_, i) => String(thisYear + i));
+    const thisYear = new Date().getFullYear() - 30;
+    const years = Array.from({ length: 45 }, (_, i) => String(thisYear + i));
 
     function isExpiryValid(mm, yyyy) {
         if (!mm || !yyyy) return false;
@@ -49,9 +49,12 @@ function Cart () {
             setErr("");
             try {
                 const response = await API.post(`api/order?first_name=${card.first_name}&last_name=${card.last_name}&card_number=${card.card_number}&month=${card.month}&year=${card.year}`)
-                window.location.href = `${baseUrl}/`;
+                console.log(response)
+                emptyCart();
+                navigate(`/confirmation?id=${response.data.order_id}`)
             } catch (error) {
-                console.error('login error: ', error.response?.data || error.message);
+                setErr(error.response.data.errorMessage);
+                console.error('place order error: ', error.response?.data || error.message);
             }
         }
     }
