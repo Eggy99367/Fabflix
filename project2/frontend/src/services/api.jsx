@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const API = axios.create({
-    baseURL: "/cs122b_project2_war_exploded",
+    baseURL: "/cs122b-project2",
 
     withCredentials: true,
 
