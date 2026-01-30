@@ -1,7 +1,7 @@
 # CS122B Project 2 – Developing Fabflix Website
 
 ## Project Information
-* [**Demo Video Link**](): [temp url]
+* [**Demo Video Link**](https://youtu.be/SxZNeOlNzNQ): [https://youtu.be/SxZNeOlNzNQ]
 
 ## Contribution
 - Vincent Chen: Backend structures + Frontend services
