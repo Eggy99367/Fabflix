@@ -76,81 +76,83 @@ function Home () {
     }, [])
 
     return (
-        <div className={style.home_layout}>
+        <>
             <TopNav />
-            <div className={style.upper_container}>
-                <h1 className={style.welcome}>Welcome to Feblix</h1>
-                <div className={style.search_container}>
-                    <div className={style.input_wrapper}>
-                        <SearchIcon className={style.input_icon}/>
-                        <input type={"text"} id={"title"} className={style.search_input}
-                               placeholder={"Title"} value={title}
-                               onInput={(e) => {setTitle(e.target.value)}}></input>
+            <div className={style.home_layout}>
+                <div className={style.upper_container}>
+                    <h1 className={style.welcome}>Welcome to Feblix</h1>
+                    <div className={style.search_container}>
+                        <div className={style.input_wrapper}>
+                            <SearchIcon className={style.input_icon}/>
+                            <input type={"text"} id={"title"} className={style.search_input}
+                                   placeholder={"Title"} value={title}
+                                   onInput={(e) => {setTitle(e.target.value)}}></input>
+                        </div>
+                        {expand && (
+                            <div className={style.input_wrapper}>
+                                <SearchIcon className={style.input_icon}/>
+                                <input type={"text"} id={"year"} className={style.search_input}
+                                       placeholder={"Year"} value={year}
+                                       onInput={(e) => {setYear(e.target.value)}}></input>
+                            </div>
+                        )}
+                        {expand && (
+                            <div className={style.input_wrapper}>
+                                <SearchIcon className={style.input_icon}/>
+                                <input type={"text"} id={"director"} className={style.search_input}
+                                       placeholder={"Director"} value={director}
+                                       onInput={(e) => {setDirector(e.target.value)}}></input>
+                            </div>
+                        )}
+                        {expand && (
+                            <div className={style.input_wrapper}>
+                                <SearchIcon className={style.input_icon}/>
+                                <input type={"text"} id={"star"} className={style.search_input}
+                                       placeholder={"Star"} value={star}
+                                       onInput={(e) => {setStar(e.target.value)}}></input>
+                            </div>
+                        )}
+                        {expand ? (
+                            <ExpandUpIcon className={style.expand_icon} onClick={handleShrink}/>
+                        ) : (
+                            <ExpandDownIcon className={style.expand_icon} onClick={handleExpand}/>
+                        )}
+                        <hr/>
+                        {err && <p className={style.err_message}>{err}</p>}
+                        <button onClick={handleSearch}>Search</button>
                     </div>
-                    {expand && (
-                        <div className={style.input_wrapper}>
-                            <SearchIcon className={style.input_icon}/>
-                            <input type={"text"} id={"year"} className={style.search_input}
-                                   placeholder={"Year"} value={year}
-                                   onInput={(e) => {setYear(e.target.value)}}></input>
+                </div>
+                <div className={style.lower_container}>
+                    <div className={style.browse_container}>
+                        <h2>Browse by Title</h2>
+                        <div className={style.option_container}>
+                            {alphabets.map((letter) => (
+                                <Link key={letter} to={`/movie_list?startWith=${letter}`}>
+                                    {letter}
+                                </Link>
+                            ))}
                         </div>
-                    )}
-                    {expand && (
-                        <div className={style.input_wrapper}>
-                            <SearchIcon className={style.input_icon}/>
-                            <input type={"text"} id={"director"} className={style.search_input}
-                                   placeholder={"Director"} value={director}
-                                   onInput={(e) => {setDirector(e.target.value)}}></input>
+                        <div className={style.option_container}>
+                            {numbers.map((number) => (
+                                <Link key={number} to={`/movie_list?startWith=${number}`}>
+                                    {number}
+                                </Link>
+                            ))}
                         </div>
-                    )}
-                    {expand && (
-                        <div className={style.input_wrapper}>
-                            <SearchIcon className={style.input_icon}/>
-                            <input type={"text"} id={"star"} className={style.search_input}
-                                   placeholder={"Star"} value={star}
-                                   onInput={(e) => {setStar(e.target.value)}}></input>
+                    </div>
+                    <div className={style.browse_container}>
+                        <h2>Browse by Genre</h2>
+                        <div className={style.option_container}>
+                            {genres?.map((genre) => (
+                                <Link key={genre} className={style.tag} to={`/movie_list?genre=${genre}`}>
+                                    {genre}
+                                </Link>
+                            ))}
                         </div>
-                    )}
-                    {expand ? (
-                        <ExpandUpIcon className={style.expand_icon} onClick={handleShrink}/>
-                    ) : (
-                        <ExpandDownIcon className={style.expand_icon} onClick={handleExpand}/>
-                    )}
-                    <hr/>
-                    {err && <p className={style.err_message}>{err}</p>}
-                    <button onClick={handleSearch}>Search</button>
+                    </div>
                 </div>
             </div>
-            <div className={style.lower_container}>
-                <div className={style.browse_container}>
-                    <h2>Browse by Title</h2>
-                    <div className={style.option_container}>
-                        {alphabets.map((letter) => (
-                            <Link key={letter} to={`/movie_list?startWith=${letter}`}>
-                                {letter}
-                            </Link>
-                        ))}
-                    </div>
-                    <div className={style.option_container}>
-                        {numbers.map((number) => (
-                            <Link key={number} to={`/movie_list?startWith=${number}`}>
-                                {number}
-                            </Link>
-                        ))}
-                    </div>
-                </div>
-                <div className={style.browse_container}>
-                    <h2>Browse by Genre</h2>
-                    <div className={style.option_container}>
-                        {genres?.map((genre) => (
-                            <Link key={genre} className={style.tag} to={`/movie_list?genre=${genre}`}>
-                                {genre}
-                            </Link>
-                        ))}
-                    </div>
-                </div>
-            </div>
-        </div>
+        </>
     );
 }
 
