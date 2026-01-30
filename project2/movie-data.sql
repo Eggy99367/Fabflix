@@ -187283,6 +187283,8 @@ INSERT INTO ratings VALUES('tt0499456',4,1328);
 INSERT INTO ratings VALUES('tt0499467',6.6,248);
 INSERT INTO ratings VALUES('tt0499469',7.1,179);
 
+ALTER TABLE movies ADD COLUMN price DECIMAL(6,2) NOT NULL DEFAULT 0.00;
+
 UPDATE movies
 SET price =
   LEAST(
@@ -187290,5 +187292,8 @@ SET price =
     (4.99 + (year - 1950) * 0.02)
     + (CRC32(CONCAT(year, '-', id)) % 501) / 100
   );
+
+ALTER TABLE sales ADD COLUMN quantity int NOT NULL DEFAULT 1;
+ALTER TABLE sales ADD COLUMN orderId varchar(10);
 
  COMMIT;

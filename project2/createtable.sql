@@ -7,7 +7,6 @@ create table movies
     title    varchar(100)  not null,
     year     int           not null,
     director varchar(100)  not null,
-    price    decimal(6, 2) not null default 0.00,
     primary key (id)
 );
 
@@ -72,8 +71,6 @@ create table sales
     customerId int         not null,
     movieId    varchar(10) not null,
     saleDate   date        not null,
-    quantity   int         not null default 1,
-    orderId    varchar(10),
     primary key (id),
     foreign key (customerId) references customers (id),
     foreign key (movieId) references movies (id)
