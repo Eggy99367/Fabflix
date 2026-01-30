@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/cs122b-project2/static/css/main.f51531af.css",
-    "main.js": "/cs122b-project2/static/js/main.d6067959.js",
+    "main.js": "/cs122b-project2/static/js/main.88b43b67.js",
     "static/media/bin-icon.svg": "/cs122b-project2/static/media/bin-icon.d6c89fef80ab3dfb69a8a964fa8d380c.svg",
     "static/media/calendar-icon.svg": "/cs122b-project2/static/media/calendar-icon.73aaa97e0536b97f81857c2d1b757937.svg",
     "static/media/credit-card-icon.svg": "/cs122b-project2/static/media/credit-card-icon.90e6491173c921a5208687c9c22e9c6e.svg",
@@ -18,10 +18,10 @@
     "static/media/expand-up-icon.svg": "/cs122b-project2/static/media/expand-up-icon.ef9d33637444cb389b9c0e4627ff16f7.svg",
     "static/media/expand-down-icon.svg": "/cs122b-project2/static/media/expand-down-icon.b07da571910d87ad2c0f02a634452dda.svg",
     "main.f51531af.css.map": "/cs122b-project2/static/css/main.f51531af.css.map",
-    "main.d6067959.js.map": "/cs122b-project2/static/js/main.d6067959.js.map"
+    "main.88b43b67.js.map": "/cs122b-project2/static/js/main.88b43b67.js.map"
   },
   "entrypoints": [
     "static/css/main.f51531af.css",
-    "static/js/main.d6067959.js"
+    "static/js/main.88b43b67.js"
   ]
 }
