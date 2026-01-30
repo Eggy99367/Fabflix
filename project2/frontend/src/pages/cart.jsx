@@ -16,7 +16,7 @@ function Cart () {
     const { cart, getTotalAmount, getTotalPrice, emptyCart } = useCart();
     const [searchCondition, setSearchCondition] = useState("");
     const [checkout, setCheckout] = useState(false);
-    const [card, setCard] = useState({first_name:"Bill", last_name:"Wang", card_number:"0011 2233 4455 6677", month:"09", year:"2009"});
+    const [card, setCard] = useState({first_name:"", last_name:"", card_number:"", month:"", year:""});
     const [err, setErr] = useState("");
 
     const months = Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, "0"));
