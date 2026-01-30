@@ -32,7 +32,7 @@ public class LoginFilter implements Filter {
         // Redirect to login page if the "user" attribute doesn't exist in session
         if (httpRequest.getSession().getAttribute("user") == null) {
             System.out.println("LoginFilter (Redirect): " + httpRequest.getRequestURI());
-            httpResponse.sendRedirect("login");
+            httpResponse.sendRedirect(httpRequest.getContextPath() + "/login");
         } else {
             chain.doFilter(request, response);
             System.out.println("LoginFilter (Passed): " + httpRequest.getRequestURI());
