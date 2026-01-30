@@ -1,4 +1,5 @@
 import React, {useState, createContext, useContext, useMemo, useEffect} from "react";
+import {useLocation} from "react-router-dom";
 import API from "../services/api";
 
 const CartContext = createContext(null);
@@ -9,6 +10,7 @@ export function useCart() {
 
 function CartProvider ({ children }) {
     const [cart, setCart] = useState({})
+    const location = useLocation();
 
     const handleUpdate = async (id, type, price=15.99) => {
         try {
@@ -87,7 +89,7 @@ function CartProvider ({ children }) {
     )
 
     useEffect(() => {
-        handleUpdate("", "fetch");
+        if(location.pathname != "/login") handleUpdate("", "fetch");
     }, []);
 
     return (

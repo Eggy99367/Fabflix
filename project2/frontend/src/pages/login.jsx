@@ -18,7 +18,8 @@ function Login () {
                 email: email,
                 password: password
             })
-            window.location.href = `${baseUrl}/`;
+            // window.location.href = `${baseUrl}/`;
+            navigate('/');
         } catch (error) {
             setErr("Email or Password incorrect!");
             console.error('login error: ', error.response?.data || error.message);

@@ -9,6 +9,7 @@ import Movie from "./pages/movie";
 import Star from "./pages/star";
 import Cart from "./pages/cart";
 import Confirmation from "./pages/confirmation";
+import CartProvider from "./store/CartContext";
 
 const all_routes = [
     {path: '/', element: <Home />},
@@ -24,11 +25,15 @@ const all_routes = [
 function RoutesElement () {
     const location = useLocation();
     const navigate = useNavigate();
+
     useEffect(() => {
-        API.get('/api/auth-check').catch(() => {
-            navigate("/login");
-        });
+        if (process.env.NODE_ENV === 'development') {
+            API.get('/api/auth-check').catch(() => {
+                navigate("/login");
+            });
+        }
     }, [location.pathname]);
+
     return useRoutes(all_routes);
 }
 
@@ -36,7 +41,9 @@ function Router () {
     return (
         // <BrowserRouter basename="/cs122b_project2_war_exploded">
         <BrowserRouter basename={process.env.PUBLIC_URL || "/"}>
-            <RoutesElement />
+            <CartProvider>
+                <RoutesElement />
+            </CartProvider>
         </BrowserRouter>
     )
 }
