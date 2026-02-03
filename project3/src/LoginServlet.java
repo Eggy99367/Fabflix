@@ -47,6 +47,10 @@ public class LoginServlet extends HttpServlet {
             JsonObject data = JsonParser.parseString(sb.toString()).getAsJsonObject();
             String email = data.get("email").getAsString();
             String password = data.get("password").getAsString();
+            String gRecaptchaResponse = data.get("recaptcha").getAsString();
+            System.out.println("gRecaptchaResponse=" + gRecaptchaResponse);
+            RecaptchaVerifyUtils.verify(gRecaptchaResponse);
+
             try (Connection conn = dataSource.getConnection()) {
                 String query = "select id from customers c where c.email = ? and c.password = ?";
                 PreparedStatement statement = conn.prepareStatement(query);

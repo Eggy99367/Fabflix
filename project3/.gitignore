@@ -2,6 +2,7 @@
 target/
 .project
 .DS_Stor
+.env
 
 ### Eclipse ###
 
