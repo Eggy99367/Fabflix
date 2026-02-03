@@ -1,0 +1,21 @@
+.container {
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.icon {
+    width: 25px;
+    height: 25px;
+}
+
+.page_numbers_container {
+    display: flex;
+    gap: 10px;
+}
+
+.page_link {
+    color: #4d76fa;
+}

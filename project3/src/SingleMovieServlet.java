@@ -1,0 +1,108 @@
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import jakarta.servlet.ServletConfig;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+
+import javax.naming.InitialContext;
+import javax.naming.NamingException;
+import javax.sql.DataSource;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.Statement;
+
+@WebServlet(name = "SingleMovieServlet", urlPatterns = "/api/movie")
+public class SingleMovieServlet extends HttpServlet {
+    private static final long serialVersionUID = 1L;
+
+    private DataSource dataSource;
+
+    public void init(ServletConfig config) {
+        try {
+            dataSource = (DataSource) new InitialContext().lookup("java:comp/env/jdbc/moviedb");
+        } catch (NamingException e) {
+            e.printStackTrace();
+        }
+    }
+
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
+
+        response.setContentType("application/json");
+
+        String id = request.getParameter("id");
+
+        PrintWriter out = response.getWriter();
+
+        try (Connection conn = dataSource.getConnection()) {
+
+            String get_movie_query = "select m.title, m.year, m.director, m.price, r.rating from movies m " +
+                    "left join ratings r on r.movieId = m.id " +
+                    "where m.id = ?";
+            PreparedStatement statement = conn.prepareStatement(get_movie_query);
+            statement.setString(1, id);
+            ResultSet rs = statement.executeQuery();
+
+
+            JsonObject json = new JsonObject();
+            rs.next();
+            json.addProperty("title", rs.getString("title"));
+            json.addProperty("year", rs.getString("year"));
+            json.addProperty("director", rs.getString("director"));
+            json.addProperty("price", rs.getDouble("price"));
+            json.addProperty("rating", rs.getString("rating"));
+
+            String get_genres_query = "select g.name from genres g " +
+                    "where g.id in (select gim.genreId from genres_in_movies gim where gim.movieId = ?);";
+            statement = conn.prepareStatement(get_genres_query);
+            statement.setString(1, id);
+            rs = statement.executeQuery();
+
+            JsonArray genres = new JsonArray();
+            while (rs.next()) {
+                genres.add(rs.getString("name"));
+            }
+            json.add("genres", genres);
+
+            String get_stars_query = "select s.id, s.name, s.birthYear, (select count(*) from stars_in_movies sim2 where sim2.starId = s.id) as movie_count from stars s " +
+                    "where s.id in (select sim.starId from stars_in_movies sim where sim.movieId = ?);";
+            statement = conn.prepareStatement(get_stars_query);
+            statement.setString(1, id);
+            rs = statement.executeQuery();
+
+            JsonArray stars = new JsonArray();
+            while (rs.next()) {
+                JsonObject star = new JsonObject();
+                star.addProperty("id", rs.getString("id"));
+                star.addProperty("name", rs.getString("name"));
+                star.addProperty("year", rs.getString("birthYear"));
+                star.addProperty("movie_count", rs.getInt("movie_count"));
+                stars.add(star);
+            }
+            json.add("stars", stars);
+
+            HttpSession session = request.getSession();
+            json.addProperty("query", (String) session.getAttribute("query"));
+
+            rs.close();
+            statement.close();
+
+            out.write(json.toString());
+            // Set response status to 200 (OK)
+            response.setStatus(200);
+
+        } catch (Exception e) {
+            JsonObject jsonObject = new JsonObject();
+            jsonObject.addProperty("errorMessage", e.getMessage());
+            out.write(jsonObject.toString());
+            response.setStatus(500);
+        } finally {
+            out.close();
+        }
+    }
+}
