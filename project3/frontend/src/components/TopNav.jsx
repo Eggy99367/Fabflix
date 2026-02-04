@@ -25,7 +25,7 @@ function TopNav () {
     return (
         <div className={style.topnav}>
             <div className={style.logo_container}>
-                <h1><Link to={`/`}>Fablix</Link></h1>
+                <h1><Link to={`/`}>Fabflix</Link></h1>
             </div>
             <div className={style.function_container}>
                 <div className={style.icon_wrapper}

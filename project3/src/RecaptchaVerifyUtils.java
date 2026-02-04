@@ -5,6 +5,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.net.URL;
+import io.github.cdimascio.dotenv.Dotenv;
 
 public class RecaptchaVerifyUtils {
 
@@ -22,8 +23,10 @@ public class RecaptchaVerifyUtils {
         conn.setRequestProperty("Accept-Language", "en-US,en;q=0.5");
 
         // Data will be sent to the server.
-        String postParams = "secret=" + System.getenv("RECAPTCHA_KEY") + "&response=" + gRecaptchaResponse;
-
+        System.out.println("updated!!!");
+        Dotenv dotenv = Dotenv.load();
+        String postParams = "secret=" + dotenv.get("RECAPTCHA_KEY") + "&response=" + gRecaptchaResponse;
+        System.out.println(dotenv.get("RECAPTCHA_KEY"));
         // Send Request
         conn.setDoOutput(true);
 

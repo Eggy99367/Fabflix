@@ -39,7 +39,6 @@ function RoutesElement () {
 
 function Router () {
     return (
-        // <BrowserRouter basename="/cs122b_project2_war_exploded">
         <BrowserRouter basename={process.env.PUBLIC_URL || "/"}>
             <CartProvider>
                 <RoutesElement />

@@ -31,6 +31,7 @@ public class LoginServlet extends HttpServlet {
     }
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
         // Set header to JSON
+        System.out.println("Servlet Reachable!");
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
 
@@ -75,6 +76,7 @@ public class LoginServlet extends HttpServlet {
                 }
             }
         } catch (Exception e) {
+            System.out.println(e.getMessage());
             JsonObject jsonObject = new JsonObject();
             jsonObject.addProperty("errorMessage", e.getMessage());
             out.write(jsonObject.toString());
