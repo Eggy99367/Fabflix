@@ -18,6 +18,7 @@ import java.sql.ResultSet;
 @WebServlet(name = "GenresServlet", urlPatterns = "/api/genres")
 public class GenresServlet extends HttpServlet {
     private DataSource dataSource;
+
     public void init(ServletConfig config) {
         try {
             dataSource = (DataSource) new InitialContext().lookup("java:comp/env/jdbc/moviedb");
@@ -25,24 +26,22 @@ public class GenresServlet extends HttpServlet {
             e.printStackTrace();
         }
     }
+
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
-        // Set header to JSON
+        String query = "select g.name from genres g";
+
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
 
         PrintWriter out = response.getWriter();
         try {
-            try (Connection conn = dataSource.getConnection()) {
-                String query = "select g.name from genres g";
-                PreparedStatement statement = conn.prepareStatement(query);
-
+            try (PreparedStatement statement = dataSource.getConnection().prepareStatement(query)) {
                 JsonArray jsonArray = new JsonArray();
                 try (ResultSet rs = statement.executeQuery()) {
                     while (rs.next()) {
                         jsonArray.add(rs.getString("name"));
                     }
                 }
-                statement.close();
                 out.write(jsonArray.toString());
                 response.setStatus(200);
             }
