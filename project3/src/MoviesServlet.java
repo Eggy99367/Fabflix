@@ -67,6 +67,7 @@ public class MoviesServlet extends HttpServlet {
         response.setContentType("application/json");
         PrintWriter out = response.getWriter();
 
+
         String title = request.getParameter("title");
         String startWith = request.getParameter("startWith");
         String year = request.getParameter("year");
@@ -76,6 +77,18 @@ public class MoviesServlet extends HttpServlet {
         String rppStr = request.getParameter("rpp");
         String pageStr = request.getParameter("page");
         String order = request.getParameter("order");
+
+        System.out.println("/api/movies [Get]: " +
+            "title:" + title +
+            "; startWith:" + startWith +
+            "; year:" + year +
+            "; director:" + director +
+            "; star:" + star +
+            "; genre:" + genre +
+            "; rppStr:" + rppStr +
+            "; pageStr:" + pageStr +
+            "; order:" + order
+        );
 
         int rpp;
         int page;
@@ -241,7 +254,7 @@ public class MoviesServlet extends HttpServlet {
 
         } catch (Exception e) {
 
-            // Write error message JSON object to output
+            System.err.println("/api/movies [Get]: " + e.getMessage());
             JsonObject jsonObject = new JsonObject();
             jsonObject.addProperty("errorMessage", e.getMessage());
             out.write(jsonObject.toString());

@@ -63,13 +63,10 @@ public class SingleStarServlet extends HttpServlet {
 
         response.setContentType("application/json"); // Response mime type
 
-        // Retrieve parameter id from url request.
         String id = request.getParameter("id");
 
-        // The log message can be found in localhost log
-        request.getServletContext().log("getting id: " + id);
+        System.out.println("/api/star [Get]: id:" + id);
 
-        // Output stream to STDOUT
         PrintWriter out = response.getWriter();
 
         // Get a connection from dataSource and let resource manager close the connection after usage.
@@ -101,7 +98,6 @@ public class SingleStarServlet extends HttpServlet {
                 star.addProperty("name", name);
                 star.addProperty("year_of_birth", year_of_birth);
             }
-            System.out.println("star");
 
             String movies_query = "SELECT\n" +
                     "    m.id, m.title, m.year, m.director, m.price, r.rating,\n" +
@@ -121,7 +117,6 @@ public class SingleStarServlet extends HttpServlet {
 
             rs = statement.executeQuery();
             Map<String, JsonObject> movieMap = new LinkedHashMap<>();
-            System.out.println("star2");
 
 
             while (rs.next()) {
@@ -182,7 +177,7 @@ public class SingleStarServlet extends HttpServlet {
             response.setStatus(200);
 
         } catch (Exception e) {
-            // Write error message JSON object to output
+            System.err.println("/api/star [Get]: " + e.getMessage());
             JsonObject jsonObject = new JsonObject();
             jsonObject.addProperty("errorMessage", e.getMessage());
             out.write(jsonObject.toString());

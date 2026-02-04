@@ -23,11 +23,14 @@ public class LogoutServlet extends HttpServlet {
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
 
+        System.out.println("/api/logout [Post]");
         PrintWriter out = response.getWriter();
         try {
+            System.out.println("User logged out successfully");
             request.getSession().invalidate();
             response.setStatus(200);
         } catch (Exception e) {
+            System.err.println("/api/logout [Post]: " + e.getMessage());
             JsonObject jsonObject = new JsonObject();
             jsonObject.addProperty("errorMessage", e.getMessage());
             out.write(jsonObject.toString());

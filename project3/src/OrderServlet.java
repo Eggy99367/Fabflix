@@ -46,6 +46,8 @@ public class OrderServlet extends HttpServlet {
 
         String order_id = request.getParameter("id");
 
+        System.out.println("/api/order [Get]: id:" + order_id);
+
         try (Connection conn = dataSource.getConnection()) {
 
             Statement statement = conn.createStatement();
@@ -92,8 +94,7 @@ public class OrderServlet extends HttpServlet {
 
 
         } catch (Exception e) {
-
-            // Write error message JSON object to output
+            System.err.println("/api/order [Get]: " + e.getMessage());
             JsonObject jsonObject = new JsonObject();
             jsonObject.addProperty("errorMessage", e.getMessage());
             out.write(jsonObject.toString());
@@ -123,11 +124,13 @@ public class OrderServlet extends HttpServlet {
         String month = data.get("month").getAsString();
         String year = data.get("year").getAsString();
 
-//        String first_name = request.getParameter("first_name");
-//        String last_name = request.getParameter("last_name");
-//        String card_number = request.getParameter("card_number");
-//        String month = request.getParameter("month");
-//        String year = request.getParameter("year");
+        System.out.println("/api/order [Post]: " +
+                "first_name:" + first_name +
+                "; last_name:" + last_name +
+                "; card_number:" + card_number +
+                "; month:" + month +
+                "; year:" + year
+        );
 
         try (Connection conn = dataSource.getConnection()) {
 
@@ -208,8 +211,7 @@ public class OrderServlet extends HttpServlet {
 
 
         } catch (Exception e) {
-
-            // Write error message JSON object to output
+            System.err.println("/api/order [Post]: " + e.getMessage());
             JsonObject jsonObject = new JsonObject();
             jsonObject.addProperty("errorMessage", e.getMessage());
             out.write(jsonObject.toString());

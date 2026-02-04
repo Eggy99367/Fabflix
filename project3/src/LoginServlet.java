@@ -73,7 +73,7 @@ public class LoginServlet extends HttpServlet {
                 if (count == 1){
                     request.getSession().setAttribute("user", new User(userId));
                     response.setStatus(200);
-                    System.out.println(userId + " loged in successfully");
+                    System.out.println(userId + " logged in successfully");
                 } else {
                     response.setStatus(401);
                 }

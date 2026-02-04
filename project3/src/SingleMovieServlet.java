@@ -36,6 +36,7 @@ public class SingleMovieServlet extends HttpServlet {
         response.setContentType("application/json");
 
         String id = request.getParameter("id");
+        System.out.println("/api/movie [Get]: id:" + id);
 
         PrintWriter out = response.getWriter();
 
@@ -97,6 +98,7 @@ public class SingleMovieServlet extends HttpServlet {
             response.setStatus(200);
 
         } catch (Exception e) {
+            System.err.println("/api/movie [Get]: " + e.getMessage());
             JsonObject jsonObject = new JsonObject();
             jsonObject.addProperty("errorMessage", e.getMessage());
             out.write(jsonObject.toString());

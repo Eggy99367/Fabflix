@@ -22,7 +22,7 @@ public class LoginFilter implements Filter {
 
         // Check if this URL is allowed to access without logging in
         if (this.isUrlAllowedWithoutLogin(httpRequest.getRequestURI())) {
-            System.out.println("LoginFilter (Allowed): " + httpRequest.getRequestURI());
+//            System.out.println("LoginFilter (Allowed): " + httpRequest.getRequestURI());
 
             // Keep default action: pass along the filter chain
             chain.doFilter(request, response);
@@ -35,7 +35,7 @@ public class LoginFilter implements Filter {
             httpResponse.sendRedirect(httpRequest.getContextPath() + "/login");
         } else {
             chain.doFilter(request, response);
-            System.out.println("LoginFilter (Passed): " + httpRequest.getRequestURI());
+//            System.out.println("LoginFilter (Passed): " + httpRequest.getRequestURI());
         }
     }
 
