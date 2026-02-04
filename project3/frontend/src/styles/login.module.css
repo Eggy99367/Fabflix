@@ -10,7 +10,7 @@
 .login_container {
     /*background-color: #023E8A;*/
     box-sizing: border-box;
-    width: min(20rem, 95%);
+    width: min(23rem, 95%);
     border-radius: 30px;
     box-shadow: 0 0 5px #DEE2E6;
     padding: 20px 30px;

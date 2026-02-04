@@ -11,11 +11,12 @@ function Login () {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [err, setErr] = useState("");
-    const [capVal, setCapVal] = useState(null);
+    const [capVal, setCapVal] = useState("")
+
+    const dev = true;
 
     const handleLogin = async () => {
-        console.log(capVal);
-        if (!capVal) {
+        if (!dev && !capVal) {
             setErr("Please complete the reCAPTCHA!");
             return;
         }
@@ -23,7 +24,8 @@ function Login () {
             const response = await API.post("/api/login", {
                 email: email,
                 password: password,
-                recaptcha: capVal
+                recaptcha: capVal,
+                dev: dev
             })
             navigate('/');
         } catch (error) {

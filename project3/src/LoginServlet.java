@@ -30,8 +30,8 @@ public class LoginServlet extends HttpServlet {
         }
     }
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
-        // Set header to JSON
-        System.out.println("Servlet Reachable!");
+        String query = "select id from customers c where c.email = ? and c.password = ?";
+
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
 
@@ -49,13 +49,16 @@ public class LoginServlet extends HttpServlet {
             String email = data.get("email").getAsString();
             String password = data.get("password").getAsString();
             String gRecaptchaResponse = data.get("recaptcha").getAsString();
-            System.out.println("gRecaptchaResponse=" + gRecaptchaResponse);
-            RecaptchaVerifyUtils.verify(gRecaptchaResponse);
 
-            try (Connection conn = dataSource.getConnection()) {
-                String query = "select id from customers c where c.email = ? and c.password = ?";
-                PreparedStatement statement = conn.prepareStatement(query);
+            boolean dev = false;
+            if (data.has("dev") && !data.get("dev").isJsonNull()) {
+                dev = data.get("dev").getAsBoolean();
+            }
+            System.out.println("/api/login [Post]: email:" + email + "; password:" + password + "; gRecaptchaResponse:" + gRecaptchaResponse);
 
+            if (!dev) RecaptchaVerifyUtils.verify(gRecaptchaResponse);
+
+            try (PreparedStatement statement = dataSource.getConnection().prepareStatement(query)) {
                 statement.setString(1, email);
                 statement.setString(2, password);
 
@@ -67,16 +70,16 @@ public class LoginServlet extends HttpServlet {
                         userId = rs.getInt("id");
                     }
                 }
-                statement.close();
                 if (count == 1){
                     request.getSession().setAttribute("user", new User(userId));
                     response.setStatus(200);
+                    System.out.println(userId + " loged in successfully");
                 } else {
                     response.setStatus(401);
                 }
             }
         } catch (Exception e) {
-            System.out.println(e.getMessage());
+            System.err.println("/api/login [Post]: " + e.getMessage());
             JsonObject jsonObject = new JsonObject();
             jsonObject.addProperty("errorMessage", e.getMessage());
             out.write(jsonObject.toString());

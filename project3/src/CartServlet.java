@@ -49,7 +49,7 @@ public class CartServlet extends HttpServlet {
         String id = request.getParameter("id");
         String type = request.getParameter("type");
 
-        System.out.println("/api/cart [Post]: type: " + type + "; id: " + id);
+        System.out.println("/api/cart [Post]: type:" + type + "; id:" + id);
 
         PrintWriter out = response.getWriter();
         try {
@@ -127,6 +127,7 @@ public class CartServlet extends HttpServlet {
             response.setStatus(200);
 
         } catch (Exception e) {
+            System.err.println("/api/cart [Post]: " + e.getMessage());
             JsonObject json = new JsonObject();
             json.addProperty("errorMessage", e.getMessage());
             out.write(json.toString());
