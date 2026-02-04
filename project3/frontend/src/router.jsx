@@ -32,7 +32,7 @@ function RoutesElement () {
                 navigate("/login");
             });
         }
-    }, [location.pathname]);
+    }, [location.pathname, location.search]);
 
     return useRoutes(all_routes);
 }

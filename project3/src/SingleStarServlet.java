@@ -61,6 +61,21 @@ public class SingleStarServlet extends HttpServlet {
      */
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
 
+        String starQuery = "SELECT * from stars as s where s.id = ?";
+
+        String moviesQuery = "SELECT\n" +
+                "    m.id, m.title, m.year, m.director, m.price, r.rating,\n" +
+                "    g.name AS genre,\n" +
+                "    s.id AS star_id, s.name AS star,\n" +
+                "    (SELECT COUNT(*) FROM stars_in_movies sim2 WHERE sim2.starId = s.id) AS movie_count\n" +
+                "from (select movieId as id from stars_in_movies sim2 where sim2.starId = ?) sim\n" +
+                "left join movies m on m.id = sim.id\n" +
+                "left join ratings r on m.id = r.movieId\n" +
+                "LEFT JOIN genres_in_movies gim ON m.id = gim.movieId\n" +
+                "LEFT JOIN genres g ON gim.genreId = g.id\n" +
+                "LEFT JOIN stars_in_movies sim ON m.id = sim.movieId\n" +
+                "LEFT JOIN stars s ON sim.starId = s.id;";
+
         response.setContentType("application/json"); // Response mime type
 
         String id = request.getParameter("id");
@@ -69,26 +84,15 @@ public class SingleStarServlet extends HttpServlet {
 
         PrintWriter out = response.getWriter();
 
-        // Get a connection from dataSource and let resource manager close the connection after usage.
-        try (Connection conn = dataSource.getConnection()) {
-            // Get a connection from dataSource
+        try (Connection conn = dataSource.getConnection();
+             PreparedStatement getStar = conn.prepareStatement(starQuery);
+             PreparedStatement getRelatedMovies = conn.prepareStatement(moviesQuery)) {
+            getStar.setString(1, id);
 
-            // Construct a query with parameter represented by "?"
-            String query = "SELECT * from stars as s where s.id = ?";
-
-            // Declare our statement
-            PreparedStatement statement = conn.prepareStatement(query);
-
-            // Set the parameter represented by "?" in the query to the id we get from url,
-            // num 1 indicates the first "?" in the query
-            statement.setString(1, id);
-
-            // Perform the query
-            ResultSet rs = statement.executeQuery();
+            ResultSet rs = getStar.executeQuery();
 
             JsonObject star = new JsonObject();
 
-            // Iterate through each row of rs
             while (rs.next()) {
 
                 String s_id = rs.getString("id");
@@ -99,23 +103,9 @@ public class SingleStarServlet extends HttpServlet {
                 star.addProperty("year_of_birth", year_of_birth);
             }
 
-            String movies_query = "SELECT\n" +
-                    "    m.id, m.title, m.year, m.director, m.price, r.rating,\n" +
-                    "    g.name AS genre,\n" +
-                    "    s.id AS star_id, s.name AS star,\n" +
-                    "    (SELECT COUNT(*) FROM stars_in_movies sim2 WHERE sim2.starId = s.id) AS movie_count\n" +
-                    "from (select movieId as id from stars_in_movies sim2 where sim2.starId = ?) sim\n" +
-                    "left join movies m on m.id = sim.id\n" +
-                    "left join ratings r on m.id = r.movieId\n" +
-                    "LEFT JOIN genres_in_movies gim ON m.id = gim.movieId\n" +
-                    "LEFT JOIN genres g ON gim.genreId = g.id\n" +
-                    "LEFT JOIN stars_in_movies sim ON m.id = sim.movieId\n" +
-                    "LEFT JOIN stars s ON sim.starId = s.id;";
+            getRelatedMovies.setString(1, id);
 
-            statement = conn.prepareStatement(movies_query);
-            statement.setString(1, id);
-
-            rs = statement.executeQuery();
+            rs = getRelatedMovies.executeQuery();
             Map<String, JsonObject> movieMap = new LinkedHashMap<>();
 
 
@@ -169,11 +159,7 @@ public class SingleStarServlet extends HttpServlet {
             star.addProperty("query", (String) session.getAttribute("query"));
 
             rs.close();
-            statement.close();
-
-            // Write JSON string to output
             out.write(star.toString());
-            // Set response status to 200 (OK)
             response.setStatus(200);
 
         } catch (Exception e) {
