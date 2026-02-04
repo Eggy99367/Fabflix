@@ -58,7 +58,8 @@ public class LoginServlet extends HttpServlet {
 
             if (!dev) RecaptchaVerifyUtils.verify(gRecaptchaResponse);
 
-            try (PreparedStatement statement = dataSource.getConnection().prepareStatement(query)) {
+            try (Connection conn = dataSource.getConnection();
+                PreparedStatement statement = conn.prepareStatement(query)) {
                 statement.setString(1, email);
                 statement.setString(2, password);
 

@@ -66,7 +66,8 @@ public class CartServlet extends HttpServlet {
                     if (id == null) {break;}
                     CartItem item = cart.get(id);
                     if (item == null) {
-                        try (PreparedStatement getMovie = dataSource.getConnection().prepareStatement(movieQuery)) {
+                        try (Connection conn = dataSource.getConnection();
+                             PreparedStatement getMovie = conn.prepareStatement(movieQuery)) {
 
                             getMovie.setString(1, id);
 

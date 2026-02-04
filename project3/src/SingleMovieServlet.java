@@ -32,6 +32,15 @@ public class SingleMovieServlet extends HttpServlet {
     }
 
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        String get_movie_query = "select m.title, m.year, m.director, m.price, r.rating from movies m " +
+                "left join ratings r on r.movieId = m.id " +
+                "where m.id = ?";
+
+        String get_genres_query = "select g.name from genres g " +
+                "where g.id in (select gim.genreId from genres_in_movies gim where gim.movieId = ?);";
+
+        String get_stars_query = "select s.id, s.name, s.birthYear, (select count(*) from stars_in_movies sim2 where sim2.starId = s.id) as movie_count from stars s " +
+                "where s.id in (select sim.starId from stars_in_movies sim where sim.movieId = ?);";
 
         response.setContentType("application/json");
 
@@ -40,14 +49,13 @@ public class SingleMovieServlet extends HttpServlet {
 
         PrintWriter out = response.getWriter();
 
-        try (Connection conn = dataSource.getConnection()) {
-
-            String get_movie_query = "select m.title, m.year, m.director, m.price, r.rating from movies m " +
-                    "left join ratings r on r.movieId = m.id " +
-                    "where m.id = ?";
-            PreparedStatement statement = conn.prepareStatement(get_movie_query);
-            statement.setString(1, id);
-            ResultSet rs = statement.executeQuery();
+        try (Connection conn = dataSource.getConnection();
+             PreparedStatement getMovie = conn.prepareStatement(get_movie_query);
+             PreparedStatement getGenres = conn.prepareStatement(get_genres_query);
+             PreparedStatement getStars = conn.prepareStatement(get_stars_query)
+        ) {
+            getMovie.setString(1, id);
+            ResultSet rs = getMovie.executeQuery();
 
 
             JsonObject json = new JsonObject();
@@ -58,11 +66,8 @@ public class SingleMovieServlet extends HttpServlet {
             json.addProperty("price", rs.getDouble("price"));
             json.addProperty("rating", rs.getString("rating"));
 
-            String get_genres_query = "select g.name from genres g " +
-                    "where g.id in (select gim.genreId from genres_in_movies gim where gim.movieId = ?);";
-            statement = conn.prepareStatement(get_genres_query);
-            statement.setString(1, id);
-            rs = statement.executeQuery();
+            getGenres.setString(1, id);
+            rs = getGenres.executeQuery();
 
             JsonArray genres = new JsonArray();
             while (rs.next()) {
@@ -70,11 +75,8 @@ public class SingleMovieServlet extends HttpServlet {
             }
             json.add("genres", genres);
 
-            String get_stars_query = "select s.id, s.name, s.birthYear, (select count(*) from stars_in_movies sim2 where sim2.starId = s.id) as movie_count from stars s " +
-                    "where s.id in (select sim.starId from stars_in_movies sim where sim.movieId = ?);";
-            statement = conn.prepareStatement(get_stars_query);
-            statement.setString(1, id);
-            rs = statement.executeQuery();
+            getStars.setString(1, id);
+            rs = getStars.executeQuery();
 
             JsonArray stars = new JsonArray();
             while (rs.next()) {
@@ -91,7 +93,6 @@ public class SingleMovieServlet extends HttpServlet {
             json.addProperty("query", (String) session.getAttribute("query"));
 
             rs.close();
-            statement.close();
 
             out.write(json.toString());
             // Set response status to 200 (OK)

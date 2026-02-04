@@ -35,7 +35,8 @@ public class GenresServlet extends HttpServlet {
 
         PrintWriter out = response.getWriter();
         try {
-            try (PreparedStatement statement = dataSource.getConnection().prepareStatement(query)) {
+            try (Connection conn = dataSource.getConnection();
+                PreparedStatement statement = conn.prepareStatement(query)) {
                 JsonArray jsonArray = new JsonArray();
                 try (ResultSet rs = statement.executeQuery()) {
                     while (rs.next()) {
