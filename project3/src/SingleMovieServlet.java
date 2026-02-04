@@ -67,12 +67,15 @@ public class SingleMovieServlet extends HttpServlet {
             json.addProperty("rating", rs.getString("rating"));
 
             getGenres.setString(1, id);
+            rs.close();
+
             rs = getGenres.executeQuery();
 
             JsonArray genres = new JsonArray();
             while (rs.next()) {
                 genres.add(rs.getString("name"));
             }
+            rs.close();
             json.add("genres", genres);
 
             getStars.setString(1, id);

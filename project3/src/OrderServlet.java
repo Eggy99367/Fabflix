@@ -153,8 +153,10 @@ public class OrderServlet extends HttpServlet {
             ResultSet rs = statement.executeQuery();
 
             if (!rs.next()) {
+                rs.close();
                 throw new IOException("Card not found");
             }
+
 
             HttpSession session = request.getSession();
             Map<String, CartItem> cart = (Map<String, CartItem>) session.getAttribute("cart");
@@ -209,8 +211,6 @@ public class OrderServlet extends HttpServlet {
 
                 out.write(result.toString());
             }
-
-            rs.close();
             statement.close();
 
             response.setStatus(200);

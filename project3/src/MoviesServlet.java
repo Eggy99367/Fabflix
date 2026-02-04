@@ -17,10 +17,13 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Statement;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.List;
+import java.util.ArrayList;
 
 
 
@@ -112,6 +115,7 @@ public class MoviesServlet extends HttpServlet {
                 page = 1;
             }
         }
+
         if (order == null || order.isEmpty() || "0".equals(order)) {
             orderQuery = "order by r.rating desc, m.title asc\n";
         } else if ("1".equals(order)) {
@@ -134,62 +138,83 @@ public class MoviesServlet extends HttpServlet {
 
         int offset = (page - 1) * rpp;
 
-        try (Connection conn = dataSource.getConnection()) {
+        StringBuilder where_condition = new StringBuilder("where 1 = 1\n");
+        List<Object> params = new ArrayList<>();
 
-            Statement statement = conn.createStatement();
-
-            String where_condition = "where 1 = 1\n";
-
-            if (title != null) where_condition = where_condition + "and m.title like '%" + title + "%'\n";
-            if (startWith != null) {
-                if ("*".equals(startWith)){
-                    where_condition = where_condition + "and m.title not regexp '^[a-z|A-Z|0-9]'\n";
-                } else {
-                    where_condition = where_condition + "and m.title like '" + startWith + "%'\n";
-                }
+        if (title != null) {
+            where_condition.append("and m.title like ?\n");
+            params.add("%" + title + "%");
+        }
+        if (startWith != null) {
+            if ("*".equals(startWith)){
+                where_condition.append("and m.title not regexp '^[a-z|A-Z|0-9]'\n");
+            } else {
+                where_condition.append("and m.title like ?\n");
+                params.add(startWith + "%");
             }
-            if (year != null) where_condition = where_condition + "and m.year = " + year + "\n";
-            if (director != null) where_condition = where_condition + "and m.director like '%" + director + "%'\n";
-            if (star != null){
-                String star_query = "and exists(\n" +
-                        "    select 1 from stars_in_movies sim\n" +
-                        "    inner join stars s on s.id = sim.starId\n" +
-                        "    where sim.movieId = m.id and s.name like '%" + star + "%'\n" +
-                        ")";
-                where_condition = where_condition + star_query;
+        }
+        if (year != null) {
+            where_condition.append("and m.year = ?\n");
+            params.add(year);
+        }
+        if (director != null) {
+            where_condition.append("and m.director like ?\n");
+            params.add("%" + director + "%");
+        }
+        if (star != null){
+            where_condition.append("and exists ( select 1 from stars_in_movies sim\n");
+            where_condition.append("inner join stars s on s.id = sim.starId\n");
+            where_condition.append("where sim.movieId = m.id and s.name like ?)\n");
+            params.add("%" + star + "%");
+        }
+        if (genre != null){
+            where_condition.append("and exists ( select 1 from genres_in_movies gim\n");
+            where_condition.append("inner join genres g on g.id = gim.genreId\n");
+            where_condition.append("where gim.movieId = m.id and g.name = ?)\n");
+            params.add(genre);
+        }
+
+        String movieQuery = "select\n" +
+                "    m.id, m.title, m.year, m.director, m.price, r.rating,\n" +
+                "    g.name as genre,\n" +
+                "    s.id as star_id, s.name as star,\n" +
+                "    (select count(*) from stars_in_movies sim2 where sim2.starId = s.id) as movie_count\n" +
+                "from (\n" +
+                "         select m.id, m.title, m.year, m.director, m.price\n" +
+                "         from movies m\n" +
+                "         left join ratings r on m.id = r.movieId\n" +
+                where_condition.toString() +
+                orderQuery +
+                "         limit ? offset ?\n" +
+                "      ) as m\n" +
+                "    left join ratings r on m.id = r.movieId\n" +
+                "    left join genres_in_movies gim on m.id = gim.movieId\n" +
+                "    left join genres g on gim.genreId = g.id\n" +
+                "    left join stars_in_movies sim on m.id = sim.movieId\n" +
+                "    left join stars s on sim.starId = s.id;";
+        params.add(rpp);
+        params.add(offset);
+
+        String resultCntQuery = "select count(*) as result_count from movies m " + where_condition.toString();
+
+
+
+
+
+        try (Connection conn = dataSource.getConnection();
+             PreparedStatement getMovies = conn.prepareStatement(movieQuery);
+             PreparedStatement getResultCnt = conn.prepareStatement(resultCntQuery))
+        {
+            for (int i = 0; i < params.size(); i++) {
+                getMovies.setObject(i + 1, params.get(i));
             }
-            if (genre != null){
-                String genre_query = "and exists(\n" +
-                        "    select 1 from genres_in_movies gim\n" +
-                        "    inner join genres g on g.id = gim.genreId\n" +
-                        "    where gim.movieId = m.id and g.name = '" + genre + "'\n" +
-                        ")";
-                where_condition = where_condition + genre_query;
+            for (int i = 0; i < params.size() - 2; i++) {
+                getResultCnt.setObject(i + 1, params.get(i));
             }
 
-            String query = "select\n" +
-                    "    m.id, m.title, m.year, m.director, m.price, r.rating,\n" +
-                    "    g.name as genre,\n" +
-                    "    s.id as star_id, s.name as star,\n" +
-                    "    (select count(*) from stars_in_movies sim2 where sim2.starId = s.id) as movie_count\n" +
-                    "from (\n" +
-                    "         select m.id, m.title, m.year, m.director, m.price\n" +
-                    "         from movies m\n" +
-                    "         left join ratings r on m.id = r.movieId\n" +
-                                where_condition +
-                                orderQuery +
-                    "         limit " + String.valueOf(rpp) + " offset " + String.valueOf(offset) + "\n" +
-                    "      ) as m\n" +
-                    "    left join ratings r on m.id = r.movieId\n" +
-                    "    left join genres_in_movies gim on m.id = gim.movieId\n" +
-                    "    left join genres g on gim.genreId = g.id\n" +
-                    "    left join stars_in_movies sim on m.id = sim.movieId\n" +
-                    "    left join stars s on sim.starId = s.id;";
-            // Perform the query
-            ResultSet rs = statement.executeQuery(query);
+            ResultSet rs = getMovies.executeQuery();
             Map<String, JsonObject> movieMap = new LinkedHashMap<>();
 
-            // Iterate through each row of rs
             while (rs.next()) {
                 String id = rs.getString("id");
                 if (!movieMap.containsKey(id)){
@@ -228,15 +253,15 @@ public class MoviesServlet extends HttpServlet {
                     starsArray.add(starObj);
                 }
             }
+            rs.close();
+            
 
 
-            String resultCntQuery = "select count(*) as result_count from movies m " + where_condition;
-            rs = statement.executeQuery(resultCntQuery);
+            rs = getResultCnt.executeQuery();
             rs.next();
             String resultCount = rs.getString("result_count");
 
             rs.close();
-            statement.close();
 
             JsonArray movies = new JsonArray();
             for (JsonObject m : movieMap.values()) {

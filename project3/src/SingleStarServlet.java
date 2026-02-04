@@ -103,6 +103,7 @@ public class SingleStarServlet extends HttpServlet {
                 star.addProperty("year_of_birth", year_of_birth);
             }
 
+            rs.close();
             getRelatedMovies.setString(1, id);
 
             rs = getRelatedMovies.executeQuery();
