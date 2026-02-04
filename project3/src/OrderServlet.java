@@ -41,6 +41,10 @@ public class OrderServlet extends HttpServlet {
     }
 
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        String query = "select s.orderId, s.saleDate, s.movieId, s.quantity, m.price, m.title\n" +
+                "        from (select * from sales where orderId = ?) s\n" +
+                "        left join movies m on m.id = s.movieId;";
+
         response.setContentType("application/json");
         PrintWriter out = response.getWriter();
 
@@ -48,15 +52,13 @@ public class OrderServlet extends HttpServlet {
 
         System.out.println("/api/order [Get]: id:" + order_id);
 
-        try (Connection conn = dataSource.getConnection()) {
+        try (Connection conn = dataSource.getConnection();
+            PreparedStatement statement = conn.prepareStatement(query);
+        ) {
 
-            Statement statement = conn.createStatement();
 
-            String query = "select s.orderId, s.saleDate, s.movieId, s.quantity, m.price, m.title\n" +
-                    "        from (select * from sales where orderId = '" + order_id + "') s\n" +
-                    "        left join movies m on m.id = s.movieId;";
-
-            ResultSet rs = statement.executeQuery(query);
+            statement.setString(1, order_id);
+            ResultSet rs = statement.executeQuery();
 
 
             double total_price = 0;
@@ -106,6 +108,14 @@ public class OrderServlet extends HttpServlet {
         }
     }
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        String query = "select * from creditcards\n" +
+                "where firstName = ?\n" +
+                "and lastName = ?\n" +
+                "and replace(id, ' ', '') = replace(?, ' ', '')\n" +
+                "and expiration like ?";
+
+        String insert_query = "INSERT INTO sales (orderId, customerId, movieId, quantity, saleDate) VALUES (?, ?, ?, ?, ?)";
+
         response.setContentType("application/json");
         PrintWriter out = response.getWriter();
 
@@ -128,23 +138,20 @@ public class OrderServlet extends HttpServlet {
                 "first_name:" + first_name +
                 "; last_name:" + last_name +
                 "; card_number:" + card_number +
-                "; month:" + month +
-                "; year:" + year
+                "; exp:" + year + "-" + month
         );
 
-        try (Connection conn = dataSource.getConnection()) {
+        try (Connection conn = dataSource.getConnection();
+            PreparedStatement statement = conn.prepareStatement(query)
+        ) {
+            statement.setString(1, first_name);
+            statement.setString(2, last_name);
+            statement.setString(3, card_number);
+            statement.setString(4, year + "-" + month + "%");
 
-            Statement statement = conn.createStatement();
 
-            String query = "select * from creditcards\n" +
-                    "where firstName = '" + first_name + "'\n" +
-                    "and lastName = '" + last_name + "'\n" +
-                    "and replace(id, ' ', '') = replace('" + card_number + "', ' ', '')\n" +
-                    "and expiration like '" + year + "-" + month + "-__'";
+            ResultSet rs = statement.executeQuery();
 
-            ResultSet rs = statement.executeQuery(query);
-
-            // Iterate through each row of rs
             if (!rs.next()) {
                 throw new IOException("Card not found");
             }
@@ -162,21 +169,20 @@ public class OrderServlet extends HttpServlet {
                 double total = 0;
                 int qty = 0;
 
-                String insertSql = "INSERT INTO sales (orderId, customerId, movieId, quantity, saleDate) VALUES (?, ?, ?, ?, ?)";
-                try (PreparedStatement ps = conn.prepareStatement(insertSql)) {
+                try (PreparedStatement insert_statement = conn.prepareStatement(insert_query)) {
                     java.sql.Date sqlDate = java.sql.Date.valueOf(today);
 
                     for (Map.Entry<String, CartItem> entry : cart.entrySet()) {
                         String movieId = entry.getKey();
                         CartItem item = entry.getValue();
 
-                        ps.setString(1, order_id);
-                        ps.setInt(2, user_id);
-                        ps.setString(3, movieId);
-                        ps.setInt(4, item.getQty());
-                        ps.setDate(5, sqlDate);
+                        insert_statement.setString(1, order_id);
+                        insert_statement.setInt(2, user_id);
+                        insert_statement.setString(3, movieId);
+                        insert_statement.setInt(4, item.getQty());
+                        insert_statement.setDate(5, sqlDate);
 
-                        ps.addBatch();
+                        insert_statement.addBatch();
 
                         double price = item.getPrice();
                         int amount = item.getQty();
@@ -196,7 +202,7 @@ public class OrderServlet extends HttpServlet {
                     result.addProperty("qty", qty);
                     result.addProperty("order_id", order_id);
 
-                    ps.executeBatch();
+                    insert_statement.executeBatch();
                 } catch (Exception e) {
                     throw new IOException("Error while finalizing order");
                 }
