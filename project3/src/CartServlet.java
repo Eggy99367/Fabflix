@@ -41,16 +41,15 @@ public class CartServlet extends HttpServlet {
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws IOException {
+        String movieQuery = "SELECT * from movies where id = ?";
 
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
 
         String id = request.getParameter("id");
         String type = request.getParameter("type");
-        double price = 0;
-        if ("add".equals(type)) {
-            price = Double.parseDouble(request.getParameter("price"));
-        }
+
+        System.out.println("/api/cart [Post]: type: " + type + "; id: " + id);
 
         PrintWriter out = response.getWriter();
         try {
@@ -67,20 +66,17 @@ public class CartServlet extends HttpServlet {
                     if (id == null) {break;}
                     CartItem item = cart.get(id);
                     if (item == null) {
-                        try (Connection conn = dataSource.getConnection()) {
+                        try (PreparedStatement getMovie = dataSource.getConnection().prepareStatement(movieQuery)) {
 
-                            Statement statement = conn.createStatement();
+                            getMovie.setString(1, id);
 
-                            String query = "SELECT * from movies where id = '" + id + "'";
-
-                            ResultSet rs = statement.executeQuery(query);
+                            ResultSet rs = getMovie.executeQuery();
 
                             rs.next();
 
                             cart.put(id, new CartItem(rs.getString("title"), 1, rs.getDouble("price")));
 
                             rs.close();
-                            statement.close();
                         }
 
                     } else {

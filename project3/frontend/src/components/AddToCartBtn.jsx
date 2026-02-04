@@ -2,13 +2,13 @@ import React, { useState, useEffect } from "react";
 import style from "../styles/movie_card.module.css";
 import {useCart} from "../store/CartContext";
 
-function AddToCartBtn ({ id }) {
+function AddToCartBtn ({ id, price }) {
     const { addToCart, subtractFromCart, getAmount } = useCart();
     const qty = getAmount(id);
     // const [qty, setQty] = useState(getAmount);
 
     const handleAdd = () => {
-        addToCart(id);
+        addToCart(id, price);
     }
     const handleSubtract = () => {
         subtractFromCart(id)

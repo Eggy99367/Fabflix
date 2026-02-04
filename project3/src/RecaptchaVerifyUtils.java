@@ -22,16 +22,20 @@ public class RecaptchaVerifyUtils {
         conn.setRequestProperty("User-Agent", "Mozilla/5.0");
         conn.setRequestProperty("Accept-Language", "en-US,en;q=0.5");
 
-        // Data will be sent to the server.
-        System.out.println("updated!!!");
-        Dotenv dotenv = Dotenv.load();
-        String postParams = "secret=" + dotenv.get("RECAPTCHA_KEY") + "&response=" + gRecaptchaResponse;
-        System.out.println(dotenv.get("RECAPTCHA_KEY"));
+
+        String recaptchaKey = System.getenv("RECAPTCHA_KEY");
+
+        if (recaptchaKey == null || recaptchaKey.isBlank()) {
+            Dotenv dotenv = Dotenv.configure()
+                    .ignoreIfMissing()
+                    .load();
+            recaptchaKey = dotenv.get("RECAPTCHA_KEY");
+        }
+
+        String postParams = "secret=" + recaptchaKey + "&response=" + gRecaptchaResponse;
         // Send Request
         conn.setDoOutput(true);
 
-        // Get the output stream of Connection
-        // Write data in this stream, which means to send data to Server.
         OutputStream outStream = conn.getOutputStream();
         outStream.write(postParams.getBytes());
 

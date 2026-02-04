@@ -12,9 +12,9 @@ function CartProvider ({ children }) {
     const [cart, setCart] = useState({})
     const location = useLocation();
 
-    const handleUpdate = async (id, type, price=15.99) => {
+    const handleUpdate = async (type, id="") => {
         try {
-            const response = await API.post(`/api/cart?type=${type}&id=${id}&price=${price}`);
+            const response = await API.post(`/api/cart?type=${type}&id=${id}`);
             console.log(response);
             setCart(response.data.cart)
 ;        } catch (err) {
@@ -22,13 +22,13 @@ function CartProvider ({ children }) {
         }
     }
 
-    const addToCart = (id, qty = 1, price = 15.99) => {
+    const addToCart = (id, price = 0, qty = 1) => {
         setCart(prev => ({
             ...prev,
-            [id]: {qty: (prev[id]?.qty || 0) + qty, price}
+            [id]: {qty: (prev[id]?.qty || 0) + qty, price: price}
         }));
 
-        handleUpdate(id, "add", price);
+        handleUpdate("add", id);
     };
 
     const subtractFromCart = (id, qty = 1) => {
@@ -41,9 +41,9 @@ function CartProvider ({ children }) {
                 return rest;
             }
 
-            return { ...prev, [id]: {price: prev[id].price, qty: nextQty}};
+            return { ...prev, [id]: {qty: nextQty}};
         });
-        handleUpdate(id, "subtract");
+        handleUpdate("subtract", id);
     };
 
     const removeFromCart = (id) => {
@@ -51,7 +51,7 @@ function CartProvider ({ children }) {
             const { [id]: _, ...rest } = prev;
             return rest;
         });
-        handleUpdate(id, "remove");
+        handleUpdate("remove", id);
     };
 
     const getAmount = (id) => {
@@ -61,7 +61,7 @@ function CartProvider ({ children }) {
     const emptyCart = () => {
         console.log("empty cart")
         setCart({})
-        handleUpdate("", "empty");
+        handleUpdate("empty");
     }
 
     const getTotalAmount = useMemo(
@@ -69,7 +69,7 @@ function CartProvider ({ children }) {
     )
 
     const getTotalPrice = useMemo(
-        () => Object.values(cart).reduce((sum, item) => sum + (item.price * item.qty), 0).toFixed(2)
+        () => Object.values(cart).reduce((sum, item) => sum + (item.price * item.qty), 0)?.toFixed(2)
     )
 
 
@@ -89,7 +89,7 @@ function CartProvider ({ children }) {
     )
 
     useEffect(() => {
-        if(location.pathname != "/login") handleUpdate("", "fetch");
+        if(location.pathname != "/login") handleUpdate("fetch");
     }, []);
 
     return (
