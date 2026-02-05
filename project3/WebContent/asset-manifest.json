@@ -1,27 +1,27 @@
 {
   "files": {
-    "main.css": "/fablix/static/css/main.f51531af.css",
-    "main.js": "/fablix/static/js/main.2bd8881b.js",
-    "static/media/bin-icon.svg": "/fablix/static/media/bin-icon.d6c89fef80ab3dfb69a8a964fa8d380c.svg",
-    "static/media/calendar-icon.svg": "/fablix/static/media/calendar-icon.73aaa97e0536b97f81857c2d1b757937.svg",
-    "static/media/credit-card-icon.svg": "/fablix/static/media/credit-card-icon.90e6491173c921a5208687c9c22e9c6e.svg",
-    "static/media/cart-icon.svg": "/fablix/static/media/cart-icon.1958a06db23698e5f22c83ac69e4f75d.svg",
-    "static/media/password-icon.svg": "/fablix/static/media/password-icon.fb2c245f0eb4edbd173c3cc56c75d084.svg",
-    "static/media/user-circle-icon.svg": "/fablix/static/media/user-circle-icon.1d447e6ea1943f95a62762329f4cbccd.svg",
-    "index.html": "/fablix/index.html",
-    "static/media/return-icon.svg": "/fablix/static/media/return-icon.51881c9f4b7dc9d5d0a94b7c0f34957d.svg",
-    "static/media/user-icon.svg": "/fablix/static/media/user-icon.42499be8aecdb8e6176cf507fadedf70.svg",
-    "static/media/search-icon.svg": "/fablix/static/media/search-icon.80f61b2471bf627e84f5136291187cc6.svg",
-    "static/media/check-icon.svg": "/fablix/static/media/check-icon.c467d83db60d61f4a24e78ef1edfd540.svg",
-    "static/media/expand-left-icon.svg": "/fablix/static/media/expand-left-icon.a7ad3846d299d08b090700170a7ab6aa.svg",
-    "static/media/expand-right-icon.svg": "/fablix/static/media/expand-right-icon.e791238371dcc3b480c1217e7b4b32cf.svg",
-    "static/media/expand-up-icon.svg": "/fablix/static/media/expand-up-icon.ef9d33637444cb389b9c0e4627ff16f7.svg",
-    "static/media/expand-down-icon.svg": "/fablix/static/media/expand-down-icon.b07da571910d87ad2c0f02a634452dda.svg",
-    "main.f51531af.css.map": "/fablix/static/css/main.f51531af.css.map",
-    "main.2bd8881b.js.map": "/fablix/static/js/main.2bd8881b.js.map"
+    "main.css": "/fabflix/static/css/main.cac7c8a0.css",
+    "main.js": "/fabflix/static/js/main.9c11a146.js",
+    "static/media/bin-icon.svg": "/fabflix/static/media/bin-icon.d6c89fef80ab3dfb69a8a964fa8d380c.svg",
+    "static/media/calendar-icon.svg": "/fabflix/static/media/calendar-icon.73aaa97e0536b97f81857c2d1b757937.svg",
+    "static/media/credit-card-icon.svg": "/fabflix/static/media/credit-card-icon.90e6491173c921a5208687c9c22e9c6e.svg",
+    "static/media/cart-icon.svg": "/fabflix/static/media/cart-icon.1958a06db23698e5f22c83ac69e4f75d.svg",
+    "static/media/password-icon.svg": "/fabflix/static/media/password-icon.fb2c245f0eb4edbd173c3cc56c75d084.svg",
+    "index.html": "/fabflix/index.html",
+    "static/media/user-circle-icon.svg": "/fabflix/static/media/user-circle-icon.1d447e6ea1943f95a62762329f4cbccd.svg",
+    "static/media/return-icon.svg": "/fabflix/static/media/return-icon.51881c9f4b7dc9d5d0a94b7c0f34957d.svg",
+    "static/media/user-icon.svg": "/fabflix/static/media/user-icon.42499be8aecdb8e6176cf507fadedf70.svg",
+    "static/media/search-icon.svg": "/fabflix/static/media/search-icon.80f61b2471bf627e84f5136291187cc6.svg",
+    "static/media/check-icon.svg": "/fabflix/static/media/check-icon.c467d83db60d61f4a24e78ef1edfd540.svg",
+    "static/media/expand-left-icon.svg": "/fabflix/static/media/expand-left-icon.a7ad3846d299d08b090700170a7ab6aa.svg",
+    "static/media/expand-right-icon.svg": "/fabflix/static/media/expand-right-icon.e791238371dcc3b480c1217e7b4b32cf.svg",
+    "static/media/expand-up-icon.svg": "/fabflix/static/media/expand-up-icon.ef9d33637444cb389b9c0e4627ff16f7.svg",
+    "static/media/expand-down-icon.svg": "/fabflix/static/media/expand-down-icon.b07da571910d87ad2c0f02a634452dda.svg",
+    "main.cac7c8a0.css.map": "/fabflix/static/css/main.cac7c8a0.css.map",
+    "main.9c11a146.js.map": "/fabflix/static/js/main.9c11a146.js.map"
   },
   "entrypoints": [
-    "static/css/main.f51531af.css",
-    "static/js/main.2bd8881b.js"
+    "static/css/main.cac7c8a0.css",
+    "static/js/main.9c11a146.js"
   ]
 }
