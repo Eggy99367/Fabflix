@@ -18,6 +18,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Statement;
+import org.jasypt.util.password.StrongPasswordEncryptor;
 
 @WebServlet(name = "LoginServlet", urlPatterns = "/api/login")
 public class LoginServlet extends HttpServlet {
@@ -30,7 +31,7 @@ public class LoginServlet extends HttpServlet {
         }
     }
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
-        String query = "select id from customers c where c.email = ? and c.password = ?";
+        String query = "select * from customers c where c.email = ?";
 
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
@@ -61,17 +62,17 @@ public class LoginServlet extends HttpServlet {
             try (Connection conn = dataSource.getConnection();
                 PreparedStatement statement = conn.prepareStatement(query)) {
                 statement.setString(1, email);
-                statement.setString(2, password);
 
-                int count = 0;
                 int userId = 0;
+                boolean success = false;
                 try (ResultSet rs = statement.executeQuery()) {
-                    while (rs.next()) {
-                        count++;
+                    if (rs.next()) {
+                        String encryptedPassword = rs.getString("password");
                         userId = rs.getInt("id");
+                        success = new StrongPasswordEncryptor().checkPassword(password, encryptedPassword);
                     }
                 }
-                if (count == 1){
+                if (success){
                     request.getSession().setAttribute("user", new User(userId));
                     response.setStatus(200);
                     System.out.println(userId + " logged in successfully");
