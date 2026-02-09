@@ -19,7 +19,6 @@ import java.sql.ResultSet;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-// Declaring a WebServlet called SingleStarServlet, which maps to url "/api/single-star"
 @WebServlet(name = "SingleStarServlet", urlPatterns = "/api/star")
 public class SingleStarServlet extends HttpServlet {
     private static final long serialVersionUID = 2L;
@@ -179,6 +178,47 @@ public class SingleStarServlet extends HttpServlet {
 
         // Always remember to close db connection after usage. Here it's done by try-with-resources
 
+    }
+
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        String insertQuery = "insert into stars (id, name, birthYear)\n" +
+                "select concat('nm', lpad(cast(substring(max(id), 3) as unsigned) + 1, 7, '0')), ?, ? FROM stars";
+
+        response.setContentType("application/json"); // Response mime type
+
+        String name = request.getParameter("name");
+        String birthYear = request.getParameter("birthYear");
+
+        System.out.println("/api/star [Post]: name:" + name + " birthYear:" + birthYear);
+
+        PrintWriter out = response.getWriter();
+
+        try (Connection conn = dataSource.getConnection();
+             PreparedStatement addStar = conn.prepareStatement(insertQuery);) {
+            addStar.setString(1, name);
+            if (birthYear == null || birthYear.isEmpty()) {
+                addStar.setNull(2, java.sql.Types.INTEGER);
+            } else {
+                addStar.setInt(2, Integer.parseInt(birthYear));
+            }
+
+            int rowsAffected = addStar.executeUpdate();
+            JsonObject json = new JsonObject();
+            json.addProperty("status", "success");
+            json.addProperty("name", name);
+            out.write(json.toString());
+            response.setStatus(200);
+
+        } catch (Exception e) {
+            System.err.println("/api/star [Post]: " + e.getMessage());
+            JsonObject jsonObject = new JsonObject();
+            jsonObject.addProperty("errorMessage", e.getMessage());
+            out.write(jsonObject.toString());
+            request.getServletContext().log("Error:", e);
+            response.setStatus(500);
+        } finally {
+            out.close();
+        }
     }
 
 }

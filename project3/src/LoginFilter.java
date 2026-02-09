@@ -8,6 +8,7 @@ import java.util.ArrayList;
 @WebFilter(filterName = "LoginFilter", urlPatterns = "/*")
 public class LoginFilter implements Filter {
     private final ArrayList<String> allowedURIs = new ArrayList<>();
+    private final ArrayList<String> allowedAdminURIs = new ArrayList<>();
 
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
             throws IOException, ServletException {
@@ -20,11 +21,13 @@ public class LoginFilter implements Filter {
             return;
         }
 
-        // Check if this URL is allowed to access without logging in
         if (this.isUrlAllowedWithoutLogin(httpRequest.getRequestURI())) {
 //            System.out.println("LoginFilter (Allowed): " + httpRequest.getRequestURI());
+            chain.doFilter(request, response);
+            return;
+        }
 
-            // Keep default action: pass along the filter chain
+        if (httpRequest.getSession().getAttribute("admin") != null && this.isUrlAllowedToAdmin(httpRequest.getRequestURI())) {
             chain.doFilter(request, response);
             return;
         }
@@ -45,11 +48,16 @@ public class LoginFilter implements Filter {
         return allowedURIs.stream().anyMatch(requestURI.toLowerCase()::endsWith);
     }
 
+    private boolean isUrlAllowedToAdmin(String requestURI) {
+        return allowedAdminURIs.stream().anyMatch(requestURI.toLowerCase()::endsWith);
+    }
+
     public void init(FilterConfig fConfig) {
         allowedURIs.add("login");
         allowedURIs.add("api/login");
         allowedURIs.add("_dashboard/login");
         allowedURIs.add("manifest.json");
+        allowedAdminURIs.add("api/star");
     }
 
     public void destroy() {

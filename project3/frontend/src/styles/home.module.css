@@ -67,7 +67,7 @@ hr {
     margin: 10px 0;
 }
 
-button {
+.search_btn {
     background-color: #9ca3af;
     border-radius: 20px;
     width: min(100%, 15rem);

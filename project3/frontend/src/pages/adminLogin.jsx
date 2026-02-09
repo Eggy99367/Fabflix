@@ -8,8 +8,8 @@ import API from "../services/api";
 
 function AdminLogin () {
     let navigate = useNavigate();
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
+    const [email, setEmail] = useState("classta@email.edu");
+    const [password, setPassword] = useState("classta");
     const [err, setErr] = useState("");
     const [capVal, setCapVal] = useState("")
 
@@ -27,7 +27,7 @@ function AdminLogin () {
                 recaptcha: capVal,
                 dev: dev
             })
-            navigate('/');
+            navigate('/_dashboard');
         } catch (error) {
             setErr("Email or Password incorrect!");
             console.error('login error: ', error.response?.data || error.message);

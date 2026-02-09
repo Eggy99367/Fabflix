@@ -119,7 +119,7 @@ function Home () {
                         )}
                         <hr/>
                         {err && <p className={style.err_message}>{err}</p>}
-                        <button onClick={handleSearch}>Search</button>
+                        <button onClick={handleSearch} className={style.search_btn}>Search</button>
                     </div>
                 </div>
                 <div className={style.lower_container}>

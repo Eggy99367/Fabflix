@@ -21,3 +21,17 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+
+button {
+  background-color: #9ca3af;
+  border-radius: 20px;
+  padding: 10px 20px;
+}
+
+input {
+  /*border: 1px solid #9ca3af;*/
+  width: 100%;
+  background-color: #DEE2E6;
+  padding: 10px 20px 10px 40px;
+  border-radius: 20px;
+}
