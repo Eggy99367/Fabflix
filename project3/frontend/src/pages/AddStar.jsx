@@ -1,4 +1,4 @@
-import React, {use, useState} from "react";
+import React, {useState, useEffect} from "react";
 import DashboardLayout from "../layouts/DashboardLayout";
 import API from "../services/api";
 
@@ -20,6 +20,14 @@ function AddStar () {
                 console.error("Add Star Error:", err.response?.status);
             });
     }
+
+    useEffect(() => {
+        API.get("/api/schema")
+            .then(res => console.log(res))
+            .catch(err => {
+                console.error("Add Star Error:", err.response?.status);
+            });
+    }, []);
 
     return (
         <DashboardLayout>

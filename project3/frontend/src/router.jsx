@@ -12,6 +12,7 @@ import Confirmation from "./pages/confirmation";
 import CartProvider from "./store/CartContext";
 import AdminLogin from "./pages/adminLogin";
 import AddStar from "./pages/AddStar";
+import ViewSchema from "./pages/ViewSchema";
 
 const all_routes = [
     {path: '/', element: <Home />},
@@ -23,6 +24,9 @@ const all_routes = [
     {path: '/confirmation', element: <Confirmation />},
     {path: '/_dashboard/login', element: <AdminLogin />},
     {path: '/_dashboard', element: <AddStar />},
+    {path: '/_dashboard/add_star', element: <AddStar />},
+    {path: '/_dashboard/add_movie', element: <AddStar />},
+    {path: '/_dashboard/schema', element: <ViewSchema />},
     {path: '*', element: <div>404 Not Found</div>}
 ]
 
