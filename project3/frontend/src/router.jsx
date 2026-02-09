@@ -10,6 +10,7 @@ import Star from "./pages/star";
 import Cart from "./pages/cart";
 import Confirmation from "./pages/confirmation";
 import CartProvider from "./store/CartContext";
+import AdminLogin from "./pages/adminLogin";
 
 const all_routes = [
     {path: '/', element: <Home />},
@@ -19,6 +20,7 @@ const all_routes = [
     {path: '/star', element: <Star />},
     {path: '/cart', element: <Cart />},
     {path: '/confirmation', element: <Confirmation />},
+    {path: '/_dashboard/login', element: <AdminLogin />},
     {path: '*', element: <div>404 Not Found</div>}
 ]
 
@@ -26,13 +28,13 @@ function RoutesElement () {
     const location = useLocation();
     const navigate = useNavigate();
 
-    useEffect(() => {
-        if (process.env.NODE_ENV === 'development') {
-            API.get('/api/auth-check').catch(() => {
-                navigate("/login");
-            });
-        }
-    }, [location.pathname, location.search]);
+    // useEffect(() => {
+    //     if (process.env.NODE_ENV === 'development') {
+    //         API.get('/api/auth-check').catch(() => {
+    //             navigate("/login");
+    //         });
+    //     }
+    // }, [location.pathname, location.search]);
 
     return useRoutes(all_routes);
 }

@@ -29,8 +29,10 @@ public class LoginFilter implements Filter {
             return;
         }
 
-        // Redirect to login page if the "user" attribute doesn't exist in session
-        if (httpRequest.getSession().getAttribute("user") == null) {
+        if (path.startsWith("/_dashboard") && httpRequest.getSession().getAttribute("admin") == null) {
+            System.out.println("LoginFilter-Admin (Redirect): " + httpRequest.getRequestURI());
+            httpResponse.sendRedirect(httpRequest.getContextPath() + "/_dashboard/login");
+        } else if (!path.startsWith("/_dashboard") && httpRequest.getSession().getAttribute("user") == null) {
             System.out.println("LoginFilter (Redirect): " + httpRequest.getRequestURI());
             httpResponse.sendRedirect(httpRequest.getContextPath() + "/login");
         } else {
@@ -46,6 +48,7 @@ public class LoginFilter implements Filter {
     public void init(FilterConfig fConfig) {
         allowedURIs.add("login");
         allowedURIs.add("api/login");
+        allowedURIs.add("_dashboard/login");
         allowedURIs.add("manifest.json");
     }
 
