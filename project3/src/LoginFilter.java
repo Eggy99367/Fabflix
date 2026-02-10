@@ -59,6 +59,7 @@ public class LoginFilter implements Filter {
         allowedURIs.add("manifest.json");
 
         allowedAdminURIs.add("api/star");
+        allowedAdminURIs.add("api/movie");
         allowedAdminURIs.add("api/schema");
     }
 

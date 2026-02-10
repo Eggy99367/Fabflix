@@ -21,14 +21,6 @@ function AddStar () {
             });
     }
 
-    useEffect(() => {
-        API.get("/api/schema")
-            .then(res => console.log(res))
-            .catch(err => {
-                console.error("Add Star Error:", err.response?.status);
-            });
-    }, []);
-
     return (
         <DashboardLayout>
             <div style={containerStyle}>

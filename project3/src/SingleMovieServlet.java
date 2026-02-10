@@ -111,4 +111,48 @@ public class SingleMovieServlet extends HttpServlet {
             out.close();
         }
     }
+
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        String addQuery = "call addMovie(?, ?, ?, ?, ?, ?)";
+
+        response.setContentType("application/json");
+
+        String input_title = request.getParameter("title");
+        String input_year = request.getParameter("year");
+        String input_director = request.getParameter("director");
+        String input_price = request.getParameter("price");
+        String input_star = request.getParameter("star");
+        String input_genre = request.getParameter("genre");
+        System.out.println("/api/movie [Post]: title:" + input_title + "; year:" + input_year + "; director:" + input_director + "; price:" + input_price + "; star:" + input_star + "; genre:" + input_genre);
+
+        PrintWriter out = response.getWriter();
+
+        try (Connection conn = dataSource.getConnection();
+             PreparedStatement addMovie = conn.prepareStatement(addQuery)
+        ) {
+            addMovie.setString(1, input_title);
+            addMovie.setInt(2, Integer.parseInt(input_year));
+            addMovie.setString(3, input_director);
+            addMovie.setDouble(4, Double.parseDouble(input_price));
+            addMovie.setString(5, input_star);
+            addMovie.setString(6, input_genre);
+            int rowsAffected = addMovie.executeUpdate();
+
+
+            JsonObject json = new JsonObject();
+            json.addProperty("status", "success");
+            json.addProperty("title", input_title);
+            out.write(json.toString());
+            response.setStatus(200);
+
+        } catch (Exception e) {
+            System.err.println("/api/movie [Post]: " + e.getMessage());
+            JsonObject jsonObject = new JsonObject();
+            jsonObject.addProperty("errorMessage", e.getMessage());
+            out.write(jsonObject.toString());
+            response.setStatus(500);
+        } finally {
+            out.close();
+        }
+    }
 }

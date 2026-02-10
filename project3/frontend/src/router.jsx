@@ -13,6 +13,7 @@ import CartProvider from "./store/CartContext";
 import AdminLogin from "./pages/adminLogin";
 import AddStar from "./pages/AddStar";
 import ViewSchema from "./pages/ViewSchema";
+import AddMovie from "./pages/AddMovie";
 
 const all_routes = [
     {path: '/', element: <Home />},
@@ -25,7 +26,7 @@ const all_routes = [
     {path: '/_dashboard/login', element: <AdminLogin />},
     {path: '/_dashboard', element: <AddStar />},
     {path: '/_dashboard/add_star', element: <AddStar />},
-    {path: '/_dashboard/add_movie', element: <AddStar />},
+    {path: '/_dashboard/add_movie', element: <AddMovie />},
     {path: '/_dashboard/schema', element: <ViewSchema />},
     {path: '*', element: <div>404 Not Found</div>}
 ]
