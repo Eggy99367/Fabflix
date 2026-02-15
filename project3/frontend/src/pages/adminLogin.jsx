@@ -8,12 +8,12 @@ import API from "../services/api";
 
 function AdminLogin () {
     let navigate = useNavigate();
-    const [email, setEmail] = useState("classta@email.edu");
-    const [password, setPassword] = useState("classta");
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
     const [err, setErr] = useState("");
     const [capVal, setCapVal] = useState("")
 
-    const dev = true;
+    const dev = false;
 
     const handleLogin = async () => {
         if (!dev && !capVal) {
