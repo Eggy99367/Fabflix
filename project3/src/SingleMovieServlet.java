@@ -111,6 +111,8 @@ public class SingleMovieServlet extends HttpServlet {
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
         String checkQuery = "select * from movies where title = ? and year = ? and  director = ?";
+        String checkGenreQuery = "select * from genres where name = ?";
+        String checkStarQuery = "select * from stars where name = ?";
         String addQuery = "call addMovie(?, ?, ?, ?, ?, ?)";
 
         response.setContentType("application/json");
@@ -127,6 +129,8 @@ public class SingleMovieServlet extends HttpServlet {
 
         try (Connection conn = dataSource.getConnection();
              PreparedStatement checkMovie = conn.prepareStatement(checkQuery);
+             PreparedStatement checkGenre = conn.prepareStatement(checkGenreQuery);
+             PreparedStatement checkStar = conn.prepareStatement(checkStarQuery);
              PreparedStatement addMovie = conn.prepareStatement(addQuery)
         ) {
             checkMovie.setString(1, input_title);
@@ -145,7 +149,16 @@ public class SingleMovieServlet extends HttpServlet {
 
             JsonObject json = new JsonObject();
             try(ResultSet rs = checkMovie.executeQuery()){
-                if (rs.next()) {json.addProperty("id", rs.getString("id"));}
+                if (rs.next()) {json.addProperty("movie_id", rs.getString("id"));}
+            }
+            checkGenre.setString(1, input_genre);
+            try(ResultSet rs = checkGenre.executeQuery()){
+                if (rs.next()) {json.addProperty("genre_id", rs.getString("id"));}
+            }
+
+            checkStar.setString(1, input_star);
+            try(ResultSet rs = checkStar.executeQuery()){
+                if (rs.next()) {json.addProperty("star_id", rs.getString("id"));}
             }
 
             json.addProperty("status", "success");

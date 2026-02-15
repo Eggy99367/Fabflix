@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/fabflix/static/css/main.cb5d8d8e.css",
-    "main.js": "/fabflix/static/js/main.5a106d62.js",
+    "main.js": "/fabflix/static/js/main.201225df.js",
     "static/media/bin-icon.svg": "/fabflix/static/media/bin-icon.d6c89fef80ab3dfb69a8a964fa8d380c.svg",
     "static/media/calendar-icon.svg": "/fabflix/static/media/calendar-icon.73aaa97e0536b97f81857c2d1b757937.svg",
     "static/media/credit-card-icon.svg": "/fabflix/static/media/credit-card-icon.90e6491173c921a5208687c9c22e9c6e.svg",
@@ -18,10 +18,10 @@
     "static/media/expand-up-icon.svg": "/fabflix/static/media/expand-up-icon.ef9d33637444cb389b9c0e4627ff16f7.svg",
     "static/media/expand-down-icon.svg": "/fabflix/static/media/expand-down-icon.b07da571910d87ad2c0f02a634452dda.svg",
     "main.cb5d8d8e.css.map": "/fabflix/static/css/main.cb5d8d8e.css.map",
-    "main.5a106d62.js.map": "/fabflix/static/js/main.5a106d62.js.map"
+    "main.201225df.js.map": "/fabflix/static/js/main.201225df.js.map"
   },
   "entrypoints": [
     "static/css/main.cb5d8d8e.css",
-    "static/js/main.5a106d62.js"
+    "static/js/main.201225df.js"
   ]
 }

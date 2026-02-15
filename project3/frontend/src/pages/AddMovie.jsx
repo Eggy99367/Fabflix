@@ -20,10 +20,10 @@ function AddMovie () {
 
     const handleAdd = () => {
         API.post(`/api/movie?title=${title}&year=${year}&director=${director}&price=${price}&star=${star}&genre=${genre}`)
-            .then(res => setMessage(`Movie [${res.data?.id}] ${title}:${year}:${director}:${price}:${star}:${genre} added successfully!`))
+            .then(res => setMessage(`Movie [${res.data?.movie_id}] ${title}:${year}:${director}:${price}:${star}[${res.data?.star_id}]:${genre}[${res.data?.genre_id}] added successfully!`))
             .catch(err => {
-                console.error("Add Movie Error:", err.response?.status);
-                setMessage(`Add Movie Error: ${err.response?.status}`);
+                console.error("Add Movie Error:", err.response);
+                setMessage(`Add Movie Error: ${err.response?.data?.errorMessage}`);
             });
     }
 
