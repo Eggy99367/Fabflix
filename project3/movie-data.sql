@@ -187296,4 +187296,6 @@ SET price =
 ALTER TABLE sales ADD COLUMN quantity int NOT NULL DEFAULT 1;
 ALTER TABLE sales ADD COLUMN orderId varchar(10);
 
- COMMIT;
+ALTER TABLE movies ADD FULLTEXT (title);
+
+COMMIT;

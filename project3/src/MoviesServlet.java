@@ -142,8 +142,17 @@ public class MoviesServlet extends HttpServlet {
         List<Object> params = new ArrayList<>();
 
         if (title != null) {
-            where_condition.append("and m.title like ?\n");
-            params.add("%" + title + "%");
+            where_condition.append("and match (m.title) AGAINST (? in boolean mode)\n");
+            String[] tokens = title.trim().split("\\s+");
+
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < tokens.length; i++) {
+                sb.append("+").append(tokens[i]).append("*");
+                if (i < tokens.length - 1) {
+                    sb.append(" ");
+                }
+            }
+            params.add(sb.toString());
         }
         if (startWith != null) {
             if ("*".equals(startWith)){
