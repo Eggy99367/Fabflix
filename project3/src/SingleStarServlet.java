@@ -182,7 +182,8 @@ public class SingleStarServlet extends HttpServlet {
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
         String insertQuery = "insert into stars (id, name, birthYear)\n" +
-                "select concat('nm', lpad(cast(substring(max(id), 3) as unsigned) + 1, 7, '0')), ?, ? FROM stars";
+                "select @new_id := concat('nm', lpad(cast(substring(max(id), 3) as unsigned) + 1, 7, '0')), ?, ? FROM stars";
+        String selectIdQuery = "SELECT @new_id";
 
         response.setContentType("application/json"); // Response mime type
 
@@ -194,7 +195,7 @@ public class SingleStarServlet extends HttpServlet {
         PrintWriter out = response.getWriter();
 
         try (Connection conn = dataSource.getConnection();
-             PreparedStatement addStar = conn.prepareStatement(insertQuery);) {
+             PreparedStatement addStar = conn.prepareStatement(insertQuery)) {
             addStar.setString(1, name);
             if (birthYear == null || birthYear.isEmpty()) {
                 addStar.setNull(2, java.sql.Types.INTEGER);
@@ -203,8 +204,18 @@ public class SingleStarServlet extends HttpServlet {
             }
 
             int rowsAffected = addStar.executeUpdate();
+
+            String newStarId = "";
+            try (PreparedStatement getNewId = conn.prepareStatement(selectIdQuery);
+                 ResultSet rs = getNewId.executeQuery()) {
+                if (rs.next()) {
+                    newStarId = rs.getString(1);
+                }
+            }
+
             JsonObject json = new JsonObject();
             json.addProperty("status", "success");
+            json.addProperty("id", newStarId);
             json.addProperty("name", name);
             out.write(json.toString());
             response.setStatus(200);

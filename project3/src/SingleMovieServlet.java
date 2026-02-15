@@ -12,10 +12,7 @@ import javax.naming.NamingException;
 import javax.sql.DataSource;
 import java.io.IOException;
 import java.io.PrintWriter;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.Statement;
+import java.sql.*;
 
 @WebServlet(name = "SingleMovieServlet", urlPatterns = "/api/movie")
 public class SingleMovieServlet extends HttpServlet {
@@ -113,6 +110,7 @@ public class SingleMovieServlet extends HttpServlet {
     }
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        String checkQuery = "select * from movies where title = ? and year = ? and  director = ?";
         String addQuery = "call addMovie(?, ?, ?, ?, ?, ?)";
 
         response.setContentType("application/json");
@@ -128,8 +126,15 @@ public class SingleMovieServlet extends HttpServlet {
         PrintWriter out = response.getWriter();
 
         try (Connection conn = dataSource.getConnection();
+             PreparedStatement checkMovie = conn.prepareStatement(checkQuery);
              PreparedStatement addMovie = conn.prepareStatement(addQuery)
         ) {
+            checkMovie.setString(1, input_title);
+            checkMovie.setString(2, input_year);
+            checkMovie.setString(3, input_director);
+            try(ResultSet rs = checkMovie.executeQuery()){
+                if (rs.next()) {throw new IOException("movie already exists");}
+            }
             addMovie.setString(1, input_title);
             addMovie.setInt(2, Integer.parseInt(input_year));
             addMovie.setString(3, input_director);
@@ -138,8 +143,11 @@ public class SingleMovieServlet extends HttpServlet {
             addMovie.setString(6, input_genre);
             int rowsAffected = addMovie.executeUpdate();
 
-
             JsonObject json = new JsonObject();
+            try(ResultSet rs = checkMovie.executeQuery()){
+                if (rs.next()) {json.addProperty("id", rs.getString("id"));}
+            }
+
             json.addProperty("status", "success");
             json.addProperty("title", input_title);
             out.write(json.toString());

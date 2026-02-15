@@ -9,6 +9,7 @@ function AddMovie () {
     const [price, setPrice] = useState("");
     const [star, setStar] = useState("");
     const [genre, setGenre] = useState("");
+    const [message, setMessage] = useState("");
 
     const containerStyle = {
         display: "flex",
@@ -19,9 +20,10 @@ function AddMovie () {
 
     const handleAdd = () => {
         API.post(`/api/movie?title=${title}&year=${year}&director=${director}&price=${price}&star=${star}&genre=${genre}`)
-            .then(res => console.log(res))
+            .then(res => setMessage(`Movie [${res.data?.id}] ${title}:${year}:${director}:${price}:${star}:${genre} added successfully!`))
             .catch(err => {
                 console.error("Add Movie Error:", err.response?.status);
+                setMessage(`Add Movie Error: ${err.response?.status}`);
             });
     }
 
@@ -36,6 +38,7 @@ function AddMovie () {
                 <input placeholder={"star"} value={star} onChange={(e) => {setStar(e.target.value)}}></input>
                 <input placeholder={"genre"} value={genre} onChange={(e) => {setGenre(e.target.value)}}></input>
                 <button onClick={handleAdd}>ADD</button>
+                {message && <p>{message}</p>}
             </div>
         </DashboardLayout>
     )
