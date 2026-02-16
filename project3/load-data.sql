@@ -40,6 +40,87 @@ ALTER TABLE ratings DROP PRIMARY KEY;
 ALTER TABLE stars_in_movies DROP PRIMARY KEY;
 ALTER TABLE genres_in_movies DROP PRIMARY KEY;
 
+UPDATE stage_stars
+SET
+    id        = TRIM(REPLACE(REPLACE(id, '\r', ''), '\n', '')),
+    name      = TRIM(REPLACE(REPLACE(name, '\r', ''), '\n', '')),
+    birthYear = TRIM(REPLACE(REPLACE(birthYear, '\r', ''), '\n', ''));
+
+UPDATE stage_stars
+SET birthYear = NULL
+WHERE birthYear = '';
+
+UPDATE stage_stars
+SET birthYear = NULL
+WHERE birthYear IS NOT NULL
+  AND birthYear NOT REGEXP '^[0-9]{4}$';
+
+ALTER TABLE stage_stars
+    MODIFY birthYear INT;
+
+UPDATE stage_stars
+SET name = LOWER(name);
+
+UPDATE stage_movies
+SET
+    id       = TRIM(REPLACE(REPLACE(id, '\r', ''), '\n', '')),
+    title    = TRIM(REPLACE(REPLACE(title, '\r', ''), '\n', '')),
+    year     = TRIM(REPLACE(REPLACE(year, '\r', ''), '\n', '')),
+    director = TRIM(REPLACE(REPLACE(director, '\r', ''), '\n', ''));
+
+UPDATE stage_movies
+SET year = NULL
+WHERE year = '';
+
+UPDATE stage_movies
+SET year = NULL
+WHERE year IS NOT NULL
+  AND year NOT REGEXP '^[0-9]{4}$';
+
+ALTER TABLE stage_movies
+    MODIFY year INT;
+
+UPDATE stage_movies
+SET
+    title = TRIM(REPLACE(REPLACE(title, '\r', ''), '\n', '')),
+    director = TRIM(REPLACE(REPLACE(director, '\r', ''), '\n', ''));
+
+UPDATE stage_sim
+SET
+    starId  = TRIM(REPLACE(REPLACE(starId, '\r', ''), '\n', '')),
+    movieId = TRIM(REPLACE(REPLACE(movieId, '\r', ''), '\n', ''));
+
+UPDATE stage_genres
+SET
+    csv_id = TRIM(REPLACE(REPLACE(csv_id, '\r', ''), '\n', '')),
+    name   = TRIM(REPLACE(REPLACE(name, '\r', ''), '\n', ''));
+
+UPDATE stage_genres
+SET name = LOWER(name);
+
+UPDATE stage_gim
+SET
+    csv_genreId = TRIM(REPLACE(REPLACE(csv_genreId, '\r', ''), '\n', '')),
+    movieId     = TRIM(REPLACE(REPLACE(movieId, '\r', ''), '\n', ''));
+
+UPDATE stage_ratings
+SET
+    movieId = TRIM(REPLACE(REPLACE(movieId, '\r', ''), '\n', '')),
+    rating  = TRIM(REPLACE(REPLACE(rating, '\r', ''), '\n', '')),
+    numVotes= TRIM(REPLACE(REPLACE(numVotes, '\r', ''), '\n', ''));
+
+UPDATE stage_ratings
+SET rating = NULL
+WHERE rating NOT REGEXP '^[0-9.]+$';
+
+UPDATE stage_ratings
+SET numVotes = NULL
+WHERE numVotes NOT REGEXP '^[0-9]+$';
+
+ALTER TABLE stage_ratings
+    MODIFY rating FLOAT,
+    MODIFY numVotes INT;
+
 # GENRE
 
 SET @max_genre_id := (SELECT IFNULL(MAX(id), 0) FROM genres);
