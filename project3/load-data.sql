@@ -342,26 +342,25 @@ FROM stage_sim sim
     AND LOWER(TRIM(sm.director)) = LOWER(m.director)
 INNER JOIN stars_in_movies sim_final ON sim_final.starId = s.id AND sim_final.movieId = m.id;
 
-INSERT IGNORE INTO stars_in_movies (starId, movieId)
-SELECT s.id, m.id
+INSERT INTO stars_in_movies (starId, movieId)
+SELECT DISTINCT
+    s.id AS starId,
+    m.id AS movieId
 FROM stage_sim sim
          JOIN stage_stars ss
               ON sim.starId = ss.id
          JOIN stars s
               ON ss.name = s.name
-                  AND (
-                     ss.birthYear = s.birthYear
-                         OR (ss.birthYear IS NULL AND s.birthYear IS NULL)
-                     )
+                  AND (ss.birthYear <=> s.birthYear)
          JOIN stage_movies sm
               ON sim.movieId = sm.id
          JOIN movies m
               ON sm.title = m.title
-                  AND sm.year = m.year
-WHERE NOT EXISTS (
-    SELECT 1 FROM stars_in_movies sim_final
-    WHERE sim_final.starId = s.id AND sim_final.movieId = m.id
-);
+                  AND sm.year  = m.year
+         LEFT JOIN stars_in_movies sim_final
+                   ON sim_final.starId = s.id
+                       AND sim_final.movieId = m.id
+WHERE sim_final.starId IS NULL;
 
 # GENRES_IN_MOVIES
 
