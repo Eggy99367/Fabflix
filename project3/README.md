@@ -37,6 +37,15 @@
       statement.setString(3, card_number);
       statement.setString(4, year + "-" + month + "%");
 - for more information, please view the servlet files in ./src folder.
+- ./src/AdminLoginServlet
+- ./src/CartServlet
+- ./src/GenresServlet
+- ./src/LoginServlet
+- ./src/MoviesServlet
+- ./src/OrderServlet
+- ./src/SchemaServlet
+- ./src/SingleMovieServlet
+- ./src/SingleStarServlet
 
 ### Task 4: Encrypted Password Storage
 - Jasypt Integration: Used the Java Simplified Encryption library to store passwords as salted hashes in the customers and employees tables.
