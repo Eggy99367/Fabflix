@@ -261,20 +261,22 @@ FROM stage_sim sim
 INNER JOIN stars_in_movies sim_final ON sim_final.starId = s.id AND sim_final.movieId = m.id;
 
 INSERT IGNORE INTO stars_in_movies (starId, movieId)
-SELECT DISTINCT s.id, m.id
+SELECT s.id, m.id
 FROM stage_sim sim
-         JOIN stage_stars ss ON TRIM(REPLACE(sim.starId, '\r', '')) = TRIM(REPLACE(ss.id, '\r', ''))
-         JOIN stars s ON LOWER(TRIM(REPLACE(ss.name, '\r', ''))) = LOWER(TRIM(REPLACE(s.name, '\r', '')))
-    AND (
-                             (TRIM(REPLACE(ss.birthYear, '\r', '')) REGEXP '^[0-9]{4}$'
-                                 AND CAST(TRIM(REPLACE(ss.birthYear, '\r', '')) AS UNSIGNED) = s.birthYear)
-                                 OR
-                             ((ss.birthYear IS NULL OR TRIM(REPLACE(ss.birthYear, '\r', '')) = '') AND s.birthYear IS NULL)
-                             )
-         JOIN stage_movies sm ON TRIM(REPLACE(sim.movieId, '\r', '')) = TRIM(REPLACE(sm.id, '\r', ''))
-         JOIN movies m ON LOWER(TRIM(REPLACE(sm.title, '\r', ''))) = LOWER(TRIM(REPLACE(m.title, '\r', '')))
-    AND CAST(TRIM(REPLACE(sm.year, '\r', '')) AS UNSIGNED) = m.year
-    AND LOWER(TRIM(REPLACE(sm.director, '\r', ''))) = LOWER(TRIM(REPLACE(m.director, '\r', '')))
+         JOIN stage_stars ss
+              ON sim.starId = ss.id
+         JOIN stars s
+              ON ss.name = s.name
+                  AND (
+                     ss.birthYear = s.birthYear
+                         OR (ss.birthYear IS NULL AND s.birthYear IS NULL)
+                     )
+         JOIN stage_movies sm
+              ON sim.movieId = sm.id
+         JOIN movies m
+              ON sm.title = m.title
+                  AND sm.year = m.year
+                  AND sm.director = m.director
 WHERE NOT EXISTS (
     SELECT 1 FROM stars_in_movies sim_final
     WHERE sim_final.starId = s.id AND sim_final.movieId = m.id
