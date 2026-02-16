@@ -263,16 +263,18 @@ INNER JOIN stars_in_movies sim_final ON sim_final.starId = s.id AND sim_final.mo
 INSERT IGNORE INTO stars_in_movies (starId, movieId)
 SELECT DISTINCT s.id, m.id
 FROM stage_sim sim
-        JOIN stage_stars ss ON sim.starId = ss.id
-        JOIN stars s ON LOWER(TRIM(ss.name)) = LOWER(s.name)
+         JOIN stage_stars ss ON TRIM(REPLACE(sim.starId, '\r', '')) = TRIM(REPLACE(ss.id, '\r', ''))
+         JOIN stars s ON LOWER(TRIM(REPLACE(ss.name, '\r', ''))) = LOWER(TRIM(REPLACE(s.name, '\r', '')))
     AND (
-        (TRIM(ss.birthYear) REGEXP '^[0-9]{4}$' AND CAST(TRIM(ss.birthYear) AS UNSIGNED) = s.birthYear)
-            OR ((ss.birthYear IS NULL OR TRIM(ss.birthYear) = '') AND s.birthYear IS NULL)
-        )
-        JOIN stage_movies sm ON sim.movieId = sm.id
-        JOIN movies m ON LOWER(TRIM(sm.title)) = LOWER(m.title)
-    AND CAST(TRIM(sm.year) AS UNSIGNED) = m.year
-    AND LOWER(TRIM(sm.director)) = LOWER(m.director)
+                             (TRIM(REPLACE(ss.birthYear, '\r', '')) REGEXP '^[0-9]{4}$'
+                                 AND CAST(TRIM(REPLACE(ss.birthYear, '\r', '')) AS UNSIGNED) = s.birthYear)
+                                 OR
+                             ((ss.birthYear IS NULL OR TRIM(REPLACE(ss.birthYear, '\r', '')) = '') AND s.birthYear IS NULL)
+                             )
+         JOIN stage_movies sm ON TRIM(REPLACE(sim.movieId, '\r', '')) = TRIM(REPLACE(sm.id, '\r', ''))
+         JOIN movies m ON LOWER(TRIM(REPLACE(sm.title, '\r', ''))) = LOWER(TRIM(REPLACE(m.title, '\r', '')))
+    AND CAST(TRIM(REPLACE(sm.year, '\r', '')) AS UNSIGNED) = m.year
+    AND LOWER(TRIM(REPLACE(sm.director, '\r', ''))) = LOWER(TRIM(REPLACE(m.director, '\r', '')))
 WHERE NOT EXISTS (
     SELECT 1 FROM stars_in_movies sim_final
     WHERE sim_final.starId = s.id AND sim_final.movieId = m.id
@@ -309,21 +311,18 @@ FROM stage_gim gim
 INNER JOIN genres_in_movies gim_final ON gim_final.genreId = g.id AND gim_final.movieId = m.id;
 
 INSERT IGNORE INTO genres_in_movies (genreId, movieId)
-SELECT DISTINCT
-    g.id,
-    m.id
+SELECT DISTINCT g.id, m.id
 FROM stage_gim gim
-        JOIN stage_genres sg ON gim.csv_genreId = sg.csv_id
-        JOIN genres g ON LOWER(TRIM(sg.name)) = LOWER(g.name)
-        JOIN stage_movies sm ON gim.movieId = sm.id
-        JOIN movies m ON LOWER(TRIM(sm.title)) = LOWER(m.title)
-    AND CAST(TRIM(sm.year) AS UNSIGNED) = m.year
-    AND LOWER(TRIM(sm.director)) = LOWER(m.director)
+         JOIN stage_genres sg ON TRIM(REPLACE(gim.csv_genreId, '\r', '')) = TRIM(REPLACE(sg.csv_id, '\r', ''))
+         JOIN genres g ON LOWER(TRIM(REPLACE(sg.name, '\r', ''))) = LOWER(TRIM(REPLACE(g.name, '\r', '')))
+         JOIN stage_movies sm ON TRIM(REPLACE(gim.movieId, '\r', '')) = TRIM(REPLACE(sm.id, '\r', ''))
+         JOIN movies m ON LOWER(TRIM(REPLACE(sm.title, '\r', ''))) = LOWER(m.title)
+    AND CAST(TRIM(REPLACE(sm.year, '\r', '')) AS UNSIGNED) = m.year
+    AND LOWER(TRIM(REPLACE(sm.director, '\r', ''))) = LOWER(TRIM(REPLACE(m.director, '\r', '')))
 WHERE NOT EXISTS (
     SELECT 1 FROM genres_in_movies gim_final
     WHERE gim_final.genreId = g.id AND gim_final.movieId = m.id
 );
-
 
 
 ALTER TABLE movies ADD PRIMARY KEY (id);
