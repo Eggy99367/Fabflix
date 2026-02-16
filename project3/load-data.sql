@@ -87,8 +87,9 @@ SET
 
 UPDATE stage_sim
 SET
-    starId  = TRIM(REPLACE(REPLACE(starId, '\r', ''), '\n', '')),
-    movieId = TRIM(REPLACE(REPLACE(movieId, '\r', ''), '\n', ''));
+    starId  = TRIM(REPLACE(REPLACE(starId, CHAR(13), ''), CHAR(10), '')),
+    movieId = REGEXP_REPLACE(movieId, '[^A-Za-z0-9]', '');
+
 
 UPDATE stage_genres
 SET
@@ -357,7 +358,6 @@ FROM stage_sim sim
          JOIN movies m
               ON sm.title = m.title
                   AND sm.year = m.year
-                  AND sm.director = m.director
 WHERE NOT EXISTS (
     SELECT 1 FROM stars_in_movies sim_final
     WHERE sim_final.starId = s.id AND sim_final.movieId = m.id
