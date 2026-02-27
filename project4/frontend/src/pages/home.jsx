@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import style from "../styles/home.module.css"
 import API from "../services/api";
 import TopNav from "../components/TopNav";
@@ -6,11 +6,16 @@ import { ReactComponent as SearchIcon } from '../assets/svgs/search-icon.svg';
 import { ReactComponent as ExpandUpIcon } from '../assets/svgs/expand-up-icon.svg';
 import { ReactComponent as ExpandDownIcon } from '../assets/svgs/expand-down-icon.svg';
 import { useLocation, useSearchParams, Link, useNavigate } from "react-router-dom";
+import $ from 'jquery';
+import 'jquery-ui/ui/widgets/autocomplete';
+import 'jquery-ui/themes/base/all.css';
+import {c} from "react/compiler-runtime";
 
 function Home () {
     const [searchParams] = useSearchParams();
     const location = useLocation();
     const navigate = useNavigate();
+    const titleRef = useRef(null);
 
     const [title, setTitle] = useState("");
     const [year, setYear] = useState("");
@@ -75,6 +80,46 @@ function Home () {
             });
     }, [])
 
+    useEffect(() => {
+        sessionStorage.setItem("autoComplete", JSON.stringify({}));
+        const $input = $(titleRef.current).autocomplete({
+            source: (request, response) => {
+                console.log("The Autocomplete search is initiated:", request.term);
+                const cached_suggestions = JSON.parse(sessionStorage.getItem("autoComplete"))
+                if (request.term in cached_suggestions){
+                    console.log("Found Cached Result!");
+                    console.log(cached_suggestions[request.term])
+                    response(cached_suggestions[request.term]);
+                }
+                else {
+                    console.log("Cached Result not found. Sending new request to backend...")
+                    API.get(`/api/auto_complete?title=${request.term}`)
+                        .then(res => {
+                            console.log(res.data.suggestions)
+                            cached_suggestions[request.term] = res.data.suggestions;
+                            sessionStorage.setItem("autoComplete", JSON.stringify(cached_suggestions));
+                            response(res.data.suggestions);
+                        })
+                        .catch(err => {
+                            console.error("Autocomplete API Error:", err);
+                            response([]);
+                        });
+                }
+            },
+            minLength: 3,
+            delay: 300,
+            select: (event, ui) => {
+                setTitle(ui.item.value);
+                navigate(`/movie_list?title=${ui.item.value}`);
+            }
+        });
+        return () => {
+            if ($input.data('ui-autocomplete')) {
+                $input.autocomplete('destroy');
+            }
+        };
+    }, []);
+
     return (
         <>
             <TopNav />
@@ -85,7 +130,7 @@ function Home () {
                         <div className={style.input_wrapper}>
                             <SearchIcon className={style.input_icon}/>
                             <input type={"text"} id={"title"} className={style.search_input}
-                                   placeholder={"Title"} value={title}
+                                   placeholder={"Title"} value={title} ref={titleRef} onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
                                    onInput={(e) => {setTitle(e.target.value)}}></input>
                         </div>
                         {expand && (
