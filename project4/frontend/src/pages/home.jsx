@@ -133,7 +133,15 @@ function Home () {
                         <div className={style.input_wrapper}>
                             <SearchIcon className={style.input_icon}/>
                             <input type={"text"} id={"title"} className={style.search_input}
-                                   placeholder={"Title"} value={title} ref={titleRef} onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
+                                   placeholder={"Title"} value={title} ref={titleRef}
+                                   onKeyDown={(e) => {
+                                       if (e.key === 'Enter') {
+                                           const isAutocompleteItemFocused = $(".ui-menu-item .ui-state-active").length > 0;
+                                           if (!isAutocompleteItemFocused) {
+                                               handleSearch();
+                                           }
+                                       }
+                                   }}
                                    onInput={(e) => {setTitle(e.target.value)}}></input>
                         </div>
                         {expand && (
