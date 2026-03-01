@@ -13,7 +13,7 @@ function Login () {
     const [err, setErr] = useState("");
     const [capVal, setCapVal] = useState("")
 
-    const dev = false;
+    const dev = true;
 
     const handleLogin = async () => {
         if (!dev && !capVal) {
