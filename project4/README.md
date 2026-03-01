@@ -3,7 +3,7 @@
 
   - #### Names: Vincent Chen, Pearl Chang
 
-  - #### Project 5 Video Demo Link:
+  - #### Project 5 Video Demo Link: [Part 1 + 2 Demo Video](https://drive.google.com/file/d/1owMF8CTzckdMkzlq150hC90rtfyDbeIT/view?usp=sharing) [https://drive.google.com/file/d/1owMF8CTzckdMkzlq150hC90rtfyDbeIT/view?usp=sharing]
 
   - #### Collaborations and Work Distribution:
     - Vincent Chen: task 1-2 & 4
@@ -32,23 +32,27 @@
     - [SingleMovieServlet.java](./src/SingleMovieServlet.java)
     - [SingleStarServlet.java](./src/SingleStarServlet.java)
   - #### How read/write requests were routed to Master/Slave SQL?
+    - Read and write requests were routed using MySQL Router, which directed write operations to the Master node and read queries to the Slave node. This was implemented in the code by configuring the Servlet to use a specific Resource that pointed to the appropriate router port based on whether the transaction was a read or a write.
 
 
 - # JMeter TS/TJ Time Logs
   - #### Instructions of how to use the `log_processing.*` script to process the JMeter logs.
-    - Read and write requests were routed using MySQL Router, which directed write operations to the Master node and read queries to the Slave node. This was implemented in the code by configuring the Servlet to use a specific Resource that pointed to the appropriate router port based on whether the transaction was a read or a write.
+    - You may need to modify the log file path in [LogProcessor.java](./src/LogProcessor.java) first, then run...
+    - cd ./src
+    - javac LogProcessor.java
+    - sudo java LogProcessor
 
 - # JMeter TS/TJ Time Measurement Report
 
 | **Single-instance Version Test Plan**          | **Graph Results Screenshot** | **Average Query Time(ms)** | **Average Search Servlet Time(ms)** | **Average JDBC Time(ms)** | **Analysis** |
 |------------------------------------------------|------------------------------|----------------------------|-------------------------------------|---------------------------|--------------|
-| Case 1: HTTP/1 thread                          | ![](/img/case1.png)          | 69                         | 2.95                                | 2.78                      | Baseline performance. Network latency accounts for the majority of query time.           |
-| Case 2: HTTP/10 threads                        | ![](/img/case2.png)          | 69                         | 4.31                                | 4.00                      | Higher concurrency causes a slight increase in TS due to resource contention.           |
-| Case 3: HTTPS/10 threads                       | ![](/img/case3.png)          | 103                        | 3.55                                | 3.28                      | Significant increase in Query Time due to SSL/TLS encryption/decryption overhead.           |
-| Case 4: HTTP/10 threads/No connection pooling  | ![](/img/case4.png)          | 74                         | 5.30                                | 5.04                      | TS and TJ increased because creating new DB connections for every request is expensive.           |
+| Case 1: HTTP/1 thread                          | ![](/img/case1.png)          | 69                         | 2.81                                | 2.68                      | Baseline performance. Network latency accounts for the majority of query time.           |
+| Case 2: HTTP/10 threads                        | ![](/img/case2.png)          | 69                         | 4.17                                | 3.89                      | Higher concurrency causes a slight increase in TS due to resource contention.           |
+| Case 3: HTTPS/10 threads                       | ![](/img/case3.png)          | 103                        | 3.58                                | 3.35                      | Significant increase in Query Time due to SSL/TLS encryption/decryption overhead.           |
+| Case 4: HTTP/10 threads/No connection pooling  | ![](/img/case4.png)          | 74                         | 5.65                                | 5.27                      | TS and TJ increased because creating new DB connections for every request is expensive.           |
 
 | **Scaled Version Test Plan**                   | **Graph Results Screenshot** | **Average Query Time(ms)** | **Average Search Servlet Time(ms)** | **Average JDBC Time(ms)** | **Analysis** |
 |------------------------------------------------|------------------------------|----------------------------|-------------------------------------|---------------------------|--------------|
-| Case 1: HTTP/1 thread                          | ![](/img/case5.png)          | 71                         | 3.37                                | 3.19                      | Similar to single-instance; slight overhead from Apache proxying.           |
-| Case 2: HTTP/10 threads                        | ![](/img/case6.png)          | 81                         | 5.88                                | 5.68                      | Scaled version handles concurrency but introduces proxy and coordination overhead.           |
-| Case 3: HTTP/10 threads/No connection pooling  | ![](/img/case7.png)          | 73                         | 5.15                                | 4.88                      | Connection establishment latency is the primary bottleneck without pooling.           |
+| Case 1: HTTP/1 thread                          | ![](/img/case5.png)          | 71                         | 3.56                                | 3.40                      | Similar to single-instance; slight overhead from Apache proxying.           |
+| Case 2: HTTP/10 threads                        | ![](/img/case6.png)          | 81                         | 5.63                                | 5.31                      | Scaled version handles concurrency but introduces proxy and coordination overhead.           |
+| Case 3: HTTP/10 threads/No connection pooling  | ![](/img/case7.png)          | 73                         | 5.49                                | 5.18                      | Connection establishment latency is the primary bottleneck without pooling.           |
