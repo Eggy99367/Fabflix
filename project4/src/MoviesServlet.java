@@ -34,6 +34,7 @@ public class MoviesServlet extends HttpServlet {
 
     // Create a dataSource which registered in web.
     private DataSource dataSource;
+    private String logPath;
 
     private boolean contains(JsonArray array, String value) {
         if (value == null) return false;
@@ -43,6 +44,16 @@ public class MoviesServlet extends HttpServlet {
             }
         }
         return false;
+    }
+
+    private synchronized void writeLog(long ts, long tj) {
+        try (java.io.FileWriter fw = new java.io.FileWriter(logPath, true);
+             java.io.BufferedWriter bw = new java.io.BufferedWriter(fw);
+             java.io.PrintWriter logOut = new java.io.PrintWriter(bw)) {
+            logOut.println(ts + " " + tj);
+        } catch (IOException e) {
+            System.err.println("Error writing to performance log: " + e.getMessage());
+        }
     }
 
     boolean containsStar(JsonArray array, String starId) {
@@ -58,6 +69,8 @@ public class MoviesServlet extends HttpServlet {
     public void init(ServletConfig config) {
         try {
             dataSource = (DataSource) new InitialContext().lookup("java:comp/env/jdbc/moviedb_slave");
+            logPath = config.getServletContext().getRealPath("/") + "performance_log.txt";
+            System.out.println("Log file path: " + logPath);
         } catch (NamingException e) {
             e.printStackTrace();
         }
@@ -67,6 +80,7 @@ public class MoviesServlet extends HttpServlet {
      * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
      */
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        long startTimeTS = System.nanoTime();
         response.setContentType("application/json");
         PrintWriter out = response.getWriter();
 
@@ -209,7 +223,8 @@ public class MoviesServlet extends HttpServlet {
 
 
 
-
+        long startTimeTJ = System.nanoTime();
+        long elapsedTimeTJ = 0;
         try (Connection conn = dataSource.getConnection();
              PreparedStatement getMovies = conn.prepareStatement(movieQuery);
              PreparedStatement getResultCnt = conn.prepareStatement(resultCntQuery))
@@ -271,6 +286,8 @@ public class MoviesServlet extends HttpServlet {
             String resultCount = rs.getString("result_count");
 
             rs.close();
+            long endTimeTJ = System.nanoTime();
+            elapsedTimeTJ = endTimeTJ - startTimeTJ;
 
             JsonArray movies = new JsonArray();
             for (JsonObject m : movieMap.values()) {
@@ -296,6 +313,9 @@ public class MoviesServlet extends HttpServlet {
             // Set response status to 500 (Internal Server Error)
             response.setStatus(500);
         } finally {
+            long endTimeTS = System.nanoTime();
+            long elapsedTimeTS = endTimeTS - startTimeTS;
+            writeLog(elapsedTimeTS, elapsedTimeTJ);
             out.close();
         }
 
