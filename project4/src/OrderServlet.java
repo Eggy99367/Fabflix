@@ -30,10 +30,12 @@ public class OrderServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
 
     // Create a dataSource which registered in web.
+    private DataSource writeDataSource;
     private DataSource dataSource;
 
     public void init(ServletConfig config) {
         try {
+            writeDataSource = (DataSource) new InitialContext().lookup("java:comp/env/jdbc/moviedb_master");
             dataSource = (DataSource) new InitialContext().lookup("java:comp/env/jdbc/moviedb");
         } catch (NamingException e) {
             e.printStackTrace();
@@ -141,7 +143,7 @@ public class OrderServlet extends HttpServlet {
                 "; exp:" + year + "-" + month
         );
 
-        try (Connection conn = dataSource.getConnection();
+        try (Connection conn = writeDataSource.getConnection();
             PreparedStatement statement = conn.prepareStatement(query)
         ) {
             statement.setString(1, first_name);

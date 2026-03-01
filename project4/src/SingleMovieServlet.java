@@ -18,11 +18,13 @@ import java.sql.*;
 public class SingleMovieServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
 
+    private DataSource writeDataSource;
     private DataSource dataSource;
 
     public void init(ServletConfig config) {
         try {
-            dataSource = (DataSource) new InitialContext().lookup("java:comp/env/jdbc/moviedb");
+            writeDataSource = (DataSource) new InitialContext().lookup("java:comp/env/jdbc/moviedb_master");
+            dataSource = (DataSource) new InitialContext().lookup("java:comp/env/jdbc/moviedb_slave");
         } catch (NamingException e) {
             e.printStackTrace();
         }
@@ -127,7 +129,7 @@ public class SingleMovieServlet extends HttpServlet {
 
         PrintWriter out = response.getWriter();
 
-        try (Connection conn = dataSource.getConnection();
+        try (Connection conn = writeDataSource.getConnection();
              PreparedStatement checkMovie = conn.prepareStatement(checkQuery);
              PreparedStatement checkGenre = conn.prepareStatement(checkGenreQuery);
              PreparedStatement checkStar = conn.prepareStatement(checkStarQuery);

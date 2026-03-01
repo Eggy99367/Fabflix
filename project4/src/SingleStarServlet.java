@@ -24,10 +24,12 @@ public class SingleStarServlet extends HttpServlet {
     private static final long serialVersionUID = 2L;
 
     // Create a dataSource which registered in web.xml
+    private DataSource writeDataSource;
     private DataSource dataSource;
 
     public void init(ServletConfig config) {
         try {
+            writeDataSource = (DataSource) new InitialContext().lookup("java:comp/env/jdbc/moviedb_master");
             dataSource = (DataSource) new InitialContext().lookup("java:comp/env/jdbc/moviedb");
         } catch (NamingException e) {
             e.printStackTrace();
@@ -194,7 +196,7 @@ public class SingleStarServlet extends HttpServlet {
 
         PrintWriter out = response.getWriter();
 
-        try (Connection conn = dataSource.getConnection();
+        try (Connection conn = writeDataSource.getConnection();
              PreparedStatement addStar = conn.prepareStatement(insertQuery)) {
             addStar.setString(1, name);
             if (birthYear == null || birthYear.isEmpty()) {

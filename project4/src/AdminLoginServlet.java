@@ -22,7 +22,7 @@ public class AdminLoginServlet extends HttpServlet {
     private DataSource dataSource;
     public void init(ServletConfig config) {
         try {
-            dataSource = (DataSource) new InitialContext().lookup("java:comp/env/jdbc/moviedb");
+            dataSource = (DataSource) new InitialContext().lookup("java:comp/env/jdbc/moviedb_slave");
         } catch (NamingException e) {
             e.printStackTrace();
         }
