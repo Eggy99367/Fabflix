@@ -49,7 +49,7 @@ public class AutoCompleteServlet extends HttpServlet {
 
         System.out.println("/api/auto_complete [Get]: title:" + title);
 
-        String autoCompleteQuery = "Select title from movies where match (title) against (? in boolean mode) limit 10";
+        String autoCompleteQuery = "Select id, title from movies where match (title) against (? in boolean mode) limit 10";
 
         try (Connection conn = dataSource.getConnection();
              PreparedStatement getAutoComplete = conn.prepareStatement(autoCompleteQuery);)
@@ -69,12 +69,14 @@ public class AutoCompleteServlet extends HttpServlet {
             try (ResultSet rs = getAutoComplete.executeQuery()) {
 
                 while (rs.next()) {
-                    String fetched_title = rs.getString("title");
-                    suggestions.add(fetched_title);
+                    JsonObject movie = new JsonObject();
+                    movie.addProperty("value", rs.getString("title"));
+                    movie.addProperty("id", rs.getString("id"));
+
+                    suggestions.add(movie);
                 }
             }
             result.add("suggestions", suggestions);
-            result.addProperty("from", "new query");
 
             out.write(result.toString());
 

@@ -81,7 +81,9 @@ function Home () {
     }, [])
 
     useEffect(() => {
-        sessionStorage.setItem("autoComplete", JSON.stringify({}));
+        if (!sessionStorage.getItem("autoComplete")) {
+            sessionStorage.setItem("autoComplete", JSON.stringify({}));
+        }
         const $input = $(titleRef.current).autocomplete({
             source: (request, response) => {
                 console.log("The Autocomplete search is initiated:", request.term);
@@ -96,7 +98,8 @@ function Home () {
                     API.get(`/api/auto_complete?title=${request.term}`)
                         .then(res => {
                             console.log(res.data.suggestions)
-                            cached_suggestions[request.term] = res.data.suggestions;
+                            const suggestions = res.data.suggestions;
+                            cached_suggestions[request.term] = suggestions;
                             sessionStorage.setItem("autoComplete", JSON.stringify(cached_suggestions));
                             response(res.data.suggestions);
                         })
@@ -110,7 +113,7 @@ function Home () {
             delay: 300,
             select: (event, ui) => {
                 setTitle(ui.item.value);
-                navigate(`/movie_list?title=${ui.item.value}`);
+                navigate(`/movie?id=${ui.item.id}`);
             }
         });
         return () => {
