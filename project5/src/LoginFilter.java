@@ -21,13 +21,13 @@ public class LoginFilter implements Filter {
             return;
         }
 
-        if (this.isUrlAllowedWithoutLogin(httpRequest.getRequestURI())) {
+        if (this.isUrlAllowedWithoutLogin(path) {
 //            System.out.println("LoginFilter (Allowed): " + httpRequest.getRequestURI());
             chain.doFilter(request, response);
             return;
         }
 
-        if (httpRequest.getSession().getAttribute("admin") != null && this.isUrlAllowedToAdmin(httpRequest.getRequestURI())) {
+        if (httpRequest.getSession().getAttribute("admin") != null && this.isUrlAllowedToAdmin(path)) {
             chain.doFilter(request, response);
             return;
         }
@@ -53,15 +53,18 @@ public class LoginFilter implements Filter {
     }
 
     public void init(FilterConfig fConfig) {
-        allowedURIs.add("/fabflix/login");
-        allowedURIs.add("/fabflix/api/login");
-        allowedURIs.add("/fabflix/_dashboard/login");
-        allowedURIs.add("/fabflix/manifest.json");
-        allowedURIs.add("/fabflix/logo192.png");
+        allowedURIs.add("/login");
+        allowedURIs.add("/api/login");
+        allowedURIs.add("/_dashboard/login");
+        allowedURIs.add("/manifest.json");
+        allowedURIs.add("/logo192.png");
+        allowedURIs.add("/logo512.png");
 
-        allowedAdminURIs.add("/fabflix/api/star");
-        allowedAdminURIs.add("/fabflix/api/movie");
-        allowedAdminURIs.add("/fabflix/api/schema");
+        allowedAdminURIs.add("/api/star");
+        allowedAdminURIs.add("/api/movie");
+        allowedAdminURIs.add("/api/schema");
+        allowedAdminURIs.add("/logo192.png");
+        allowedAdminURIs.add("/logo512.png");
     }
 
     public void destroy() {
