@@ -53,14 +53,15 @@ public class LoginFilter implements Filter {
     }
 
     public void init(FilterConfig fConfig) {
-        allowedURIs.add("login");
-        allowedURIs.add("api/login");
-        allowedURIs.add("_dashboard/login");
-        allowedURIs.add("manifest.json");
+        allowedURIs.add("/fabflix/login");
+        allowedURIs.add("/fabflix/api/login");
+        allowedURIs.add("/fabflix/_dashboard/login");
+        allowedURIs.add("/fabflix/manifest.json");
+        allowedURIs.add("/fabflix/logo192.png");
 
-        allowedAdminURIs.add("api/star");
-        allowedAdminURIs.add("api/movie");
-        allowedAdminURIs.add("api/schema");
+        allowedAdminURIs.add("/fabflix/api/star");
+        allowedAdminURIs.add("/fabflix/api/movie");
+        allowedAdminURIs.add("/fabflix/api/schema");
     }
 
     public void destroy() {
