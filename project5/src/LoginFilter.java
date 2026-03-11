@@ -21,7 +21,7 @@ public class LoginFilter implements Filter {
             return;
         }
 
-        if (this.isUrlAllowedWithoutLogin(path) {
+        if (this.isUrlAllowedWithoutLogin(path)){
 //            System.out.println("LoginFilter (Allowed): " + httpRequest.getRequestURI());
             chain.doFilter(request, response);
             return;
