@@ -12,6 +12,9 @@ WORKDIR /app
 # copy everything in the current folder into the "app" folder. (src/ WebContent/ etc)
 COPY . .
 
+# download dependencies
+RUN cd frontend && npm install && cd ..
+
 # build React pages into static files and move to WebContent
 RUN chmod +x ./deploy_react.sh
 RUN ./deploy_react.sh
