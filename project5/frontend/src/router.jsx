@@ -48,7 +48,7 @@ function RoutesElement () {
 
 function Router () {
     return (
-        <BrowserRouter basename={process.env.PUBLIC_URL || "/"}>
+        <BrowserRouter basename={"/fabflix"}>
             <CartProvider>
                 <RoutesElement />
             </CartProvider>
