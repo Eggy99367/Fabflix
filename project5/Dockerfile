@@ -1,5 +1,11 @@
 FROM maven:3.8.5-openjdk-11-slim AS builder
 
+# install npm
+RUN apt-get update && apt-get install -y curl \
+    && curl -fsSL https://deb.nodesource.com/setup_18.x | bash - \
+    && apt-get install -y nodejs \
+    && rm -rf /var/lib/apt/lists/*
+
 # create and `cd` into a folder called "app" inside the virtual machine
 WORKDIR /app
 
