@@ -187298,4 +187298,6 @@ ALTER TABLE sales ADD COLUMN orderId varchar(10);
 
 ALTER TABLE movies ADD FULLTEXT (title);
 
+INSERT INTO employees VALUES('classta@email.edu','classta','TA CS122B');
+
 COMMIT;
