@@ -67,9 +67,9 @@ public class LoginServlet extends HttpServlet {
                 boolean success = false;
                 try (ResultSet rs = statement.executeQuery()) {
                     if (rs.next()) {
-                        String encryptedPassword = rs.getString("password");
-                        userId = rs.getInt("id");
-                        success = new StrongPasswordEncryptor().checkPassword(password, encryptedPassword);
+//                        String encryptedPassword = rs.getString("password");
+//                        userId = rs.getInt("id");
+                        success = rs.getString("password").equals(password);
                     }
                 }
                 if (success){
