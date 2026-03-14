@@ -47,7 +47,7 @@ public class OrderServlet extends HttpServlet {
     public void init(ServletConfig config) {
         try {
             writeDataSource = (DataSource) new InitialContext().lookup("java:comp/env/jdbc/moviedb_master");
-            dataSource = (DataSource) new InitialContext().lookup("java:comp/env/jdbc/moviedb");
+            dataSource = (DataSource) new InitialContext().lookup("java:comp/env/jdbc/moviedb_slave");
         } catch (NamingException e) {
             e.printStackTrace();
         }
@@ -71,8 +71,10 @@ public class OrderServlet extends HttpServlet {
         ) {
 
 
+            System.out.println("Connection Established");
             statement.setString(1, order_id);
             ResultSet rs = statement.executeQuery();
+            System.out.println("Statement Executed");
 
 
             double total_price = 0;
@@ -81,6 +83,7 @@ public class OrderServlet extends HttpServlet {
             JsonArray items = new JsonArray();
 
             while (rs.next()) {
+                System.out.println("Rs Next");
                 double price = rs.getDouble("price");
                 int quantity = rs.getInt("quantity");
 
@@ -96,6 +99,7 @@ public class OrderServlet extends HttpServlet {
                 total_amount += quantity;
                 total_price += price * quantity;
             }
+            System.out.println("Rs Deleted");
             result.addProperty("total_amount", total_amount);
             result.addProperty("total_price", total_price);
             result.addProperty("order_id", order_id);
