@@ -7,6 +7,12 @@
         <welcome-file>index.html</welcome-file>
     </welcome-file-list>
 
+    <resource-env-ref>
+        <description>Redis Address String for JNDI lookup</description>
+        <resource-env-ref-name>redis/Address</resource-env-ref-name>
+        <resource-env-ref-type>java.lang.String</resource-env-ref-type>
+    </resource-env-ref>
+
     <!-- Register the DataSource which defined in META-INF/context.xml-->
     <resource-ref>
         <description>MySQL DataSource example</description>
