@@ -18,7 +18,7 @@ spec:
                 name: login-service # Points to the service named "login-service". The value should match the name of the service.
                 port:
                   number: 8080 # Specifies that the service is listening on port 8080.
-            path: /api/login # # Defines the path to match incoming requests. Here, "/" means the root path.
+            path: /fabflix/api/login # # Defines the path to match incoming requests. Here, "/" means the root path.
             pathType: Prefix # # Indicates that the path is a prefix match, so any request path starting with "/" will be routed to the backend service.
           - backend:
               service:

@@ -14,10 +14,6 @@ public class LoginFilter implements Filter {
     private final ArrayList<String> allowedURIs = new ArrayList<>();
     private final ArrayList<String> allowedAdminURIs = new ArrayList<>();
 
-    public void init() {
-        RedisUtil.init();
-    }
-
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
             throws IOException, ServletException {
         HttpServletRequest httpRequest = (HttpServletRequest) request;
@@ -83,6 +79,7 @@ public class LoginFilter implements Filter {
     }
 
     public void init(FilterConfig fConfig) {
+        RedisUtil.init();
         allowedURIs.add("/login");
         allowedURIs.add("/api/login");
         allowedURIs.add("/_dashboard/login");
