@@ -1,25 +1,23 @@
+package movies;
+
+import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
 import javax.naming.InitialContext;
 import javax.naming.NamingException;
 
-import com.google.gson.JsonParser;
+import common.RedisUtil;
 import jakarta.servlet.ServletConfig;
 import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.*;
 
 import javax.sql.DataSource;
-import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.sql.Statement;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.List;
@@ -31,6 +29,7 @@ import java.util.ArrayList;
 @WebServlet(name = "MoviesServlet", urlPatterns = "/api/movies")
 public class MoviesServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
+    private static final int SESSION_TTL_SECONDS = 24 * 60 * 60;
 
     // Create a dataSource which registered in web.
     private DataSource dataSource;
@@ -74,12 +73,26 @@ public class MoviesServlet extends HttpServlet {
         } catch (NamingException e) {
             e.printStackTrace();
         }
+        RedisUtil.init();
     }
 
     /**
      * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
      */
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
+
+        Cookie[] cookies = request.getCookies();
+        String sessionId = null;
+
+        if (cookies != null) {
+            for (Cookie cookie : cookies) {
+                if ("redisSessionId".equals(cookie.getName())) {
+                    sessionId = cookie.getValue();
+                    break;
+                }
+            }
+        }
+
         long startTimeTS = System.nanoTime();
         response.setContentType("application/json");
         PrintWriter out = response.getWriter();
@@ -298,8 +311,12 @@ public class MoviesServlet extends HttpServlet {
             finalResult.addProperty("result_count", resultCount);
             out.write(finalResult.toString());
 
-            HttpSession session = request.getSession();
-            session.setAttribute("query", request.getQueryString());
+//            HttpSession session = request.getSession();
+//            session.setAttribute("query", request.getQueryString());
+            Gson gson = new Gson();
+            JsonObject session_info = gson.fromJson(RedisUtil.get("session:" + sessionId),  JsonObject.class);
+            session_info.addProperty("query", request.getQueryString());
+            RedisUtil.set("session:" + sessionId, session_info.toString(), SESSION_TTL_SECONDS);
 
             response.setStatus(200);
 

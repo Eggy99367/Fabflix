@@ -1,4 +1,9 @@
-import com.google.gson.JsonArray;
+package login;
+
+import common.RecaptchaVerifyUtils;
+import common.User;
+import common.RedisUtil;
+
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
@@ -9,6 +14,7 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.Cookie;
 
 import javax.sql.DataSource;
 import java.io.BufferedReader;
@@ -17,18 +23,19 @@ import java.io.PrintWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.sql.Statement;
-import org.jasypt.util.password.StrongPasswordEncryptor;
+import java.util.UUID;
 
 @WebServlet(name = "LoginServlet", urlPatterns = "/api/login")
 public class LoginServlet extends HttpServlet {
     private DataSource dataSource;
+    private static final int SESSION_TTL_SECONDS = 24 * 60 * 60;
     public void init(ServletConfig config) {
         try {
             dataSource = (DataSource) new InitialContext().lookup("java:comp/env/jdbc/moviedb_slave");
         } catch (NamingException e) {
             e.printStackTrace();
         }
+        RedisUtil.init();
     }
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
         String query = "select * from customers c where c.email = ?";
@@ -72,8 +79,22 @@ public class LoginServlet extends HttpServlet {
                         success = rs.getString("password").equals(password);
                     }
                 }
+
                 if (success){
-                    request.getSession().setAttribute("user", new User(userId));
+//                    request.getSession().setAttribute("user", new User(userId));
+
+                    String sessionId = UUID.randomUUID().toString();
+                    JsonObject sessionObject = new JsonObject();
+                    sessionObject.addProperty("userId", userId);
+
+                    RedisUtil.set("session:" + sessionId, sessionObject.toString(), SESSION_TTL_SECONDS);
+
+                    Cookie sessionCookie = new Cookie("redisSessionId", sessionId);
+                    sessionCookie.setHttpOnly(true);
+                    sessionCookie.setPath("/");
+                    sessionCookie.setMaxAge(SESSION_TTL_SECONDS);
+                    response.addCookie(sessionCookie);
+
                     response.setStatus(200);
                     System.out.println(userId + " logged in successfully");
                 } else {

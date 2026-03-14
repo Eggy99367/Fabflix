@@ -1,3 +1,5 @@
+package common;
+
 public class CartItem {
     private String title;
     private int qty;

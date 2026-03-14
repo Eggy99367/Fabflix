@@ -1,5 +1,10 @@
+package movies;
+
+import com.google.gson.JsonParser;
+import common.RedisUtil;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.google.gson.Gson;
 
 import javax.naming.InitialContext;
 import javax.naming.NamingException;
@@ -9,6 +14,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.Cookie;
 
 import javax.sql.DataSource;
 import java.io.IOException;
@@ -34,6 +40,7 @@ public class SingleStarServlet extends HttpServlet {
         } catch (NamingException e) {
             e.printStackTrace();
         }
+        RedisUtil.init();
     }
 
     private boolean contains(JsonArray array, String value) {
@@ -61,6 +68,18 @@ public class SingleStarServlet extends HttpServlet {
      * response)
      */
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
+
+        Cookie[] cookies = request.getCookies();
+        String sessionId = null;
+
+        if (cookies != null) {
+            for (Cookie cookie : cookies) {
+                if ("redisSessionId".equals(cookie.getName())) {
+                    sessionId = cookie.getValue();
+                    break;
+                }
+            }
+        }
 
         String starQuery = "SELECT * from stars as s where s.id = ?";
 
@@ -157,8 +176,17 @@ public class SingleStarServlet extends HttpServlet {
 
             star.add("movies", movies);
 
-            HttpSession session = request.getSession();
-            star.addProperty("query", (String) session.getAttribute("query"));
+//            HttpSession session = request.getSession();
+//            star.addProperty("query", (String) session.getAttribute("query"));
+
+            Gson gson = new Gson();
+            JsonObject session_info = gson.fromJson(RedisUtil.get("session:" + sessionId),  JsonObject.class);
+            String saved_query = "";
+            if(session_info.has("query")){
+                saved_query = session_info.get("query").getAsString();
+            }
+            star.addProperty("query", saved_query);
+
 
             rs.close();
             out.write(star.toString());

@@ -1,32 +1,34 @@
+package movies;
+
 import com.google.gson.JsonObject;
 
 import com.google.gson.Gson;
-import com.google.gson.JsonElement;
+import common.CartItem;
+import common.RedisUtil;
 import jakarta.servlet.ServletConfig;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.Cookie;
 
 import javax.naming.InitialContext;
 import javax.naming.NamingException;
 import javax.sql.DataSource;
-import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.sql.Statement;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.List;
-import java.util.ArrayList;
+import com.google.gson.reflect.TypeToken;
+import java.lang.reflect.Type;
 
 @WebServlet(name = "CartServlet", urlPatterns = "/api/cart")
 public class CartServlet extends HttpServlet {
-
+    private static final int SESSION_TTL_SECONDS = 24 * 60 * 60;
     private final Gson gson = new Gson();
 
     private DataSource dataSource;
@@ -37,10 +39,24 @@ public class CartServlet extends HttpServlet {
         } catch (NamingException e) {
             e.printStackTrace();
         }
+        RedisUtil.init();
     }
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws IOException {
+
+        Cookie[] cookies = request.getCookies();
+        String sessionId = null;
+
+        if (cookies != null) {
+            for (Cookie cookie : cookies) {
+                if ("redisSessionId".equals(cookie.getName())) {
+                    sessionId = cookie.getValue();
+                    break;
+                }
+            }
+        }
+
         String movieQuery = "SELECT * from movies where id = ?";
 
         response.setContentType("application/json");
@@ -53,12 +69,21 @@ public class CartServlet extends HttpServlet {
 
         PrintWriter out = response.getWriter();
         try {
-            HttpSession session = request.getSession();
-            Map<String, CartItem> cart =
-                    (Map<String, CartItem>) session.getAttribute("cart");
+//            HttpSession session = request.getSession();
+//            Map<String, CartItem> cart =
+//                    (Map<String, CartItem>) session.getAttribute("cart");
+//            if (cart == null) {
+//                cart = new HashMap<>();
+//            }
 
-            if (cart == null) {
+            Type cartType = new TypeToken<Map<String, CartItem>>(){}.getType();
+            String cartJson = RedisUtil.get("cart:" + sessionId);
+            Map<String, CartItem> cart;
+
+            if (cartJson == null || cartJson.isEmpty()) {
                 cart = new HashMap<>();
+            } else {
+                cart = gson.fromJson(cartJson, cartType);
             }
 
             switch (type) {
@@ -117,7 +142,8 @@ public class CartServlet extends HttpServlet {
                     throw new IllegalArgumentException("Unknown cart type: " + type);
             }
 
-            session.setAttribute("cart", cart);
+//            session.setAttribute("cart", cart);
+            RedisUtil.set("cart:" + sessionId, gson.toJson(cart), SESSION_TTL_SECONDS);
 
             JsonObject json = new JsonObject();
             json.add("cart", gson.toJsonTree(cart));

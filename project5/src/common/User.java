@@ -1,3 +1,5 @@
+package common;
+
 public class User {
 
     private final int userId;

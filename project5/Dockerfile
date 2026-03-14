@@ -6,6 +6,8 @@ RUN apt-get update && apt-get install -y curl \
     && apt-get install -y nodejs \
     && rm -rf /var/lib/apt/lists/*
 
+ARG MVN_PROFILE="default"
+
 # create and `cd` into a folder called "app" inside the virtual machine
 WORKDIR /app
 
@@ -19,8 +21,8 @@ RUN cd frontend && npm install && cd ..
 RUN chmod +x ./deploy_react.sh
 RUN ./deploy_react.sh
 
-# compile the application inside the "app" folder to generate the war file
-RUN mvn clean package
+# compile the application inside the app folder to generate the war file
+RUN mvn clean package -P${MVN_PROFILE}
 
 # download all the necessary software to run tomcat (this is another base image)
 FROM tomcat:10-jdk11

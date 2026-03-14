@@ -1,11 +1,16 @@
+package movies;
+
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import common.Admin;
+import common.RedisUtil;
 import jakarta.servlet.ServletConfig;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import org.jasypt.util.password.StrongPasswordEncryptor;
+import jakarta.servlet.http.Cookie;
+import common.RecaptchaVerifyUtils;
 
 import javax.naming.InitialContext;
 import javax.naming.NamingException;
@@ -16,16 +21,19 @@ import java.io.PrintWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.UUID;
 
 @WebServlet(name = "AdminLoginServlet", urlPatterns = "/api/admin_login")
 public class AdminLoginServlet extends HttpServlet {
     private DataSource dataSource;
+    private static final int SESSION_TTL_SECONDS = 24 * 60 * 60;
     public void init(ServletConfig config) {
         try {
             dataSource = (DataSource) new InitialContext().lookup("java:comp/env/jdbc/moviedb_slave");
         } catch (NamingException e) {
             e.printStackTrace();
         }
+        RedisUtil.init();
     }
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
         String query = "select * from employees e where e.email = ?";
@@ -68,7 +76,20 @@ public class AdminLoginServlet extends HttpServlet {
                     }
                 }
                 if (success){
-                    request.getSession().setAttribute("admin", new Admin(email));
+//                    request.getSession().setAttribute("admin", new Admin(email));
+
+                    String sessionId = UUID.randomUUID().toString();
+                    JsonObject sessionObject = new JsonObject();
+                    sessionObject.addProperty("admin", email);
+
+                    RedisUtil.set("admin_session:" + sessionId, sessionObject.toString(), SESSION_TTL_SECONDS);
+
+                    Cookie sessionCookie = new Cookie("redisAdminSessionId", sessionId);
+                    sessionCookie.setHttpOnly(true);
+                    sessionCookie.setPath("/");
+                    sessionCookie.setMaxAge(SESSION_TTL_SECONDS);
+                    response.addCookie(sessionCookie);
+
                     response.setStatus(200);
                     System.out.println(userId + " admin logged in successfully");
                 } else {

@@ -1,3 +1,7 @@
+package movies;
+
+import com.google.gson.Gson;
+import common.RedisUtil;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import jakarta.servlet.ServletConfig;
@@ -6,6 +10,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.Cookie;
 
 import javax.naming.InitialContext;
 import javax.naming.NamingException;
@@ -28,9 +33,23 @@ public class SingleMovieServlet extends HttpServlet {
         } catch (NamingException e) {
             e.printStackTrace();
         }
+        RedisUtil.init();
     }
 
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
+
+        Cookie[] cookies = request.getCookies();
+        String sessionId = null;
+
+        if (cookies != null) {
+            for (Cookie cookie : cookies) {
+                if ("redisSessionId".equals(cookie.getName())) {
+                    sessionId = cookie.getValue();
+                    break;
+                }
+            }
+        }
+
         String get_movie_query = "select m.title, m.year, m.director, m.price, r.rating from movies m " +
                 "left join ratings r on r.movieId = m.id " +
                 "where m.id = ?";
@@ -91,8 +110,15 @@ public class SingleMovieServlet extends HttpServlet {
             }
             json.add("stars", stars);
 
-            HttpSession session = request.getSession();
-            json.addProperty("query", (String) session.getAttribute("query"));
+//            HttpSession session = request.getSession();
+//            json.addProperty("query", (String) session.getAttribute("query"));
+            Gson gson = new Gson();
+            JsonObject session_info = gson.fromJson(RedisUtil.get("session:" + sessionId),  JsonObject.class);
+            String saved_query = "";
+            if(session_info.has("query")){
+                saved_query = session_info.get("query").getAsString();
+            }
+            json.addProperty("query", saved_query);
 
             rs.close();
 

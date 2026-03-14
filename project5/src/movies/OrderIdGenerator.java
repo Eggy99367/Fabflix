@@ -1,3 +1,5 @@
+package movies;
+
 import java.security.SecureRandom;
 
 public class OrderIdGenerator {

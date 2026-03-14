@@ -1,14 +1,22 @@
+package common;
+
+import common.RedisUtil;
 import jakarta.servlet.*;
 import jakarta.servlet.annotation.WebFilter;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.ArrayList;
+import jakarta.servlet.http.Cookie;
 
 @WebFilter(filterName = "LoginFilter", urlPatterns = "/*")
 public class LoginFilter implements Filter {
     private final ArrayList<String> allowedURIs = new ArrayList<>();
     private final ArrayList<String> allowedAdminURIs = new ArrayList<>();
+
+    public void init() {
+        RedisUtil.init();
+    }
 
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
             throws IOException, ServletException {
@@ -27,15 +35,37 @@ public class LoginFilter implements Filter {
             return;
         }
 
-        if (httpRequest.getSession().getAttribute("admin") != null && this.isUrlAllowedToAdmin(path)) {
+        Cookie[] cookies = httpRequest.getCookies();
+        String sessionId = null;
+        String adminSessionId = null;
+
+        if (cookies != null) {
+            for (Cookie cookie : cookies) {
+                if ("redisSessionId".equals(cookie.getName())) {
+                    sessionId = cookie.getValue();
+                    break;
+                }
+            }
+        }
+
+        if (cookies != null) {
+            for (Cookie cookie : cookies) {
+                if ("redisAdminSessionId".equals(cookie.getName())) {
+                    adminSessionId = cookie.getValue();
+                    break;
+                }
+            }
+        }
+
+        if (RedisUtil.get("admin_session:" + adminSessionId) != null && this.isUrlAllowedToAdmin(path)) {
             chain.doFilter(request, response);
             return;
         }
 
-        if (path.startsWith("/_dashboard") && httpRequest.getSession().getAttribute("admin") == null) {
+        if (path.startsWith("/_dashboard") && RedisUtil.get("admin_session:" + adminSessionId) == null) {
             System.out.println("LoginFilter-Admin (Redirect): " + httpRequest.getRequestURI());
             httpResponse.sendRedirect(httpRequest.getContextPath() + "/_dashboard/login");
-        } else if (!path.startsWith("/_dashboard") && httpRequest.getSession().getAttribute("user") == null) {
+        } else if (!path.startsWith("/_dashboard") && RedisUtil.get("session:" + sessionId) == null) {
             System.out.println("LoginFilter (Redirect): " + httpRequest.getRequestURI());
             httpResponse.sendRedirect(httpRequest.getContextPath() + "/login");
         } else {

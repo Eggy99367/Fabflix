@@ -1,3 +1,5 @@
+package movies;
+
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import jakarta.servlet.ServletConfig;
@@ -15,10 +17,6 @@ import java.io.PrintWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
 
 
 // Declaring a WebServlet called StarsServlet, which maps to url "/api/stars"
@@ -79,8 +77,6 @@ public class AutoCompleteServlet extends HttpServlet {
             result.add("suggestions", suggestions);
 
             out.write(result.toString());
-
-            HttpSession session = request.getSession();
 
             response.setStatus(200);
 

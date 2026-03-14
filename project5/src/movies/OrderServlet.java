@@ -1,12 +1,21 @@
+package movies;
+
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.google.gson.Gson;
+
+import com.google.gson.reflect.TypeToken;
+import common.User;
+import common.CartItem;
+import common.RedisUtil;
 import jakarta.servlet.ServletConfig;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.Cookie;
 
 import javax.naming.InitialContext;
 import javax.naming.NamingException;
@@ -14,13 +23,15 @@ import javax.sql.DataSource;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.lang.reflect.Type;
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.PreparedStatement;
-import java.sql.Statement;
-import java.util.LinkedHashMap;
+import java.util.HashMap;
 import java.util.Map;
 import java.time.LocalDate;
+import com.google.gson.reflect.TypeToken;
+import java.lang.reflect.Type;
 
 
 
@@ -28,7 +39,7 @@ import java.time.LocalDate;
 @WebServlet(name = "OrderServlet", urlPatterns = "/api/order")
 public class OrderServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
-
+    private final Gson gson = new Gson();
     // Create a dataSource which registered in web.
     private DataSource writeDataSource;
     private DataSource dataSource;
@@ -40,6 +51,7 @@ public class OrderServlet extends HttpServlet {
         } catch (NamingException e) {
             e.printStackTrace();
         }
+        RedisUtil.init();
     }
 
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
@@ -110,6 +122,19 @@ public class OrderServlet extends HttpServlet {
         }
     }
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
+
+        Cookie[] cookies = request.getCookies();
+        String sessionId = null;
+
+        if (cookies != null) {
+            for (Cookie cookie : cookies) {
+                if ("redisSessionId".equals(cookie.getName())) {
+                    sessionId = cookie.getValue();
+                    break;
+                }
+            }
+        }
+
         String query = "select * from creditcards\n" +
                 "where firstName = ?\n" +
                 "and lastName = ?\n" +
@@ -159,13 +184,18 @@ public class OrderServlet extends HttpServlet {
                 throw new IOException("Card not found");
             }
 
+            Type cartType = new TypeToken<Map<String, CartItem>>(){}.getType();
+            String cartJson = RedisUtil.get("cart:" + sessionId);
+            Map<String, CartItem> cart;
 
-            HttpSession session = request.getSession();
-            Map<String, CartItem> cart = (Map<String, CartItem>) session.getAttribute("cart");
+//            HttpSession session = request.getSession();
+//            Map<String, CartItem> cart = (Map<String, CartItem>) session.getAttribute("cart");
 
-            if (cart != null) {
+            if (cartJson != null) {
+                cart = gson.fromJson(cartJson, cartType);
                 String order_id = OrderIdGenerator.generateOrderId();
-                int user_id = ((User) session.getAttribute("user")).getUserId();
+                JsonObject session_info = gson.fromJson(RedisUtil.get("session:" + sessionId),  JsonObject.class);
+                int user_id = session_info.get("userId").getAsInt();
                 LocalDate today = LocalDate.now();
 
                 JsonObject result = new JsonObject();
