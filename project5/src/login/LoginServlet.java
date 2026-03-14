@@ -75,7 +75,7 @@ public class LoginServlet extends HttpServlet {
                 try (ResultSet rs = statement.executeQuery()) {
                     if (rs.next()) {
 //                        String encryptedPassword = rs.getString("password");
-//                        userId = rs.getInt("id");
+                        userId = rs.getInt("id");
                         success = rs.getString("password").equals(password);
                     }
                 }
@@ -88,6 +88,8 @@ public class LoginServlet extends HttpServlet {
                     sessionObject.addProperty("userId", userId);
 
                     RedisUtil.set("session:" + sessionId, sessionObject.toString(), SESSION_TTL_SECONDS);
+                    System.out.println("session: " + RedisUtil.get("session:" + sessionId));
+
 
                     Cookie sessionCookie = new Cookie("redisSessionId", sessionId);
                     sessionCookie.setHttpOnly(true);

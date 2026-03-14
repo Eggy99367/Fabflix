@@ -87,7 +87,7 @@
         <profile>
             <id>movies</id>
             <properties>
-                <endpointDir>src/star</endpointDir>
+                <endpointDir>src/movies</endpointDir>
                 <excludes/>
             </properties>
         </profile>

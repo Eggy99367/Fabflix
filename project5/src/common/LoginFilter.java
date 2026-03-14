@@ -53,15 +53,20 @@ public class LoginFilter implements Filter {
             }
         }
 
-        if (RedisUtil.get("admin_session:" + adminSessionId) != null && this.isUrlAllowedToAdmin(path)) {
+        System.out.println("sessionId: " + sessionId);
+        System.out.println("session: " + RedisUtil.get("session:" + sessionId));
+        System.out.println("adminSessionId: " + adminSessionId);
+        System.out.println("adminSession: " + RedisUtil.get("admin_session:" + adminSessionId));
+
+        if (adminSessionId != null && RedisUtil.get("admin_session:" + adminSessionId) != null && this.isUrlAllowedToAdmin(path)) {
             chain.doFilter(request, response);
             return;
         }
 
-        if (path.startsWith("/_dashboard") && RedisUtil.get("admin_session:" + adminSessionId) == null) {
+        if (path.startsWith("/_dashboard") && (adminSessionId == null || RedisUtil.get("admin_session:" + adminSessionId) == null)) {
             System.out.println("LoginFilter-Admin (Redirect): " + httpRequest.getRequestURI());
             httpResponse.sendRedirect(httpRequest.getContextPath() + "/_dashboard/login");
-        } else if (!path.startsWith("/_dashboard") && RedisUtil.get("session:" + sessionId) == null) {
+        } else if (!path.startsWith("/_dashboard") && (sessionId == null || RedisUtil.get("session:" + sessionId) == null)) {
             System.out.println("LoginFilter (Redirect): " + httpRequest.getRequestURI());
             httpResponse.sendRedirect(httpRequest.getContextPath() + "/login");
         } else {
