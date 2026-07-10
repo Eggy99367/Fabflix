@@ -1,3 +1,10 @@
-Hi, this is the repo of our CS122B Projects
+- # General
+  - #### Team#: ig_piggy_bobby_chen
 
-Please check out project directories for more information.
+  - #### Names: Vincent Chen, Pearl Chang
+
+  - #### Project 5 Video Demo Link: [Demo Video](https://drive.google.com/file/d/1djxKZEyGc9Mp-rv7up0QoaZLwkVzQzXv/view?usp=sharing) [https://drive.google.com/file/d/1djxKZEyGc9Mp-rv7up0QoaZLwkVzQzXv/view?usp=sharing]
+
+- # Service Endpoints
+  - #### login-service: /fabflix/api/login
+  - #### movies-service: /
