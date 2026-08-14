@@ -1,4 +1,4 @@
-# Fabflix
+# [Fabflix (Demo Page: http://fabflix.yhchen.com/login)](http://fabflix.yhchen.com/login)
 
 A full-stack movie e-commerce application built for CS122B (Winter 2026). It pairs a React frontend with a Java Servlet backend to provide movie browsing, search, a shopping cart, checkout, and an admin dashboard. The app is containerized with Docker and deployed to Kubernetes, backed by a read/write-split MySQL primary–secondary setup and a Redis cache.
 
