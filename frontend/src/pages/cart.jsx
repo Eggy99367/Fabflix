@@ -138,6 +138,7 @@ function Cart () {
                         </button>
                     ) : (
                         <div className={style.card_input_container}>
+                            <p style={{fontSize: "0.8rem", color: "#888"}}>Test card: Vincent Chen, 0000 0000 0000 0000, exp 12/2030</p>
                             <div className={style.input_wrapper}>
                                 <UserIcon className={style.input_icon}/>
                                 <input type={"text"} id={"title"} className={style.search_input}

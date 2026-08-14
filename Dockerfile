@@ -30,8 +30,11 @@ FROM tomcat:10-jdk11
 # `cd` into the "app" folder inside the machine
 WORKDIR /app
 
+# remove tomcat's default ROOT app so it doesn't conflict with ours
+RUN rm -rf /usr/local/tomcat/webapps/ROOT
+
 # copy the war file what we have generated earlier into the tomcat webapps folder inside the container
-COPY --from=builder /app/target/fabflix.war /usr/local/tomcat/webapps/fabflix.war
+COPY --from=builder /app/target/fabflix.war /usr/local/tomcat/webapps/ROOT.war
 
 # open the 8080 port of the container, so that outside requests can reach the tomcat server
 EXPOSE 8080

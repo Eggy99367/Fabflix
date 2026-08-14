@@ -15,6 +15,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.Cookie;
+import org.jasypt.util.password.StrongPasswordEncryptor;
 
 import javax.sql.DataSource;
 import java.io.BufferedReader;
@@ -74,9 +75,9 @@ public class LoginServlet extends HttpServlet {
                 boolean success = false;
                 try (ResultSet rs = statement.executeQuery()) {
                     if (rs.next()) {
-//                        String encryptedPassword = rs.getString("password");
+                        String encryptedPassword = rs.getString("password");
                         userId = rs.getInt("id");
-                        success = rs.getString("password").equals(password);
+                        success = new StrongPasswordEncryptor().checkPassword(password, encryptedPassword);
                     }
                 }
 

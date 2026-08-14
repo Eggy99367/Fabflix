@@ -48,7 +48,7 @@ function RoutesElement () {
 
 function Router () {
     return (
-        <BrowserRouter basename={"/fabflix"}>
+        <BrowserRouter basename={"/"}>
             <CartProvider>
                 <RoutesElement />
             </CartProvider>

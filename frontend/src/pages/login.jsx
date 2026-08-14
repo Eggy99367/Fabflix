@@ -13,7 +13,7 @@ function Login () {
     const [err, setErr] = useState("");
     const [capVal, setCapVal] = useState("")
 
-    const dev = true;
+    const dev = false;
 
     const handleLogin = async () => {
         if (!dev && !capVal) {
@@ -59,6 +59,7 @@ function Login () {
                     onChange={val => {setCapVal(val)}}
                 />
                 {err && <p className={style.error}>{err}</p>}
+                <p style={{fontSize: "0.8rem", color: "#888"}}>Test account: test@email.com / test1234</p>
                 <hr className={style.hr}/>
                 <button className={style.button} onClick={handleLogin}>Submit</button>
             </div>

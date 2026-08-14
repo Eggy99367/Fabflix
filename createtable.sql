@@ -60,7 +60,7 @@ create table customers
     ccId      varchar(20)  not null,
     address   varchar(200) not null,
     email     varchar(50)  not null,
-    password  varchar(20)  not null,
+    password  varchar(128) not null,
     primary key (id),
     foreign key (ccId) references creditcards (id)
 );
