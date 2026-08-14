@@ -22,17 +22,17 @@ A full-stack movie e-commerce application built for CS122B (Winter 2026). It pai
 ### System Architecture
 
 ```
-                        NGINX Ingress
-                 /fabflix/api/login  │  /
-                        │            │
-                 ┌──────▼─────┐  ┌───▼────────┐
-                 │  login     │  │  movies    │   (2 replicas each)
-                 │  service   │  │  service   │
-                 └──────┬─────┘  └───┬────────┘
-                        │            │
-         ┌──────────────┼────────────┼──────────────┐
-         │              │            │              │
-   ┌─────▼─────┐  ┌─────▼─────┐  ┌───▼──────┐
+                 NGINX Ingress
+                /fabflix/api/login
+                 │            │
+          ┌──────▼─────┐  ┌───▼────────┐
+          │  login     │  │  movies    │   (2 replicas each)
+          │  service   │  │  service   │
+          └──────┬─────┘  └───┬────────┘
+                 │            │
+         ┌───────┴──────┬─────┴───────┐
+         │              │             │
+   ┌─────▼─────┐  ┌─────▼─────┐  ┌────▼─────┐
    │  Redis    │  │  MySQL    │  │  MySQL   │
    │ (session/ │  │ Primary   │  │Secondary │
    │  cache)   │  │ (write)   │  │ (read)   │
