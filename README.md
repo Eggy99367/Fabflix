@@ -1,10 +1,9 @@
-# [Fabflix (Demo Page: http://fabflix.yhchen.com/login)](http://fabflix.yhchen.com/login)
+# Fabflix
 
 A full-stack movie e-commerce application built for CS122B (Winter 2026). It pairs a React frontend with a Java Servlet backend to provide movie browsing, search, a shopping cart, checkout, and an admin dashboard. The app is containerized with Docker and deployed to Kubernetes, backed by a read/write-split MySQL primary–secondary setup and a Redis cache.
 
-- **Team**: ig_piggy_bobby_chen
-- **Members**: Vincent Chen, Pearl Chang
-- **Project 5 Demo**: [Demo Video](https://drive.google.com/file/d/1djxKZEyGc9Mp-rv7up0QoaZLwkVzQzXv/view?usp=sharing)
+- **Live**: [http://fabflix.yhchen.com/login](http://fabflix.yhchen.com/login)
+- **Demo Video**: [https://drive.google.com/file/d/1djxKZEyGc9Mp-rv7up0QoaZLwkVzQzXv/view?usp=sharing](https://drive.google.com/file/d/1djxKZEyGc9Mp-rv7up0QoaZLwkVzQzXv/view?usp=sharing)
 
 ---
 
